@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bănuț">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{background:#07101f}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Bănuț</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: o singură coloană de telefon; sold mare sus, carduri dedesubt, buton fix de adăugare. Temă închisă, aleasă intenționat. */
+:root{
+  color-scheme:dark;
+  --bg:#07101f; --card:rgba(255,255,255,.07); --key:rgba(255,255,255,.10); --line:rgba(255,255,255,.13);
+  --fg:#f2f7ff; --muted:#a3b3cc; --accent:#5ab4ff; --fill:#0a84ff; --on-fill:#fff;
+  --over:#ff6961; --in:#4cd97b;
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-block:20px 180px}
+.view{display:flex;flex-direction:column;gap:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(70% 45% at 15% 8%,rgba(10,132,255,.45),transparent 70%),
+  radial-gradient(65% 40% at 95% 42%,rgba(90,200,250,.26),transparent 70%),
+  radial-gradient(80% 45% at 20% 92%,rgba(72,90,230,.34),transparent 70%)}
+h2{font-size:14px;font-weight:600;margin:0;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.note{background:var(--key);border-radius:12px;padding:10px 14px;font-size:13px}
+.hero{text-align:center;padding:12px 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(46px,15vw,64px);line-height:1.1;margin:6px 0 2px;overflow-wrap:anywhere}
+.big small{font-size:.42em;font-weight:500;color:var(--muted)}
+.big.over{color:var(--over)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:16px 8px 10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
+.bar i.over{background:var(--over)}
+.link{color:var(--accent);font-weight:600;font-size:14px;padding:6px 10px}
+.card{background:var(--card);border-radius:26px;padding:16px;min-width:0;box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:14px 6px}
+.stats b{display:block;font-family:var(--display);font-size:17px;overflow-wrap:anywhere}
+.stats span{font-size:12px;color:var(--muted)}
+.cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.day .col{height:72px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.day .col i{width:14px;border-radius:5px;background:var(--key);min-height:3px}
+.day.has .col i{background:#4a6fa8}
+.day.sel .col i{background:var(--accent)}
+.day.sel{color:var(--fg);font-weight:600}
+.cat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--key);flex:none}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.track{height:4px;background:var(--line);border-radius:9px;margin-top:5px}
+.track i{display:block;height:100%;border-radius:9px;background:currentColor}
+.daytitle{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:6px}
+.tx{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 0}
+.tx strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.tx span{font-size:12px;color:var(--muted)}
+.tx .amt{font-size:15px;color:var(--over);font-weight:600}
+.tx .amt.in{color:var(--in)}
+.del{width:100%;background:var(--key);color:var(--over);border-radius:10px;padding:9px;font-weight:600;margin:2px 0 6px}
+.actions .edit{margin-bottom:6px}
+.empty{color:var(--muted);margin:0}
+.edit{width:100%;background:var(--key);color:var(--accent);border-radius:10px;padding:9px;font-weight:600;margin:2px 0 4px}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;min-width:0}
+.fab{position:fixed;z-index:4;right:max(16px,calc(50% - 215px),env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.92);color:var(--on-fill);box-shadow:var(--glass-edge),0 8px 28px rgba(10,132,255,.45)}
+.fab svg{width:23px;height:23px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.tabbar{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(240px,calc(100% - 32px));
+  display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:40px;background:rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 10px 30px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;border-radius:34px;font-size:11px;font-weight:600}
+.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:34px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
+.tabbar.second::before{transform:translateX(100%)}
+.tabbar button{position:relative;transition:color .3s}
+.tabbar button[aria-current=page]{color:var(--accent)}
+.tabbar svg{width:21px;height:21px;fill:currentColor}
+.detail{min-height:62%}
+.detail .tx{cursor:default}
+.detailsum{margin:0;color:var(--muted);font-size:14px}
+.pagehead{margin:6px 4px 2px}
+.pagehead h1{font-family:var(--display);font-size:30px;margin:0}
+.pagehead p{margin:0;color:var(--muted)}
+button.limit{display:block;width:100%;text-align:left}
+.limit .top{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}
+.limit .top strong{display:block;overflow-wrap:anywhere}
+.limit small{color:var(--muted);font-size:12px}
+.limit .bar{height:12px;margin:12px 0 8px}
+.limit .nums{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.limit .nums b.over{color:var(--over)}
+.limit .nums b.ok{color:var(--in)}
+.dots{flex:none;width:34px;height:28px;display:grid;place-items:center;background:none;color:var(--muted);border-radius:14px;padding:0;min-height:0}
+.dots:active{background:var(--key)}
+.cardhead:has(.dots){align-items:center}
+.cardhead .dots{margin:-6px -6px -6px 0}
+.cardhead #weeksum{margin-left:auto}
+.lwrap{position:relative}
+.limit .top{grid-template-columns:34px minmax(0,1fr) auto auto}
+.limit .top .dots{margin:0 -8px 0 0;cursor:pointer}
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);font-weight:600;font-size:14px;position:relative}
+.fbtn svg{width:18px;height:18px;fill:currentColor}
+.fbtn[aria-expanded=true]{color:var(--accent)}
+.fdot{position:absolute;top:7px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--fill)}
+.fcount{color:var(--muted);font-size:13px}
+.fpanel{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.fbar{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);padding:4px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%)}
+.fbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));border-radius:34px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);transform:translateX(calc(var(--i) * 100%));transition:transform .45s cubic-bezier(.34,1.35,.5,1),opacity .2s}
+.fbar.none::before{opacity:0}
+.fbar button{position:relative;padding:9px 0;border-radius:34px;font-size:13px;font-weight:600;color:var(--muted);transition:color .3s;min-width:0}
+.fbar button[aria-pressed=true]{color:var(--accent)}
+.frange{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frange label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.frange input{min-width:0;width:100%;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;font-size:15px;padding:9px 8px;min-height:40px}
+.frange input::-webkit-date-and-time-value{text-align:left}
+html,body{overflow-x:hidden;overscroll-behavior-x:none}
+.sheet,.scrim{overflow-x:hidden;overscroll-behavior-x:none}
+@media (prefers-reduced-motion:reduce){.fbar::before{transition:none}}
+.savings{cursor:pointer}
+.savview{position:fixed;inset:0;z-index:5;overflow-y:auto;overflow-x:hidden;overscroll-behavior-x:none;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:radial-gradient(70% 45% at 15% 8%,rgba(10,132,255,.45),transparent 70%),radial-gradient(65% 40% at 95% 42%,rgba(90,200,250,.26),transparent 70%),radial-gradient(80% 45% at 20% 92%,rgba(72,90,230,.34),transparent 70%),var(--bg);animation:savin .4s cubic-bezier(.22,1,.36,1)}
+.savview.closing{animation:savout .28s cubic-bezier(.4,0,1,1) forwards}
+@keyframes savin{from{transform:translateX(100%)}}
+@keyframes savout{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.savview,.savview.closing{animation:none}}
+.savinner{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:calc(12px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px))}
+.savtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.savtop h2{color:var(--fg);font-size:17px}
+.savback{display:inline-flex;align-items:center;color:var(--accent);font-weight:600;font-size:16px;justify-self:start;padding:8px 8px 8px 0}
+.savback svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.savhero{text-align:center;padding:8px 0 2px}
+.savhero p{margin:0;color:var(--muted)}
+.savbal{font-family:var(--display);font-size:46px;font-weight:600;overflow-wrap:anywhere}
+.savacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.savacts button{padding:13px 0;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);font-weight:600;font-size:14px}
+.savacts [data-sv=out]{color:var(--over)}
+.savacts [data-sv=in]{color:var(--in)}
+.savacts [data-sv=save]{color:var(--accent)}
+.morerow{display:flex;justify-content:flex-end;margin-top:6px}
+.more{background:none;box-shadow:none;color:var(--fill);font-weight:600;font-size:15px;padding:8px 4px 2px}
+.savings button.dots{margin-left:4px;background:none;box-shadow:none;color:var(--muted);padding:0;border-radius:14px;width:34px;height:28px}
+#pop{position:fixed;z-index:8;width:min(270px,calc(100vw - 32px));background:rgba(34,46,68,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:var(--glass-edge),0 12px 40px rgba(0,0,0,.45);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:10px;animation:fade2 .18s ease-out}
+#pop p{margin:2px 0 0;text-align:center;font-size:17px;font-weight:600}
+#pop button{background:var(--key);box-shadow:var(--glass-edge);border-radius:22px;min-height:48px;padding:10px 14px;font-weight:600}
+@keyframes fade2{from{opacity:0;transform:scale(.94)}}
+.orow{display:flex;align-items:center;gap:12px;padding:6px 10px 6px 14px;min-height:56px;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.orow>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.orow .grip{flex:none;width:48px;height:44px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;border-radius:14px}
+.orow .grip:focus-visible{outline:2px solid var(--accent)}
+.orow.drag{background:var(--key);border-radius:18px;box-shadow:var(--glass-edge),0 6px 20px rgba(0,0,0,.4);position:relative;z-index:2}
+.scrim{position:fixed;inset:0;background:rgba(2,8,20,.5);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:rgba(20,34,58,.78);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);width:100%;max-width:430px;max-height:100%;overflow:auto;border-radius:34px 34px 0 0;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sheethead{display:flex;justify-content:space-between;align-items:center}
+.close{color:var(--muted);padding:6px}
+.amount{font-family:var(--display);font-weight:700;font-size:48px;text-align:center;line-height:1.1}
+.amount small{font-size:20px;color:var(--muted);font-weight:500}
+.seg{display:flex;background:rgba(0,0,0,.28);border-radius:22px;padding:3px}
+.seg button{flex:1;padding:8px;border-radius:19px;color:var(--muted);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--key);box-shadow:var(--glass-edge)}
+.seg button[data-v=out][aria-pressed=true]{color:var(--over)}
+.seg button[data-v=in][aria-pressed=true]{color:var(--in)}
+.amount.t-out,.amount.t-out small{color:var(--over)}
+.amount.t-in,.amount.t-in small{color:var(--in)}
+.amount.t-deposit,.amount.t-deposit small,.amount.t-save,.amount.t-save small,.amount.t-unsave,.amount.t-unsave small{color:var(--accent)}
+.tx .amt,.cat>b,.subs span:last-child{white-space:nowrap}
+.seg button[data-v=deposit][aria-pressed=true],.seg button[data-v=save][aria-pressed=true],.seg button[data-v=unsave][aria-pressed=true]{color:var(--accent)}
+.tx .amt.move{color:var(--accent)}
+.savings{display:flex;align-items:center;gap:12px}
+.savings>div{flex:1;min-width:0}
+.savings b{display:block;font-family:var(--display);font-size:24px;overflow-wrap:anywhere}
+.savings button{flex:none;background:var(--fill);color:var(--on-fill);box-shadow:var(--glass-edge);border-radius:22px;padding:10px 18px;font-weight:600}
+.daterow{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.daterow .field{flex:1;min-width:0;min-height:42px;-webkit-appearance:none;appearance:none;text-align:left}
+.daterow input::-webkit-date-and-time-value{text-align:left}
+.chips,.tiles{display:flex;gap:6px;overflow-x:auto;min-width:0;flex:none;scrollbar-width:none;padding:2px}
+.chip{background:var(--key);border-radius:20px;padding:6px 12px;font-size:13px;border:1.5px solid transparent;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.tile{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;border-radius:18px;border:1.5px solid transparent;font-size:11px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.tile[aria-pressed=true]{border-color:var(--accent);background:var(--key)}
+.plus{color:var(--accent)}
+.newrow{display:flex;gap:8px}
+.newrow .field{flex:1;min-width:0}
+.newrow button{background:var(--fill);color:var(--on-fill);border-radius:16px;padding:0 16px;font-weight:600}
+.drop{color:var(--over);font-size:13px;align-self:center;padding:2px 8px}
+.split{display:flex;gap:2px;height:12px;border-radius:9px;overflow:hidden;margin-bottom:10px}
+.split i{display:block;min-width:3px}
+button.cat{width:100%;text-align:left}
+.cat small{color:var(--muted);font-size:12px}
+.cat .val{text-align:right}
+.cat .val b{display:block}
+.subs{margin:0 0 6px 44px;font-size:13px;color:var(--muted)}
+.subs div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.breakdown{margin:0 0 4px;font-size:12px;color:var(--muted)}
+.tile em{font-style:normal;color:var(--accent);font-size:10px}
+.scrim.over-sheet{z-index:6}
+.subsheet{min-height:62%;gap:14px}
+.subhead{display:flex;align-items:center;gap:12px}
+.subhead .ico{width:48px;height:48px;border-radius:16px}
+.subhead .ico svg{width:26px;height:26px}
+.subhead strong{flex:1;min-width:0;font-family:var(--display);font-size:22px;overflow-wrap:anywhere}
+.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:flex}
+.opt>button{flex:1;min-width:0;min-height:62px;padding:10px 14px;background:var(--key);box-shadow:var(--glass-edge);border-radius:22px;border:1.5px solid transparent;font-weight:600;overflow-wrap:anywhere}
+.opt>button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.opt>button.plus{background:none}
+.opt>.x{position:absolute;top:-5px;right:-3px;flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:#2a3b5c;color:var(--over);font-size:16px}
+.field{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:9px 12px;width:100%;font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.keys button{background:var(--key);box-shadow:var(--glass-edge);border-radius:22px;height:44px;font-family:var(--display);font-size:22px}
+.keys button:active{background:var(--line)}
+.save{background:var(--fill);color:var(--on-fill);box-shadow:var(--glass-edge);border-radius:26px;height:52px;font-weight:600;font-size:16px;flex:none}
+.save:disabled{opacity:.4;cursor:default}
+.scrim{animation:fade .3s ease-out}
+.sheet{will-change:transform;animation:rise .42s cubic-bezier(.22,1,.36,1)}
+@keyframes fade{from{background-color:rgba(2,8,20,0)}}
+@keyframes rise{from{transform:translateY(100%)}}
+.scrim.closing{animation:fadeout .28s ease-in forwards}
+.scrim.closing .sheet{animation:sink .28s cubic-bezier(.4,0,1,1) forwards}
+@keyframes fadeout{to{background-color:rgba(2,8,20,0)}}
+@keyframes sink{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.tabbar::before{transition:none}.bar i{transition:none}.scrim,.sheet,.scrim.closing,.scrim.closing .sheet{animation:none}}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="note" id="note" hidden></div>
+  <div class="view" id="view-dash">
+  <section class="hero">
+    <p id="greet"></p>
+    <div class="big num" id="left"></div>
+    <p id="leftlabel"></p>
+    <div class="bar"><i id="fill"></i></div>
+    <button class="link" id="setbudget">Setează bugetul lunar</button>
+    <p class="breakdown num" id="breakdown"></p>
+  </section>
+  <section class="card stats num" id="stats"></section>
+  <section class="card savings" data-w="savings" tabindex="0"><div><h2>Cont de economii</h2><b class="num" id="savings"></b></div><button id="transfer">Editează</button><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></section>
+  <section class="card" data-w="week">
+    <div class="cardhead"><h2>Săptămâna aceasta</h2><b class="num" id="weeksum"></b><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div>
+    <div class="week" id="week"></div>
+  </section>
+  <section class="card" data-w="cats"><div class="cardhead"><h2>Categorii, luna aceasta</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="cats"></div></section>
+  <section class="card" data-w="list"><div class="cardhead"><h2>Tranzacții recente</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="list"></div><div class="morerow" id="morerow" hidden><button class="more" id="more"></button></div></section>
+  <section class="card" data-w="backup"><div class="cardhead"><h2>Copie de siguranță</h2></div>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Datele sunt salvate doar pe acest telefon. Descarcă o copie din când în când, ca să nu le pierzi.</p>
+    <div class="savacts" style="grid-template-columns:1fr 1fr"><button id="bkexp">Exportă</button><button id="bkimp">Importă</button></div>
+    <input type="file" id="bkfile" accept="application/json,.json" hidden aria-label="Alege copia de siguranță">
+    <p id="bkmsg" role="status" style="margin:10px 0 0;font-size:13px;color:var(--muted)"></p>
+  </section>
+  </div>
+  <div class="view" id="view-limits" hidden>
+    <div class="pagehead"><h1>Bugete</h1><p id="limitmonth"></p></div>
+    <div class="view" id="limits"></div>
+  </div>
+</main>
+<button class="fab" id="add" aria-label="Adaugă tranzacție"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+<nav class="tabbar" id="tabs">
+  <button data-tab="dash" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 2.5 2.5 10H4v10a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V10h1.5z"/></svg>Dashboard</button>
+  <button data-tab="limits"><svg viewBox="0 0 24 24"><path d="M11 2.1A10 10 0 1 0 21.9 13H11zM13 2.1V11h8.9A10 10 0 0 0 13 2.1z"/></svg>Bugete</button>
+</nav>
+
+<div class="savview" id="savview" hidden role="dialog" aria-modal="true" aria-labelledby="savtitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="savback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="savtitle">Cont de economii</h2><span></span></div>
+    <div class="savhero"><p>Sold disponibil</p><div class="savbal num" id="savbal"></div></div>
+    <div class="savacts" id="savacts"><button data-sv="out">Cheltuială</button><button data-sv="in">Venit</button><button data-sv="save">Transfer</button></div>
+    <section class="card"><div class="cardhead"><h2>Tranzacții din economii</h2><span class="fcount num" id="savcount"></span></div><div id="savlist"></div></section>
+  </div>
+</div>
+<div class="scrim" id="alltx" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alltitle" style="height:88%">
+    <div class="sheethead"><h2 id="alltitle">Toate tranzacțiile</h2><button class="close" id="allclose">Închide</button></div>
+    <div class="ftop"><button class="fbtn" id="ftoggle" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 4.5h18l-7 8.2V19l-4 2v-8.3z"/></svg>Filtrare<i class="fdot" id="fdot" hidden></i></button><span class="fcount num" id="fcount"></span></div>
+    <div class="fpanel" id="fpanel" hidden>
+      <div class="fbar" id="fperiod" style="--n:5;--i:0"><button data-v="all">Tot</button><button data-v="7">7 zile</button><button data-v="30">30 zile</button><button data-v="90">3 luni</button><button data-v="365">1 an</button></div>
+      <div class="frange"><label for="ffrom">De la<input type="date" class="field" id="ffrom"></label><label for="fto">Până la<input type="date" class="field" id="fto"></label></div>
+      <div class="fbar" id="fkind" style="--n:3;--i:0"><button data-v="all">Toate</button><button data-v="out">Cheltuieli</button><button data-v="in">Venituri</button></div>
+      <input class="field" id="fq" type="search" placeholder="Caută după categorie, subcategorie sau notă" aria-label="Căutare">
+      <button class="link" id="freset">Resetează filtrele</button>
+    </div>
+    <div id="alllist"></div>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+    <div class="sheethead"><h2 id="sheettitle"></h2><button class="close" id="close">Închide</button></div>
+    <div class="seg" id="type">
+      <button data-v="out">Cheltuială</button><button data-v="in">Venit</button><button data-v="save">Transfer</button>
+    </div>
+    <div class="seg" id="dir">
+      <button data-v="deposit">Adaugă direct</button><button data-v="save">În economii</button><button data-v="unsave">Din economii</button>
+    </div>
+    <div class="amount num" id="amount" aria-live="polite"></div>
+    <div class="tiles" id="tiles"></div>
+    <button class="chip" id="subbtn" hidden style="align-self:center"></button>
+    <div class="newrow" id="newrow"><input class="field" id="newname" maxlength="24" placeholder="Numele categoriei noi"><button id="newok">Adaugă</button></div>
+    <label class="daterow" id="daterow">Data <input class="field" type="date" id="date"></label>
+    <input class="field" id="memo" maxlength="60" placeholder="Notă (opțional), ex. Lidl">
+    <div class="keys" id="keys"></div>
+    <button class="save" id="save">Salvează</button>
+    <button class="drop" id="dellimit" hidden>Șterge bugetul</button>
+  </div>
+</div>
+
+<div class="scrim over-sheet" id="subwin" hidden>
+  <div class="sheet subsheet" role="dialog" aria-modal="true" aria-labelledby="subtitle">
+    <div class="subhead"><span id="subicon"></span><strong id="subtitle"></strong><button class="close" id="subclose">Înapoi</button></div>
+    <div class="subgrid" id="subgrid"></div>
+    <div class="newrow" id="subrow"><input class="field" id="subname" maxlength="24" placeholder="Numele subcategoriei noi"><button id="subok">Adaugă</button></div>
+    <button class="save" id="subdone">Gata</button>
+    <button class="drop" id="drop"></button>
+  </div>
+</div>
+
+<div class="scrim" id="order" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ordertitle">
+    <div class="sheethead"><h2 id="ordertitle">Ordinea widget-urilor</h2><button class="close" id="orderclose">Gata</button></div>
+    <div id="orderlist"></div>
+  </div>
+</div>
+<div id="pop" hidden></div>
+<div class="scrim" id="detail" hidden>
+  <div class="sheet detail" role="dialog" aria-modal="true" aria-labelledby="detailtitle">
+    <div class="subhead"><span id="detailicon"></span><strong id="detailtitle"></strong><button class="close" id="detailclose">Închide</button></div>
+    <p class="detailsum num" id="detailsum"></p>
+    <div id="detaillist"></div>
+    <button class="save" id="detailedit">Editează bugetul</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const BASE = {
+  food:  ["Mâncare", "#5ee0d6", "M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 9h3v9"],
+  shop:  ["Cumpărături", "#c69bff", "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"],
+  car:   ["Transport", "#6fc3ff", "M5 16V9l2-4h10l2 4v7zM5 11h14M7 16v3M17 16v3"],
+  home:  ["Casă și facturi", "#7ed9a9", "M4 11l8-7 8 7M6 10v10h12V10"],
+  fun:   ["Distracție", "#ff8fc0", "M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"],
+  health:["Sănătate", "#ff7d6e", "M12 5v14M5 12h14"],
+  care:  ["Îngrijire", "#9db4ff", "M12 4c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"],
+  other: ["Altele", "#a89db9", "M5 12h.01M12 12h.01M19 12h.01"],
+  income:["Venit", "#7ed9a9", "M12 19V5M6 11l6-6 6 6"],
+  transfer:["Transfer", "#5ab4ff", "M5 8h13l-4-4M19 16H6l4 4"]
+};
+const MOVES = {deposit: "Adăugat direct", save: "Cont curent → Economii", unsave: "Economii → Cont curent"};
+const isSpecial = k => k === "income" || k === "transfer";
+const BASE_SUBS = {
+  food: ["Supermarket", "Restaurant", "Cafea", "Livrare"],
+  shop: ["Haine", "Electronice", "Pentru casă", "Cadouri"],
+  car: ["Combustibil", "Transport public", "Taxi", "Parcare", "Service"],
+  home: ["Chirie sau rată", "Curent", "Gaz", "Apă", "Internet și telefon", "Întreținere"],
+  fun: ["Ieșiri", "Abonamente", "Vacanțe", "Hobby"],
+  health: ["Farmacie", "Medic", "Sport"],
+  care: ["Frizer sau salon", "Cosmetice"],
+  income: ["Salariu", "Bonus", "Tichete de masă", "Vânzări", "Dobânzi", "Cadouri primite"]
+};
+const COLORS = ["#5ac8fa", "#bf9cff", "#ff9f7a", "#63e6be", "#ff85a8", "#8fa8ff"];
+const TAG = "M4 4h7l9 9-7 7-9-9zM8 8h.01";
+let cfg = {order: {}, cats: [], subs: {}, limits: []}, CATS = BASE;
+function rebuild() {
+  const {other, income, transfer, ...main} = BASE;
+  CATS = {...main};
+  cfg.cats.forEach(c => CATS[c.id] = [c.name, c.color, TAG]);
+  Object.assign(CATS, {other, income, transfer});
+}
+const subsOf = id => [...(BASE_SUBS[id] || []), ...(cfg.subs[id] || [])];
+const catKey = t => CATS[t.cat] ? t.cat : "other";
+const readCfg = d => ({order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, limits: Array.isArray(d && d.limits) ? d.limits : []});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (bani, d = 2) => (bani / 100).toLocaleString("ro-RO", {minimumFractionDigits:d, maximumFractionDigits:d});
+const icon = k => `<span class="ico" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></span>`;
+const startOfDay = t => { const d = new Date(t); d.setHours(0,0,0,0); return d; };
+const sameDay = (a, b) => startOfDay(a).getTime() === startOfDay(b).getTime();
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const F0 = {period: "all", from: "", to: "", kind: "all", q: ""};
+let filt = {...F0}, moves = null, txs = [], budget = 0, store = null, loaded = false, openCat = null, openTx = null, editId = null, selDay = null, warn = "";
+
+const net = a => a.reduce((s, t) => s + (t.type === "save" ? t.amount : t.type === "unsave" ? -t.amount : 0), 0);
+const balance = a => net(a) + a.reduce((s, t) => s + (t.type === "deposit" ? t.amount : t.type === "sout" ? -t.amount : 0), 0);
+const SAV_TYPES = ["deposit", "save", "unsave", "sout"];
+const isPlus = t => t.type === "in" || (t.type === "deposit" && t.cat === "income");
+const kindOf = t => t.type === "out" || t.type === "sout" ? "out" : isPlus(t) ? "in" : "other";
+const savingsBalance = () => balance(moves || txs);
+
+function sample() {
+  const mk = (ago, amount, cat, sub, memo = "") => { const d = new Date(); d.setDate(d.getDate() - ago); return {id:"s"+ago+amount, amount, cat, sub, memo, ts:d.getTime(), type:"out"}; };
+  return { budget: 450000, txs: [
+    mk(0, 8650, "food", "Restaurant", "Prânz"), mk(0, 2300, "car", "Transport public"),
+    mk(1, 21490, "food", "Supermarket"), mk(2, 5900, "fun", "Ieșiri", "Cinema"),
+    mk(3, 38000, "home", "Curent"), mk(4, 6420, "health", "Farmacie"), mk(5, 12500, "shop", "Haine"),
+    {...mk(4, 50000, "transfer", MOVES.save), type: "save"}
+  ]};
+}
+
+const DOTS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
+const DASH_W = {savings: "Cont de economii", week: "Săptămâna aceasta", cats: "Categorii, luna aceasta", list: "Tranzacții recente", backup: "Copie de siguranță"};
+function sortBy(arr, kind, key) {
+  const o = (cfg.order && cfg.order[kind]) || [], rank = x => { const i = o.indexOf(key(x)); return i < 0 ? 1e6 : i; };
+  return [...arr].sort((a, b) => rank(a) - rank(b));
+}
+function applyOrder() {
+  const v = $("view-dash"), want = sortBy(Object.keys(DASH_W), "dash", x => x);
+  const have = [...v.querySelectorAll(":scope > [data-w]")].map(e => e.dataset.w);
+  if (want.join() !== have.join()) want.forEach(id => v.appendChild(v.querySelector(`[data-w="${id}"]`)));
+}
+document.querySelectorAll(".dots:empty").forEach(b => b.innerHTML = DOTS);
+const subsList = x => Array.isArray(x.subs) ? x.subs : x.sub ? [x.sub] : [];
+const limitCats = l => Array.isArray(l.cats) && l.cats.length ? l.cats : [l.cat];
+const catOk = l => limitCats(l).some(k => CATS[k]);
+const limitTitle = l => l.name || (limitCats(l).length > 1 ? limitCats(l).filter(k => CATS[k]).map(k => CATS[k][0]).join(", ") : l.sub || (CATS[l.cat] ? CATS[l.cat][0] : ""));
+const limitIcon = l => icon(limitCats(l).find(k => CATS[k]));
+const inLimit = (t, l) => t.type === "out" && limitCats(l).includes(catKey(t)) && (!subsList(l).length || subsList(t).some(s => subsList(l).includes(s)));
+let detailId = null, detailData = {limits: [], month: [], isDemo: false}, detailTimer;
+function detailRender() {
+  const l = detailData.limits.find(x => x.id === detailId);
+  if (!l || !catOk(l)) return;
+  const items = detailData.month.filter(t => inLimit(t, l));
+  const used = items.reduce((s, t) => s + t.amount, 0);
+  $("detailicon").innerHTML = limitIcon(l);
+  $("detailtitle").textContent = limitTitle(l);
+  $("detailsum").textContent = `${fmt(used)} lei din ${fmt(l.amount)} lei · ${items.length === 1 ? "o tranzacție" : items.length + " tranzacții"} luna aceasta`;
+  $("detaillist").innerHTML = items.length ? items.map(t => {
+    const day = new Date(t.ts).toLocaleDateString("ro-RO", {day: "numeric", month: "long"});
+    return `<div class="tx">${icon(catKey(t))}<span><strong>${esc(t.sub || CATS[catKey(t)][0])}</strong><span>${[day, t.memo].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num">−${fmt(t.amount)} lei</span></div>`;
+  }).join("") : `<p class="empty">Nicio tranzacție în acest buget luna aceasta.</p>`;
+  $("detailedit").hidden = detailData.isDemo;
+}
+function openDetail(id) {
+  detailId = id; clearTimeout(detailTimer);
+  $("detail").classList.remove("closing"); $("detail").hidden = false; document.body.style.overflow = "hidden";
+  detailRender(); $("detailclose").focus({preventScroll: true});
+}
+function closeDetail() {
+  $("detail").classList.add("closing");
+  detailTimer = setTimeout(() => { $("detail").hidden = true; $("detail").classList.remove("closing"); document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+
+function render() {
+  rebuild();
+  const isDemo = loaded && !txs.length && !budget && !cfg.limits.length;
+  const data = isDemo ? sample() : {txs, budget};
+  const list = [...data.txs].sort((a, b) => b.ts - a.ts);
+  const now = new Date();
+  const month = list.filter(t => { const d = new Date(t.ts); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+  const sum = a => a.reduce((s, t) => s + t.amount, 0);
+  const spent = sum(month.filter(t => t.type === "out"));
+  const income = sum(month.filter(t => t.type === "in"));
+  const total = data.budget + income;
+  const moved = net(month);
+  const left = total - spent - moved;
+  $("savings").textContent = fmt(isDemo ? balance(list) : savingsBalance()) + " lei";
+
+  $("note").hidden = !(warn || isDemo || !loaded);
+  $("note").textContent = warn || (!loaded ? "Se încarcă datele…" : "Acestea sunt date de exemplu. Dispar când adaugi prima ta cheltuială sau setezi bugetul.");
+
+  const h = now.getHours();
+  $("greet").textContent = h < 11 ? "Bună dimineața" : h < 18 ? "Bună ziua" : "Bună seara";
+  const hasTotal = total > 0;
+  const shown = hasTotal ? left : spent;
+  const [int, dec] = fmt(Math.abs(shown)).split(",");
+  $("left").innerHTML = `${shown < 0 ? "−" : ""}${int}<small>,${dec} lei</small>`;
+  $("left").classList.toggle("over", hasTotal && left < 0);
+  $("leftlabel").textContent = !hasTotal ? "cheltuiți luna aceasta" : left < 0 ? "peste buget" : "rămași de cheltuit";
+  const available = total - moved;
+  const pct = !hasTotal ? 0 : available > 0 ? Math.round(spent / available * 100) : spent ? 100 : 0;
+  $("fill").style.width = Math.min(pct, 100) + "%";
+  $("fill").classList.toggle("over", pct > 100);
+  $("setbudget").textContent = total ? `Buget lunar: ${fmt(total, 0)} lei · Modifică` : "Setează bugetul lunar";
+  $("breakdown").hidden = !income && !moved;
+  $("breakdown").textContent = [
+    income ? `${fmt(data.budget, 0)} lei buget de bază + ${fmt(income, 0)} lei venituri` : "",
+    moved > 0 ? `${fmt(moved, 0)} lei puși în economii` : moved < 0 ? `${fmt(-moved, 0)} lei luați din economii` : ""
+  ].filter(Boolean).join(" · ");
+
+  const today = sum(month.filter(t => t.type === "out" && sameDay(t.ts, now)));
+  $("stats").innerHTML = [
+    [!hasTotal ? "–" : !pct && spent ? "&lt;1%" : pct + "%", "folosit"],
+    [fmt(today, 0), "azi"],
+    [fmt(spent / now.getDate(), 0), "medie/zi"],
+    [fmt(spent, 0), "luna"]
+  ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+
+  const monday = startOfDay(now); monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const days = [...Array(7)].map((_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i);
+    return sum(list.filter(t => t.type === "out" && sameDay(t.ts, d))); });
+  const max = Math.max(...days, 1);
+  const todayIdx = (now.getDay() + 6) % 7;
+  const sel = selDay ?? todayIdx;
+  $("week").innerHTML = days.map((v, i) => `<button class="day ${v ? "has" : ""} ${i === sel ? "sel" : ""}" data-i="${i}" aria-label="${["Luni","Marți","Miercuri","Joi","Vineri","Sâmbătă","Duminică"][i]}: ${fmt(v)} lei"><span class="col"><i style="height:${v / max * 100}%"></i></span>${"LMMJVSD"[i]}</button>`).join("");
+  $("weeksum").textContent = selDay === null ? fmt(days.reduce((a, b) => a + b, 0)) + " lei" : fmt(days[sel]) + " lei în ziua aleasă";
+
+  const byCat = {};
+  month.filter(t => t.type === "out").forEach(t => {
+    const c = byCat[catKey(t)] || (byCat[catKey(t)] = {sum: 0, subs: {}});
+    const s = t.sub || "Fără subcategorie";
+    c.sum += t.amount; c.subs[s] = (c.subs[s] || 0) + t.amount;
+  });
+  const cats = Object.entries(byCat).sort((a, b) => b[1].sum - a[1].sum);
+  $("cats").innerHTML = cats.length ? `<div class="split" aria-hidden="true">${cats.map(([k, c]) => `<i style="flex:${c.sum};background:${esc(CATS[k][1])}"></i>`).join("")}</div>`
+    + cats.map(([k, c]) => `<button class="cat" data-cat="${esc(k)}" aria-expanded="${openCat === k}">${icon(k)}<span>${esc(CATS[k][0])}<br><small>${Math.round(c.sum / spent * 100)}% din cheltuieli ${openCat === k ? "▴" : "▾"}</small></span><b class="num">${fmt(c.sum)} lei</b></button>`
+      + (openCat === k ? `<div class="subs num">${Object.entries(c.subs).sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div><span>${esc(s)}</span><span>${fmt(v)} lei</span></div>`).join("")}</div>` : "")).join("")
+    : `<p class="empty">Nicio cheltuială luna aceasta.</p>`;
+
+  const limits = isDemo ? [{id: "d1", cat: "food", amount: 150000}, {id: "d2", cat: "fun", amount: 5000}] : cfg.limits;
+  $("limitmonth").textContent = now.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
+  $("limits").innerHTML = limits.length ? sortBy(limits.filter(catOk), "limits", l => l.id).map(l => {
+    const used = sum(month.filter(t => inLimit(t, l)));
+    const rest = l.amount - used, p = Math.round(used / l.amount * 100);
+    const lc = limitCats(l).filter(k => CATS[k]);
+    const where = lc.length > 1 ? lc.length + " categorii" : CATS[lc[0]][0] + " · " + (l.sub || "toată categoria");
+    return `<div class="lwrap"><button class="card limit" data-limit="${esc(l.id)}"><span class="top">${limitIcon(l)}<span><strong>${esc(limitTitle(l))}</strong><small>${esc(where)}</small></span><b class="num">${p}%</b><span class="dots" role="button" tabindex="0" data-menu="limits" aria-label="Opțiuni widget">${DOTS}</span></span>`
+      + `<span class="bar" style="display:block"><i class="${rest < 0 ? "over" : ""}" style="width:${Math.min(p, 100)}%"></i></span>`
+      + `<span class="nums num"><span>Consumat <b>${fmt(used)} lei</b></span><span>${rest < 0 ? "Depășit cu" : "Rămas"} <b class="${rest < 0 ? "over" : "ok"}">${fmt(Math.abs(rest))} lei</b></span></span>`
+      + `<small>din ${fmt(l.amount)} lei pe lună</small></button></div>`;
+  }).join("") : `<section class="card"><p class="empty">Nu ai încă niciun buget. Apasă butonul + ca să creezi primul, de exemplu pentru Mâncare.</p></section>`;
+
+  detailData = {limits, month, isDemo};
+  applyOrder();
+  if (!$("detail").hidden) detailRender();
+
+  let last = null;
+  const cut = startOfDay(now).getTime() - 2 * 864e5;
+  const recent = list.filter(t => t.ts >= cut);
+  $("morerow").hidden = !(recent.length < list.length);
+  $("more").textContent = "Mai mult";
+  const rowsHTML = (arr, empty) => { let last = null; return arr.length ? arr.map(t => {
+    let head = "";
+    const key = startOfDay(t.ts).getTime();
+    if (key !== last) {
+      last = key;
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const label = sameDay(key, now) ? "Azi" : sameDay(key, y) ? "Ieri" : new Date(key).toLocaleDateString("ro-RO", {day:"numeric", month:"long", year: new Date(key).getFullYear() === now.getFullYear() ? undefined : "numeric"});
+      head = `<div class="daytitle"><span>${label}</span></div>`;
+    }
+    const k = catKey(t);
+    const time = new Date(t.ts).toLocaleTimeString("ro-RO", {hour:"2-digit", minute:"2-digit"});
+    return head + `<button class="tx" data-id="${esc(t.id)}">${icon(k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(CATS[k][0])}</strong><span>${[t.type === "sout" ? "din economii" : t.type === "deposit" && t.cat === "income" ? "în economii" : "", t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : MOVES[t.type] && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
+      + (openTx === t.id && !isDemo ? `<div class="actions"><button class="edit" data-edit="${esc(t.id)}">Editează</button><button class="del" data-del="${esc(t.id)}">Șterge tranzacția</button></div>` : "");
+  }).join("") : empty; };
+  $("list").innerHTML = rowsHTML(recent, `<p class="empty">${list.length ? "Nicio tranzacție în ultimele 3 zile." : "Apasă „Adaugă” ca să notezi prima cheltuială."}</p>`);
+  if (!$("alltx").hidden) {
+    const fl = applyFilter(list, now), active = JSON.stringify(filt) !== JSON.stringify(F0);
+    $("alllist").innerHTML = rowsHTML(fl, `<p class="empty">${list.length ? "Nicio tranzacție pentru filtrele alese." : "Nicio tranzacție încă."}</p>`);
+    $("fcount").textContent = fl.length === 1 ? "1 tranzacție" : fl.length + " tranzacții";
+    $("fdot").hidden = !active;
+    const custom = !!(filt.from || filt.to);
+    const ip = ["all", "7", "30", "90", "365"].indexOf(filt.period);
+    $("fperiod").style.setProperty("--i", Math.max(ip, 0)); $("fperiod").classList.toggle("none", custom);
+    $("fperiod").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(!custom && b.dataset.v === filt.period)));
+    $("fkind").style.setProperty("--i", ["all", "out", "in"].indexOf(filt.kind));
+    $("fkind").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === filt.kind)));
+    if ($("ffrom").value !== filt.from) $("ffrom").value = filt.from;
+    if ($("fto").value !== filt.to) $("fto").value = filt.to;
+    if ($("fq").value !== filt.q) $("fq").value = filt.q;
+  }
+  if (!$("savview").hidden) {
+    const sl = list.filter(t => SAV_TYPES.includes(t.type));
+    $("savbal").textContent = fmt(isDemo ? balance(list) : savingsBalance()) + " lei";
+    $("savcount").textContent = sl.length === 1 ? "1 tranzacție" : sl.length + " tranzacții";
+    $("savlist").innerHTML = rowsHTML(sl, `<p class="empty">Nicio tranzacție în contul de economii încă. Folosește butoanele de mai sus.</p>`);
+  }
+}
+
+/* ---------- foaia de adăugare ---------- */
+let savEdit = false, fromSavings = false, mode = "tx", raw = "", type = "out", cat = "", sub = [], lcats = [], draft = [], adding = false, subAdding = false;
+function sheetRender() {
+  rebuild();
+  if (cat && !CATS[cat]) { cat = ""; sub = []; }
+  const [i, d] = raw.split(",");
+  $("amount").innerHTML = `${Number(i || 0).toLocaleString("ro-RO")}${d !== undefined ? "," + d : ""} <small>lei</small>`;
+  const isTx = mode === "tx" || mode === "edit", isNew = mode === "tx", isLimit = mode === "limit";
+  $("sheettitle").textContent = isLimit ? (limitId ? "Editează bugetul" : "Buget nou") : isNew ? (fromSavings ? "Cont de economii" : "Tranzacție nouă") : isTx ? "Editează tranzacția" : "Buget lunar de bază";
+  $("daterow").hidden = !isTx;
+  $("memo").placeholder = isLimit ? "Nume buget (opțional)" : "Notă (opțional), ex. Lidl";
+  $("dellimit").hidden = !(isLimit && limitId);
+  $("type").hidden = !isNew;
+  $("dir").querySelector("[data-v=deposit]").hidden = true;
+  $("memo").hidden = !(isTx || isLimit);
+  $("dir").hidden = !(isNew && MOVES[type]);
+  $("keys").hidden = false;
+  $("amount").className = "amount num" + (isTx ? " t-" + type : "");
+  const picking = (isTx && type === "out") || isLimit;
+  const income = isTx && type === "in";
+  const on = k => isLimit ? lcats.includes(k) : k === cat;
+  const allKeys = Object.keys(CATS).filter(k => !isSpecial(k));
+  const allOn = allKeys.every(k => lcats.includes(k));
+  $("tiles").hidden = !(picking || income);
+  const x1 = $("tiles").scrollLeft;
+  $("tiles").innerHTML = (isLimit ? `<button class="tile" data-all="1" aria-pressed="${allOn}"><span class="ico">✓</span>Toate</button>` : "") + Object.keys(CATS).filter(k => income ? k === "income" : !isSpecial(k)).map(k => `<button class="tile" data-v="${esc(k)}" aria-pressed="${on(k)}">${icon(k)}${esc(CATS[k][0])}${on(k) && cat === k && sub.length ? `<em>${sub.length > 1 ? sub.length + " alese" : esc(sub[0])}</em>` : ""}</button>`).join("")
+    + (income ? "" : `<button class="tile plus" data-new="cat"><span class="ico">+</span>Categorie</button>`);
+  $("tiles").scrollLeft = x1;
+  $("subbtn").hidden = !(isLimit && lcats.length === 1 && CATS[lcats[0]]);
+  if (!$("subbtn").hidden) $("subbtn").textContent = sub.length ? `Subcategorii: ${sub.length > 1 ? sub.length + " alese" : sub[0]}` : `Alege subcategorii la ${CATS[lcats[0]][0]}`;
+  $("newrow").hidden = !picking || !adding;
+  if (!$("subwin").hidden) subRender();
+  [...$("type").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (MOVES[type] ? "save" : type)));
+  [...$("dir").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === type));
+  const noCat = picking && (isLimit ? !lcats.length : !cat);
+  $("save").disabled = !toBani() || !store || noCat || (isLimit && !loaded);
+  $("save").textContent = !store ? "Se încarcă…" : noCat && toBani() ? "Alege o categorie" : !isTx ? "Salvează bugetul" : isNew ? "Salvează" : "Salvează modificările";
+  const spare = savingsBalance() + (mode === "edit" ? editOld : 0);
+  if (isTx && (type === "unsave" || (type === "out" && (fromSavings || savEdit))) && toBani() > spare) {
+    $("save").disabled = true;
+    $("save").textContent = `Ai doar ${fmt(Math.max(spare, 0))} lei în economii`;
+  }
+}
+const toBani = () => Math.round(parseFloat((raw || "0").replace(",", ".")) * 100);
+let fresh = false, editOld = 0;
+function press(k) {
+  if (fresh && k !== "⌫") raw = "";
+  fresh = false;
+  if (k === "⌫") raw = raw.slice(0, -1);
+  else if (k === ",") { if (!raw.includes(",")) raw = (raw || "0") + ","; }
+  else {
+    const [i, d] = raw.split(",");
+    if (d !== undefined ? d.length < 2 : i.length < 7) raw = raw === "0" ? k : raw + k;
+  }
+  sheetRender();
+}
+function openSheet(m) {
+  fresh = false; fromSavings = false; savEdit = false; mode = m; raw = ""; type = "out"; cat = ""; sub = []; adding = false; $("memo").value = "";
+  lcats = []; $("subwin").hidden = true; $("tiles").scrollLeft = 0;
+  $("date").value = $("date").max = isoDay(new Date());
+  if (m === "budget" && budget) raw = String(budget / 100).replace(".", ",");
+  clearTimeout(closeTimer); $("scrim").classList.remove("closing");
+  $("scrim").hidden = false; document.body.style.overflow = "hidden"; sheetRender(); $("close").focus({preventScroll: true});
+}
+let closeTimer;
+function closeSheet() {
+  if ($("scrim").classList.contains("closing")) return;
+  $("scrim").classList.add("closing"); $("add").focus({preventScroll: true});
+  const done = () => { $("scrim").hidden = true; $("scrim").classList.remove("closing"); document.body.style.overflow = ""; };
+  closeTimer = setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+
+async function run(action) {
+  try { await action(); warn = ""; }
+  catch (e) { warn = e && e.code === "quota_exceeded" ? "Spațiul de date e plin. Șterge câteva tranzacții vechi." : "Nu s-a putut salva. Încearcă din nou."; }
+  render();
+}
+
+function openEdit(t) {
+  openSheet("edit"); rebuild();
+  savEdit = t.type === "sout" || (t.type === "deposit" && t.cat === "income");
+  editId = t.id; type = t.type === "sout" ? "out" : savEdit ? "in" : t.type; raw = String(t.amount / 100).replace(".", ",");
+  fresh = true; editOld = t.amount;
+  cat = type === "out" ? catKey(t) : type === "in" ? "income" : ""; sub = MOVES[type] ? [] : [...subsList(t)];
+  $("date").value = isoDay(new Date(t.ts));
+  $("memo").value = t.memo || "";
+  sheetRender();
+  showSelected();
+}
+function showSelected() {
+  const on = $("tiles").querySelector("[aria-pressed=true]");
+  if (on) $("tiles").scrollLeft += on.getBoundingClientRect().left - $("tiles").getBoundingClientRect().left - 100;
+}
+
+/* bugete pe categorii și bara de jos */
+let tab = "dash", limitId = null;
+function openLimit(l) {
+  limitId = l ? l.id : null; openSheet("limit");
+  if (l) { lcats = [...limitCats(l)].filter(k => CATS[k]); cat = lcats[0] || ""; sub = lcats.length === 1 ? [...subsList(l)] : []; raw = String(l.amount / 100).replace(".", ","); $("memo").value = l.name || ""; sheetRender(); showSelected(); }
+}
+$("tabs").onclick = e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  tab = b.dataset.tab;
+  $("tabs").classList.toggle("second", tab === "limits");
+  [...$("tabs").children].forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
+  $("view-dash").hidden = tab !== "dash"; $("view-limits").hidden = tab !== "limits";
+  $("add").setAttribute("aria-label", tab === "limits" ? "Adaugă buget" : "Adaugă tranzacție");
+  window.scrollTo(0, 0);
+};
+$("limits").onclick = e => {
+  const b = e.target.closest("[data-limit]"); if (!b) return;
+  openDetail(b.dataset.limit);
+};
+$("detailclose").onclick = closeDetail;
+/* widget menu + reorder */
+let orderKind = "dash";
+function closePop() { $("pop").hidden = true; }
+document.addEventListener("click", e => {
+  const d = e.target.closest(".dots");
+  if (!d) { if (!e.target.closest("#pop")) closePop(); return; }
+  e.stopPropagation();
+  if (!$("pop").hidden && $("pop").dataset.src === d.dataset.menu + "|" + (d.closest("[data-w],.lwrap") || {}).className) { return closePop(); }
+  orderKind = d.dataset.menu;
+  $("pop").innerHTML = `<p>Editează widget-ul</p><button id="popgo">Schimbă ordinea</button>`;
+  $("pop").hidden = false;
+  const r = d.getBoundingClientRect(), w = $("pop").offsetWidth, h = $("pop").offsetHeight;
+  $("pop").style.left = Math.max(16, Math.min(innerWidth - w - 16, r.right - w)) + "px";
+  $("pop").style.top = Math.max(16, Math.min(innerHeight - h - 16, r.bottom + 6)) + "px";
+  $("popgo").onclick = () => { closePop(); openOrder(); };
+}, true);
+addEventListener("scroll", closePop, {passive: true});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("span.dots")) e.target.click(); });
+function orderItems() {
+  return orderKind === "dash" ? sortBy(Object.keys(DASH_W), "dash", x => x).map(id => ({id, name: DASH_W[id]}))
+    : sortBy(detailData.limits.filter(catOk), "limits", l => l.id).map(l => ({id: l.id, name: limitTitle(l)}));
+}
+function openOrder() {
+  $("orderlist").innerHTML = orderItems().map(i => `<div class="orow" data-id="${esc(i.id)}"><span>${esc(i.name)}</span><span class="grip" tabindex="0" role="button" aria-label="Mută ${esc(i.name)}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span></div>`).join("");
+  clearTimeout(orderTimer); $("order").classList.remove("closing"); $("order").hidden = false; document.body.style.overflow = "hidden";
+}
+let orderTimer;
+function closeOrder() {
+  if ($("order").classList.contains("closing")) return;
+  $("order").classList.add("closing");
+  const done = () => { $("order").hidden = true; $("order").classList.remove("closing"); document.body.style.overflow = ""; };
+  orderTimer = setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+function saveOrder() {
+  const ids = [...$("orderlist").children].map(r => r.dataset.id);
+  cfg = {...cfg, order: {...(cfg.order || {}), [orderKind]: ids}};
+  saveSettings();
+}
+$("orderclose").onclick = closeOrder;
+$("order").onclick = e => { if (e.target === $("order")) closeOrder(); };
+let drag = null;
+$("orderlist").addEventListener("pointerdown", e => {
+  const g = e.target.closest(".grip"); if (!g) return;
+  e.preventDefault(); g.setPointerCapture(e.pointerId);
+  drag = {row: g.parentElement, id: e.pointerId}; drag.row.classList.add("drag");
+});
+$("orderlist").addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const rows = [...$("orderlist").children].filter(r => r !== drag.row);
+  const next = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; });
+  if (next ? drag.row.nextSibling !== next : drag.row !== $("orderlist").lastElementChild) $("orderlist").insertBefore(drag.row, next || null);
+});
+const endDrag = e => { if (!drag || e.pointerId !== drag.id) return; drag.row.classList.remove("drag"); drag = null; saveOrder(); };
+$("orderlist").addEventListener("pointerup", endDrag);
+$("orderlist").addEventListener("pointercancel", endDrag);
+$("orderlist").addEventListener("keydown", e => {
+  const g = e.target.closest(".grip"); if (!g || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  e.preventDefault(); const row = g.parentElement;
+  if (e.key === "ArrowUp" && row.previousElementSibling) row.parentElement.insertBefore(row, row.previousElementSibling);
+  if (e.key === "ArrowDown" && row.nextElementSibling) row.parentElement.insertBefore(row.nextElementSibling, row);
+  g.focus({preventScroll: true}); saveOrder();
+});
+$("detail").onclick = e => { if (e.target === $("detail")) closeDetail(); };
+$("detailedit").onclick = () => {
+  const l = cfg.limits.find(x => x.id === detailId); if (!l) return;
+  clearTimeout(detailTimer); $("detail").hidden = true; openLimit(l);
+};
+$("dellimit").onclick = () => {
+  if (!store || !loaded) return;
+  cfg = {...cfg, limits: cfg.limits.filter(l => l.id !== limitId)};
+  saveSettings(); closeSheet();
+};
+
+$("keys").innerHTML = ["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => `<button aria-label="${k === "⌫" ? "Șterge cifra" : k}">${k}</button>`).join("");
+$("keys").onclick = e => { const b = e.target.closest("button"); if (b) press(b.textContent); };
+$("add").onclick = () => tab === "limits" ? openLimit() : openSheet("tx");
+$("transfer").onclick = () => { openSheet("tx"); fromSavings = true; type = "in"; sheetRender(); };
+$("savlist").onclick = $("list").onclick;
+$("dir").onclick = e => { if (e.target.dataset.v) { type = e.target.dataset.v; sheetRender(); } };
+$("setbudget").onclick = () => openSheet("budget");
+$("close").onclick = closeSheet;
+$("scrim").onclick = e => { if (e.target === $("scrim")) closeSheet(); };
+$("type").onclick = e => { if (e.target.dataset.v) { type = e.target.dataset.v; cat = ""; sub = []; adding = false; sheetRender(); } };
+/* fereastra cu subcategorii */
+let winCat = "", subTimer;
+function subRender() {
+  if (!CATS[winCat]) return;
+  $("subicon").innerHTML = icon(winCat);
+  $("subtitle").textContent = CATS[winCat][0];
+  const own = cfg.subs[winCat] || [], chosen = s => s ? draft.includes(s) : !draft.length;
+  $("subgrid").innerHTML = `<div class="opt"><button data-v="" aria-pressed="${chosen("")}">${mode === "limit" ? "Toată categoria" : "Fără subcategorie"}</button></div>`
+    + subsOf(winCat).map(s => `<div class="opt"><button data-v="${esc(s)}" aria-pressed="${chosen(s)}">${esc(s)}</button>${own.includes(s) ? `<button class="x" data-x="${esc(s)}" aria-label="Șterge ${esc(s)}">×</button>` : ""}</div>`).join("")
+    + `<div class="opt"><button class="plus" data-new="1">+ Subcategorie</button></div>`;
+  $("subrow").hidden = !subAdding;
+  $("drop").hidden = !cfg.cats.some(c => c.id === winCat);
+  $("drop").textContent = "Șterge această categorie";
+}
+function openSub(k) {
+  winCat = k; subAdding = false; draft = cat === k ? [...sub] : [];
+  clearTimeout(subTimer); $("subwin").classList.remove("closing"); $("subwin").hidden = false;
+  subRender(); $("subclose").focus({preventScroll: true});
+}
+function closeSub() {
+  $("subwin").classList.add("closing");
+  subTimer = setTimeout(() => { $("subwin").hidden = true; $("subwin").classList.remove("closing"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+function pick(s) { draft = !s ? [] : draft.includes(s) ? draft.filter(x => x !== s) : [...draft, s]; subRender(); }
+$("subdone").onclick = () => {
+  if ($("subwin").classList.contains("closing")) return;
+  cat = winCat; sub = [...draft]; if (mode === "limit") lcats = [winCat]; closeSub(); sheetRender();
+};
+$("tiles").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.new) { if (!loaded) return; adding = true; $("newname").value = ""; sheetRender(); return $("newname").focus({preventScroll: true}); }
+  adding = false;
+  if (mode === "limit") {
+    const all = Object.keys(CATS).filter(k => !isSpecial(k));
+    const k = b.dataset.v;
+    lcats = b.dataset.all ? (all.every(x => lcats.includes(x)) ? [] : all) : lcats.includes(k) ? lcats.filter(x => x !== k) : [...lcats, k];
+    if (lcats.length !== 1 || lcats[0] !== cat) sub = [];
+    cat = lcats.length === 1 ? lcats[0] : "";
+    return sheetRender();
+  }
+  sheetRender(); openSub(b.dataset.v);
+};
+$("subbtn").onclick = () => { if (lcats.length === 1) openSub(lcats[0]); };
+$("subgrid").onclick = e => {
+  const b = e.target.closest("button"); if (!b || $("subwin").classList.contains("closing")) return;
+  if (b.dataset.new) { if (!loaded) return; subAdding = true; $("subname").value = ""; subRender(); return $("subname").focus({preventScroll: true}); }
+  if (b.dataset.x !== undefined) {
+    if (!loaded) return;
+    cfg = {...cfg, subs: {...cfg.subs, [winCat]: cfg.subs[winCat].filter(s => s !== b.dataset.x)}};
+    draft = draft.filter(s => s !== b.dataset.x);
+    if (cat === winCat) sub = sub.filter(s => s !== b.dataset.x);
+    saveSettings(); return sheetRender();
+  }
+  pick(b.dataset.v);
+};
+$("subclose").onclick = closeSub;
+$("subwin").onclick = e => { if (e.target === $("subwin")) closeSub(); };
+let saving = Promise.resolve();
+function saveSettings() {
+  const next = {budget, ...cfg};
+  saving = saving.then(() => run(() => store.saveSettings(next)));
+  render();
+}
+const matches = name => s => s.toLowerCase() === name.toLowerCase();
+function addCat() {
+  const name = $("newname").value.trim(); if (!name || !store) return;
+  let id = Object.keys(CATS).find(k => !isSpecial(k) && matches(name)(CATS[k][0]));
+  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length]}]}; saveSettings(); }
+  adding = false;
+  if (mode === "limit") { lcats = [...lcats, id]; cat = lcats.length === 1 ? id : ""; sub = []; return sheetRender(); }
+  cat = id; sub = []; sheetRender(); openSub(id);
+}
+function addSub() {
+  const name = $("subname").value.trim(); if (!name || !store) return;
+  const found = subsOf(winCat).find(matches(name));
+  if (!found) { cfg = {...cfg, subs: {...cfg.subs, [winCat]: [...(cfg.subs[winCat] || []), name]}}; saveSettings(); }
+  subAdding = false;
+  const added = found || name;
+  if (!draft.includes(added)) draft = [...draft, added];
+  subRender();
+}
+$("newok").onclick = addCat;
+$("newname").onkeydown = e => { if (e.key === "Enter") addCat(); };
+$("subok").onclick = addSub;
+$("subname").onkeydown = e => { if (e.key === "Enter") addSub(); };
+$("drop").onclick = () => {
+  if (!store || !loaded) return;
+  const {[winCat]: gone, ...subs} = cfg.subs;
+  cfg = {order: cfg.order, cats: cfg.cats.filter(c => c.id !== winCat), subs, limits: cfg.limits.map(l => ({...l, cats: limitCats(l).filter(k => k !== winCat)})).filter(l => l.cats.length).map(l => ({...l, cat: l.cats[0]}))};
+  lcats = lcats.filter(k => k !== winCat);
+  if (cat === winCat) { cat = ""; sub = []; }
+  closeSub(); saveSettings(); sheetRender();
+};
+$("cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { openCat = openCat === b.dataset.cat ? null : b.dataset.cat; render(); } };
+$("save").onclick = () => {
+  const amount = toBani(); if (!amount || !store || $("scrim").classList.contains("closing")) return;
+  if (mode !== "budget" && mode !== "limit" && type === "out" && !cat) return;
+  if (mode === "budget") { budget = amount; saveSettings(); }
+  else if (mode === "limit") {
+    if (!loaded) return;
+    if (!lcats.length) return;
+    const one = lcats.length === 1, keep = one ? sub : [];
+    const l = {id: limitId || "b" + Date.now(), cat: lcats[0], cats: lcats, subs: keep, sub: keep.join(", "), amount, name: $("memo").value.trim()};
+    cfg = {...cfg, limits: limitId ? cfg.limits.map(x => x.id === limitId ? l : x) : [...cfg.limits, l]};
+    saveSettings();
+  } else if (mode === "edit") {
+    const t = txs.find(x => x.id === editId), today = isoDay(new Date());
+    if (t) {
+      const d = new Date(t.ts), picked = $("date").value;
+      if (picked) { const [y, mo, day] = (picked < today ? picked : today).split("-").map(Number); d.setFullYear(y, mo - 1, day); }
+      const patch = {amount, ts: d.getTime(), memo: $("memo").value.trim(), ...(type === "out" ? {cat, subs: sub, sub: sub.join(", ")} : type === "in" ? {subs: sub, sub: sub.join(", ")} : {})};
+      openTx = null; selDay = null; run(() => store.update(t.id, patch));
+    }
+  } else {
+    const d = new Date(), today = isoDay(d);
+    const picked = $("date").value && $("date").value < today ? $("date").value : today;
+    const [y, mo, day] = picked.split("-").map(Number);
+    d.setFullYear(y, mo - 1, day);
+    const stype = fromSavings ? (type === "out" ? "sout" : type === "in" ? "deposit" : type) : type;
+    const tx = {amount, type: stype, cat: MOVES[type] ? "transfer" : type === "in" ? "income" : cat, sub: MOVES[type] || sub.join(", "), subs: MOVES[type] ? [] : sub, memo: $("memo").value.trim(), ts: d.getTime()};
+    selDay = null; run(() => store.add(tx));
+  }
+  closeSheet();
+};
+document.addEventListener("keydown", e => {
+  if (!$("detail").hidden && e.key === "Escape") return closeDetail();
+  if (!$("savview").hidden && $("scrim").hidden && $("alltx").hidden && e.key === "Escape") return closeSav();
+  if ($("scrim").hidden) return;
+  if (!$("subwin").hidden) { if (e.key === "Escape") closeSub(); return; }
+  if (e.key === "Escape") return closeSheet();
+  if (e.target === $("memo") || e.target === $("date") || e.target === $("newname")) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === "," || e.key === ".") press(",");
+  else if (e.key === "Backspace") press("⌫");
+});
+$("week").onclick = e => { const b = e.target.closest(".day"); if (b) { selDay = selDay === +b.dataset.i ? null : +b.dataset.i; render(); } };
+function applyFilter(list, now) {
+  let a = list;
+  if (filt.from || filt.to) {
+    const f = filt.from ? new Date(filt.from + "T00:00:00").getTime() : -Infinity, t = filt.to ? new Date(filt.to + "T23:59:59.999").getTime() : Infinity;
+    a = a.filter(x => x.ts >= f && x.ts <= t);
+  } else if (filt.period !== "all") {
+    const c = startOfDay(now).getTime() - (Number(filt.period) - 1) * 864e5;
+    a = a.filter(x => x.ts >= c);
+  }
+  if (filt.kind !== "all") a = a.filter(x => kindOf(x) === filt.kind);
+  if (filt.q.trim()) {
+    const q = filt.q.trim().toLowerCase();
+    a = a.filter(x => { const k = catKey(x); return [CATS[k] && CATS[k][0], x.sub, x.memo].filter(Boolean).join(" ").toLowerCase().includes(q); });
+  }
+  return a;
+}
+$("ftoggle").onclick = () => { const h = $("fpanel").hidden; $("fpanel").hidden = !h; $("ftoggle").setAttribute("aria-expanded", String(h)); };
+$("fperiod").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; filt = {...filt, period: b.dataset.v, from: "", to: ""}; render(); };
+$("fkind").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; filt = {...filt, kind: b.dataset.v}; render(); };
+$("ffrom").onchange = () => { filt = {...filt, from: $("ffrom").value}; render(); };
+$("fto").onchange = () => { filt = {...filt, to: $("fto").value}; render(); };
+$("fq").oninput = () => { filt = {...filt, q: $("fq").value}; render(); };
+$("freset").onclick = () => { filt = {...F0}; render(); };
+let savTimer;
+function openSav() {
+  clearTimeout(savTimer); $("savview").classList.remove("closing"); $("savview").hidden = false; $("savview").scrollTop = 0;
+  document.body.style.overflow = "hidden"; openTx = null; render(); $("savback").focus({preventScroll: true});
+}
+function closeSav() {
+  if ($("savview").classList.contains("closing")) return;
+  $("savview").classList.add("closing"); openTx = null;
+  savTimer = setTimeout(() => { $("savview").hidden = true; $("savview").classList.remove("closing"); if ($("scrim").hidden) document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+$("savback").onclick = closeSav;
+$("savacts").onclick = e => { const b = e.target.closest("[data-sv]"); if (!b) return; openSheet("tx"); fromSavings = true; type = b.dataset.sv; sheetRender(); };
+document.querySelector("[data-w=savings]").onclick = e => { if (e.target.closest("button")) return; openSav(); };
+document.querySelector("[data-w=savings]").onkeydown = e => { if (e.key === "Enter" && e.target === e.currentTarget) openSav(); };
+let allTimer;
+$("more").onclick = () => { openTx = null; clearTimeout(allTimer); $("alltx").classList.remove("closing"); $("alltx").hidden = false; document.body.style.overflow = "hidden"; render(); $("allclose").focus({preventScroll: true}); };
+function closeAll() {
+  if ($("alltx").classList.contains("closing")) return;
+  $("alltx").classList.add("closing"); openTx = null;
+  allTimer = setTimeout(() => { $("alltx").hidden = true; $("alltx").classList.remove("closing"); if ($("scrim").hidden) document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+$("allclose").onclick = closeAll;
+$("alltx").onclick = e => { if (e.target === $("alltx")) closeAll(); };
+$("list").onclick = e => {
+  const del = e.target.closest("[data-del]"), row = e.target.closest("[data-id]");
+  const edit = e.target.closest("[data-edit]");
+  if (del && store) { openTx = null; run(() => store.remove(del.dataset.del)); }
+  else if (edit) { const t = txs.find(x => x.id === edit.dataset.edit); if (t) openEdit(t); }
+  else if (row) { openTx = openTx === row.dataset.id ? null : row.dataset.id; render(); }
+};
+$("alllist").onclick = $("list").onclick;
+
+/* ---------- stocare: privată în cont, altfel în browser ---------- */
+function localStore() {
+  const KEY = "banut";
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { txs = s.txs || []; budget = s.budget || 0; cfg = readCfg(s); } } catch (e) {}
+  const persist = () => localStorage.setItem(KEY, JSON.stringify({txs, budget, ...cfg}));
+  store = {
+    add: async t => { txs = [...txs, {...t, id: "l" + Date.now()}]; persist(); },
+    remove: async id => { txs = txs.filter(t => t.id !== id); persist(); },
+    update: async (id, patch) => { txs = txs.map(t => t.id === id ? {...t, ...patch} : t); persist(); },
+    saveSettings: async () => persist()
+  };
+  loaded = true; render(); if (!$("scrim").hidden) sheetRender();
+}
+async function start() {
+  render();
+  let db = null, uid = null;
+  try {
+    if (window.claude && window.claude.use) {
+      db = await window.claude.use("db");
+      const user = await window.claude.use("user");
+      uid = user ? await user.id() : null;
+    }
+  } catch (e) {}
+  if (!db || !uid) return localStore();
+  const settings = db.doc("data/users/" + uid + "/settings");
+  const ledger = db.collection("data/users/" + uid + "/ledger/tx");
+  store = {
+    add: t => ledger.add(t),
+    remove: id => ledger.doc(id).delete(),
+    update: (id, patch) => ledger.doc(id).update(patch),
+    saveSettings: v => settings.set(v)
+  };
+  if (!$("scrim").hidden) sheetRender();
+  let gotS = false, gotT = false, gotM = false;
+  const timer = setTimeout(() => { warn = "Datele nu pot fi încărcate încă. Verifică internetul."; render(); }, 10000);
+  const ready = () => { if (gotS && gotT && gotM) { loaded = true; clearTimeout(timer); warn = ""; } render(); };
+  const fail = () => { clearTimeout(timer); warn = "Datele nu pot fi încărcate acum."; render(); };
+  settings.onSnapshot(s => { const d = s.exists ? s.data() : {}; budget = Number(d.budget) || 0; cfg = readCfg(d); if (!s.metadata.fromCache || s.exists) gotS = true; ready(); if (!$("scrim").hidden) sheetRender(); }, fail);
+  ledger.where("type", "in", SAV_TYPES).limit(1000).onSnapshot(q => { moves = q.docs.map(d => d.data()); if (!q.metadata.fromCache || !q.empty) gotM = true; ready(); }, fail);
+  ledger.orderBy("ts", "desc").limit(1000).onSnapshot(q => { txs = q.docs.map(d => ({...d.data(), id: d.id})); if (!q.metadata.fromCache || !q.empty) gotT = true; ready(); }, fail);
+}
+(function () {
+  const KEY = "banut", msg = t => { $("bkmsg").textContent = t; };
+  $("bkexp").onclick = async () => {
+    let raw; try { raw = localStorage.getItem(KEY) || JSON.stringify({txs: [], budget: 0}); } catch (e) { return msg("Nu pot citi datele."); }
+    const name = `banut-${isoDay(new Date())}.json`, file = new File([raw], name, {type: "application/json"});
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: "Copie Bănuț"}); return msg("Copie trimisă."); } }
+    catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg("Copie descărcată: " + name);
+  };
+  $("bkimp").onclick = () => $("bkfile").click();
+  $("bkfile").onchange = async () => {
+    const f = $("bkfile").files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.txs)) throw 0;
+      if (!confirm(`Înlocuiești datele de acum cu cele din copie (${d.txs.length} tranzacții)?`)) return;
+      localStorage.setItem(KEY, JSON.stringify(d)); location.reload();
+    } catch (e) { msg("Fișierul nu pare o copie Bănuț."); }
+    finally { $("bkfile").value = ""; }
+  };
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+start();
+</script>
+
+</body>
+</html>
