@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07101f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{background:#07101f}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,input.field,.frange input,#memo,#fq,#newname,#subname,#date{font-size:16px}
+</style>
 <title>Bănuț</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -44,7 +47,7 @@ h2{font-size:14px;font-weight:600;margin:0;color:var(--muted)}
 .hero p{margin:0;color:var(--muted)}
 .big{font-family:var(--display);font-weight:700;font-size:clamp(46px,15vw,64px);line-height:1.1;margin:6px 0 2px;overflow-wrap:anywhere}
 .big small{font-size:.42em;font-weight:500;color:var(--muted)}
-.big.over{color:var(--over)}
+.big.over,.big.over small{color:var(--over)}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:16px 8px 10px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
 .bar i.over{background:var(--over)}
