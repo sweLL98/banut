@@ -42,6 +42,12 @@ body::before{top:-200px;bottom:-200px}
 .tplrow::-webkit-scrollbar{display:none}
 .tplchip{flex:none;padding:8px 14px;border-radius:30px;background:var(--key);box-shadow:var(--glass-edge);font-size:13px;font-weight:600;white-space:nowrap}
 
+.monthnav{align-self:center;display:flex;align-items:center;gap:2px;padding:3px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%)}
+.mbtn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--fg)}
+.mbtn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mbtn:disabled{opacity:.3;cursor:default}
+.mlabel{min-width:116px;text-align:center;font-weight:600;font-size:13.5px;text-transform:capitalize;padding:5px 4px}
+.pastnote{align-self:center;color:var(--accent);font-size:13px;font-weight:600;padding:2px 10px}
 </style>
 <title>Bănuț</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
@@ -271,6 +277,8 @@ button.cat{width:100%;text-align:left}
 <body>
 
 <main>
+  <div class="monthnav" id="monthnav"><button class="mbtn" id="mprev" aria-label="Luna anterioară"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mlabel" id="mlabel" aria-live="polite"></button><button class="mbtn" id="mnext" aria-label="Luna următoare"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <button class="pastnote" id="pastnote" hidden>Înapoi la luna curentă</button>
   <div class="note" id="note" hidden></div>
   <div class="view" id="view-dash">
   <section class="hero">
@@ -288,8 +296,8 @@ button.cat{width:100%;text-align:left}
     <div class="cardhead"><h2>Săptămâna aceasta</h2><b class="num" id="weeksum"></b><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div>
     <div class="week" id="week"></div>
   </section>
-  <section class="card" data-w="cats"><div class="cardhead"><h2>Categorii, luna aceasta</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="cats"></div></section>
-  <section class="card" data-w="list"><div class="cardhead"><h2>Tranzacții recente</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="list"></div><div class="morerow" id="morerow" hidden><button class="more" id="more"></button></div></section>
+  <section class="card" data-w="cats"><div class="cardhead"><h2 id="catstitle">Categorii, luna aceasta</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="cats"></div></section>
+  <section class="card" data-w="list"><div class="cardhead"><h2 id="listtitle">Tranzacții recente</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="list"></div><div class="morerow" id="morerow" hidden><button class="more" id="more"></button></div></section>
   </div>
   <div class="view" id="view-limits" hidden>
     <div class="pagehead"><h1>Bugete</h1><p id="limitmonth"></p></div>
@@ -451,7 +459,7 @@ const sameDay = (a, b) => startOfDay(a).getTime() === startOfDay(b).getTime();
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const F0 = {period: "all", from: "", to: "", kind: "all", q: ""};
-let filt = {...F0}, moves = null, txs = [], budget = 0, store = null, loaded = false, openCat = null, openTx = null, editId = null, selDay = null, warn = "";
+let vOff = 0, minOff = 0, filt = {...F0}, moves = null, txs = [], budget = 0, store = null, loaded = false, openCat = null, openTx = null, editId = null, selDay = null, warn = "";
 
 const net = a => a.reduce((s, t) => s + (t.type === "save" ? t.amount : t.type === "unsave" ? -t.amount : 0), 0);
 const balance = a => net(a) + a.reduce((s, t) => s + (t.type === "deposit" ? t.amount : t.type === "sout" ? -t.amount : 0), 0);
@@ -496,11 +504,11 @@ function detailRender() {
   const used = items.reduce((s, t) => s + t.amount, 0);
   $("detailicon").innerHTML = limitIcon(l);
   $("detailtitle").textContent = limitTitle(l);
-  $("detailsum").textContent = `${fmt(used)} lei din ${fmt(l.amount)} lei · ${items.length === 1 ? "o tranzacție" : items.length + " tranzacții"} luna aceasta`;
+  $("detailsum").textContent = `${fmt(used)} lei din ${fmt(l.amount)} lei · ${items.length === 1 ? "o tranzacție" : items.length + " tranzacții"} ${detailData.mlabel}`;
   $("detaillist").innerHTML = items.length ? items.map(t => {
     const day = new Date(t.ts).toLocaleDateString("ro-RO", {day: "numeric", month: "long"});
     return `<div class="tx">${icon(catKey(t))}<span><strong>${esc(t.sub || CATS[catKey(t)][0])}</strong><span>${[day, t.memo].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num">−${fmt(t.amount)} lei</span></div>`;
-  }).join("") : `<p class="empty">Nicio tranzacție în acest buget luna aceasta.</p>`;
+  }).join("") : `<p class="empty">Nicio tranzacție în acest buget ${detailData.mlabel}.</p>`;
   $("detailedit").hidden = detailData.isDemo;
 }
 function openDetail(id) {
@@ -519,7 +527,12 @@ function render() {
   const data = isDemo ? sample() : {txs, budget};
   const list = [...data.txs].sort((a, b) => b.ts - a.ts);
   const now = new Date();
-  const month = list.filter(t => { const d = new Date(t.ts); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+  const earliest = list.length ? new Date(list[list.length - 1].ts) : now;
+  minOff = Math.min(0, (earliest.getFullYear() - now.getFullYear()) * 12 + earliest.getMonth() - now.getMonth());
+  if (vOff < minOff) vOff = minOff;
+  const ref = new Date(now.getFullYear(), now.getMonth() + vOff, 1), isCur = vOff === 0;
+  const mname = ref.toLocaleDateString("ro-RO", {month: "long"});
+  const month = list.filter(t => { const d = new Date(t.ts); return d.getMonth() === ref.getMonth() && d.getFullYear() === ref.getFullYear(); });
   const sum = a => a.reduce((s, t) => s + t.amount, 0);
   const spent = sum(month.filter(t => t.type === "out"));
   const income = sum(month.filter(t => t.type === "in"));
@@ -527,18 +540,23 @@ function render() {
   const moved = net(month);
   const left = total - spent - moved;
   $("savings").textContent = fmt(isDemo ? balance(list) : savingsBalance()) + " lei";
+  $("mlabel").textContent = ref.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
+  $("mprev").disabled = vOff <= minOff; $("mnext").disabled = isCur; $("pastnote").hidden = isCur;
+  document.querySelector("[data-w=week]").hidden = !isCur;
+  $("catstitle").textContent = isCur ? "Categorii, luna aceasta" : "Categorii, " + mname;
+  $("listtitle").textContent = isCur ? "Tranzacții recente" : "Tranzacții din " + mname;
 
   $("note").hidden = !(warn || isDemo || !loaded);
   $("note").textContent = warn || (!loaded ? "Se încarcă datele…" : "Acestea sunt date de exemplu. Dispar când adaugi prima ta cheltuială sau setezi bugetul.");
 
   const h = now.getHours();
-  $("greet").textContent = h < 11 ? "Bună dimineața" : h < 18 ? "Bună ziua" : "Bună seara";
+  $("greet").textContent = !isCur ? "Luna " + mname : h < 11 ? "Bună dimineața" : h < 18 ? "Bună ziua" : "Bună seara";
   const hasTotal = total > 0;
   const shown = hasTotal ? left : spent;
   const [int, dec] = fmt(Math.abs(shown)).split(",");
   $("left").innerHTML = `${shown < 0 ? "−" : ""}${int}<small>,${dec} lei</small>`;
   $("left").classList.toggle("over", hasTotal && left < 0);
-  $("leftlabel").textContent = !hasTotal ? "cheltuiți luna aceasta" : left < 0 ? "peste buget" : "rămași de cheltuit";
+  $("leftlabel").textContent = !hasTotal ? (isCur ? "cheltuiți luna aceasta" : "cheltuiți în " + mname) : left < 0 ? "peste buget" : isCur ? "rămași de cheltuit" : "rămași la final de lună";
   const available = total - moved;
   const pct = !hasTotal ? 0 : available > 0 ? Math.round(spent / available * 100) : spent ? 100 : 0;
   $("fill").style.width = Math.min(pct, 100) + "%";
@@ -553,8 +571,8 @@ function render() {
   const today = sum(month.filter(t => t.type === "out" && sameDay(t.ts, now)));
   $("stats").innerHTML = [
     [!hasTotal ? "–" : !pct && spent ? "&lt;1%" : pct + "%", "folosit"],
-    [fmt(today, 0), "azi"],
-    [fmt(spent / now.getDate(), 0), "medie/zi"],
+    isCur ? [fmt(today, 0), "azi"] : [new Set(month.filter(t => t.type === "out").map(t => startOfDay(t.ts).getTime())).size, "zile active"],
+    [fmt(spent / (isCur ? now.getDate() : new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate()), 0), "medie/zi"],
     [fmt(spent, 0), "luna"]
   ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
 
@@ -577,10 +595,10 @@ function render() {
   $("cats").innerHTML = cats.length ? `<div class="split" aria-hidden="true">${cats.map(([k, c]) => `<i style="flex:${c.sum};background:${esc(CATS[k][1])}"></i>`).join("")}</div>`
     + cats.map(([k, c]) => `<button class="cat" data-cat="${esc(k)}" aria-expanded="${openCat === k}">${icon(k)}<span>${esc(CATS[k][0])}<br><small>${Math.round(c.sum / spent * 100)}% din cheltuieli ${openCat === k ? "▴" : "▾"}</small></span><b class="num">${fmt(c.sum)} lei</b></button>`
       + (openCat === k ? `<div class="subs num">${Object.entries(c.subs).sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div><span>${esc(s)}</span><span>${fmt(v)} lei</span></div>`).join("")}</div>` : "")).join("")
-    : `<p class="empty">Nicio cheltuială luna aceasta.</p>`;
+    : `<p class="empty">Nicio cheltuială ${isCur ? "luna aceasta" : "în " + mname}.</p>`;
 
   const limits = isDemo ? [{id: "d1", cat: "food", amount: 150000}, {id: "d2", cat: "fun", amount: 5000}] : cfg.limits;
-  $("limitmonth").textContent = now.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
+  $("limitmonth").textContent = ref.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
   $("limits").innerHTML = limits.length ? sortBy(limits.filter(catOk), "limits", l => l.id).map(l => {
     const used = sum(month.filter(t => inLimit(t, l)));
     const rest = l.amount - used, p = Math.round(used / l.amount * 100);
@@ -592,14 +610,14 @@ function render() {
       + `<small>din ${fmt(l.amount)} lei pe lună</small></button></div>`;
   }).join("") : `<section class="card"><p class="empty">Nu ai încă niciun buget. Apasă butonul + ca să creezi primul, de exemplu pentru Mâncare.</p></section>`;
 
-  detailData = {limits, month, isDemo};
+  detailData = {limits, month, isDemo, mlabel: isCur ? "luna aceasta" : "în " + mname};
   applyOrder();
   if (!$("detail").hidden) detailRender();
 
   let last = null;
   const cut = startOfDay(now).getTime() - 2 * 864e5;
-  const recent = list.filter(t => t.ts >= cut);
-  $("morerow").hidden = !(recent.length < list.length);
+  const recent = isCur ? list.filter(t => t.ts >= cut) : month.slice(0, 15);
+  $("morerow").hidden = isCur ? !(recent.length < list.length) : !(month.length > recent.length);
   $("more").textContent = "Mai mult";
   const rowsHTML = (arr, empty) => { let last = null; return arr.length ? arr.map(t => {
     let head = "";
@@ -615,7 +633,7 @@ function render() {
     return head + `<button class="tx" data-id="${esc(t.id)}">${icon(k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(CATS[k][0])}</strong><span>${[t.type === "sout" ? "din economii" : t.type === "deposit" && t.cat === "income" ? "în economii" : "", t.rid ? "recurent" : "", t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : MOVES[t.type] && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
       + (openTx === t.id && !isDemo ? `<div class="actions"><button class="edit" data-edit="${esc(t.id)}">Editează</button><button class="del" data-del="${esc(t.id)}">Șterge tranzacția</button></div>` : "");
   }).join("") : empty; };
-  $("list").innerHTML = rowsHTML(recent, `<p class="empty">${list.length ? "Nicio tranzacție în ultimele 3 zile." : "Apasă „Adaugă” ca să notezi prima cheltuială."}</p>`);
+  $("list").innerHTML = rowsHTML(recent, `<p class="empty">${!isCur ? "Nicio tranzacție în " + mname + "." : list.length ? "Nicio tranzacție în ultimele 3 zile." : "Apasă „Adaugă” ca să notezi prima cheltuială."}</p>`);
   if (!$("alltx").hidden) {
     const fl = applyFilter(list, now), active = JSON.stringify(filt) !== JSON.stringify(F0);
     $("alllist").innerHTML = rowsHTML(fl, `<p class="empty">${list.length ? "Nicio tranzacție pentru filtrele alese." : "Nicio tranzacție încă."}</p>`);
@@ -740,6 +758,10 @@ function showSelected() {
 }
 
 /* bugete pe categorii și bara de jos */
+function setOff(n) { vOff = n; openCat = null; openTx = null; selDay = null; render(); }
+$("mprev").onclick = () => setOff(vOff - 1);
+$("mnext").onclick = () => setOff(Math.min(0, vOff + 1));
+$("mlabel").onclick = $("pastnote").onclick = () => { if (vOff) setOff(0); };
 let tab = "dash", limitId = null;
 function openLimit(l) {
   limitId = l ? l.id : null; openSheet("limit");
@@ -1025,7 +1047,10 @@ $("savacts").onclick = e => { const b = e.target.closest("[data-sv]"); if (!b) r
 document.querySelector("[data-w=savings]").onclick = e => { if (e.target.closest("button")) return; openSav(); };
 document.querySelector("[data-w=savings]").onkeydown = e => { if (e.key === "Enter" && e.target === e.currentTarget) openSav(); };
 let allTimer;
-$("more").onclick = () => { openTx = null; clearTimeout(allTimer); $("alltx").classList.remove("closing"); $("alltx").hidden = false; document.body.style.overflow = "hidden"; render(); $("allclose").focus({preventScroll: true}); };
+$("more").onclick = () => {
+  if (vOff) { const r = new Date(new Date().getFullYear(), new Date().getMonth() + vOff, 1); filt = {...F0, from: isoDay(r), to: isoDay(new Date(r.getFullYear(), r.getMonth() + 1, 0)), _nav: true}; }
+  else if (filt._nav) filt = {...F0};
+  openTx = null; clearTimeout(allTimer); $("alltx").classList.remove("closing"); $("alltx").hidden = false; document.body.style.overflow = "hidden"; render(); $("allclose").focus({preventScroll: true}); };
 function closeAll() {
   if ($("alltx").classList.contains("closing")) return;
   $("alltx").classList.add("closing"); openTx = null;
