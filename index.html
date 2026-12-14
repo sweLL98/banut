@@ -28,6 +28,19 @@ body::before{top:-200px;bottom:-200px}
 .setrow[aria-expanded=true] .chev{transform:rotate(90deg)}
 .bkpanel{display:flex;flex-direction:column;gap:12px;padding-top:14px}
 .bkpanel p{margin:0;color:var(--muted);font-size:13px}
+.setcard>.setrow{padding:12px 0}
+.setcard>.setrow+.setrow,.setcard>.bkpanel{border-top:1px solid var(--line)}
+.hint{margin:0;color:var(--muted);font-size:13px}
+.addbtn{padding:14px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);color:var(--accent);font-weight:600;font-size:15px}
+.itemrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0}
+.itemrow+.itemrow{border-top:1px solid var(--line)}
+.itemrow>span:nth-child(2){min-width:0;flex:1}
+.itemrow strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.itemrow small{display:block;color:var(--muted);font-size:12.5px}
+.itemrow .amt{white-space:nowrap;font-weight:600;font-size:15px}
+.tplrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tplrow::-webkit-scrollbar{display:none}
+.tplchip{flex:none;padding:8px 14px;border-radius:30px;background:var(--key);box-shadow:var(--glass-edge);font-size:13px;font-weight:600;white-space:nowrap}
 
 </style>
 <title>Bănuț</title>
@@ -156,7 +169,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 @keyframes savin{from{transform:translateX(100%)}}
 @keyframes savout{to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.savview,.savview.closing{animation:none}}
-.savinner{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:calc(12px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px))}
+.savinner{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:calc(34px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px))}
 .savtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .savtop h2{color:var(--fg);font-size:17px}
 .savback{display:inline-flex;align-items:center;color:var(--accent);font-weight:600;font-size:16px;justify-self:start;padding:8px 8px 8px 0}
@@ -292,7 +305,9 @@ button.cat{width:100%;text-align:left}
 <div class="savview" id="setview" hidden role="dialog" aria-modal="true" aria-labelledby="settitle">
   <div class="savinner">
     <div class="savtop"><button class="savback" id="setback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="settitle">Setări</h2><span></span></div>
-    <section class="card">
+    <section class="card setcard">
+      <button class="setrow" id="recrow"><span class="ico" style="color:#6fc3ff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span><strong>Tranzacții recurente</strong><small>Chirie, abonamente, salariu</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="setrow" id="tplsrow"><span class="ico" style="color:#c69bff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span><strong>Șabloane rapide</strong><small>Cheltuieli pe care le repeți des</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="setrow" id="bkrow" aria-expanded="false" aria-controls="bkpanel"><span class="ico" style="color:#5ab4ff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span><strong>Backup</strong><small>Exportă sau importă datele</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="bkpanel" id="bkpanel" hidden>
         <p>Datele sunt salvate doar pe acest telefon. Descarcă o copie din când în când, ca să nu le pierzi.</p>
@@ -301,6 +316,22 @@ button.cat{width:100%;text-align:left}
         <p id="bkmsg" role="status"></p>
       </div>
     </section>
+  </div>
+</div>
+<div class="savview" id="recview" hidden role="dialog" aria-modal="true" aria-labelledby="rectitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="recback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="rectitle">Tranzacții recurente</h2><span></span></div>
+    <p class="hint">Se adaugă singure, o dată pe lună, în ziua aleasă. Dacă n-ai deschis aplicația în ziua aceea, se adaugă la următoarea deschidere.</p>
+    <section class="card"><div id="reclist"></div></section>
+    <button class="addbtn" id="recadd">+ Adaugă recurență</button>
+  </div>
+</div>
+<div class="savview" id="tplview" hidden role="dialog" aria-modal="true" aria-labelledby="tpltitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="tplback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="tpltitle">Șabloane rapide</h2><span></span></div>
+    <p class="hint">Apar ca butoane în fereastra „Tranzacție nouă”. Apeși pe unul, se completează tot, iar tu doar salvezi.</p>
+    <section class="card"><div id="tpllist"></div></section>
+    <button class="addbtn" id="tpladd">+ Adaugă șablon</button>
   </div>
 </div>
 <div class="savview" id="savview" hidden role="dialog" aria-modal="true" aria-labelledby="savtitle">
@@ -328,6 +359,7 @@ button.cat{width:100%;text-align:left}
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle">
     <div class="sheethead"><h2 id="sheettitle"></h2><button class="close" id="close">Închide</button></div>
+    <div id="tplwrap" hidden><p class="hint" style="margin:0 0 6px">Șabloane rapide</p><div class="tplrow" id="tplrow"></div></div>
     <div class="seg" id="type">
       <button data-v="out">Cheltuială</button><button data-v="in">Venit</button><button data-v="save">Transfer</button>
     </div>
@@ -338,11 +370,12 @@ button.cat{width:100%;text-align:left}
     <div class="tiles" id="tiles"></div>
     <button class="chip" id="subbtn" hidden style="align-self:center"></button>
     <div class="newrow" id="newrow"><input class="field" id="newname" maxlength="24" placeholder="Numele categoriei noi"><button id="newok">Adaugă</button></div>
-    <label class="daterow" id="daterow">Data <input class="field" type="date" id="date"></label>
+    <label class="daterow" id="daterow"><span id="datelabel">Data</span> <input class="field" type="date" id="date"></label>
     <input class="field" id="memo" maxlength="60" placeholder="Notă (opțional), ex. Lidl">
     <div class="keys" id="keys"></div>
     <button class="save" id="save">Salvează</button>
     <button class="drop" id="dellimit" hidden>Șterge bugetul</button>
+    <button class="drop" id="delitem" hidden>Șterge</button>
   </div>
 </div>
 
@@ -400,7 +433,7 @@ const BASE_SUBS = {
 };
 const COLORS = ["#5ac8fa", "#bf9cff", "#ff9f7a", "#63e6be", "#ff85a8", "#8fa8ff"];
 const TAG = "M4 4h7l9 9-7 7-9-9zM8 8h.01";
-let cfg = {order: {}, cats: [], subs: {}, limits: []}, CATS = BASE;
+let cfg = {order: {}, recur: [], tpls: [], cats: [], subs: {}, limits: []}, CATS = BASE;
 function rebuild() {
   const {other, income, transfer, ...main} = BASE;
   CATS = {...main};
@@ -409,7 +442,7 @@ function rebuild() {
 }
 const subsOf = id => [...(BASE_SUBS[id] || []), ...(cfg.subs[id] || [])];
 const catKey = t => CATS[t.cat] ? t.cat : "other";
-const readCfg = d => ({order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, limits: Array.isArray(d && d.limits) ? d.limits : []});
+const readCfg = d => ({recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, limits: Array.isArray(d && d.limits) ? d.limits : []});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (bani, d = 2) => (bani / 100).toLocaleString("ro-RO", {minimumFractionDigits:d, maximumFractionDigits:d});
 const icon = k => `<span class="ico" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></span>`;
@@ -579,7 +612,7 @@ function render() {
     }
     const k = catKey(t);
     const time = new Date(t.ts).toLocaleTimeString("ro-RO", {hour:"2-digit", minute:"2-digit"});
-    return head + `<button class="tx" data-id="${esc(t.id)}">${icon(k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(CATS[k][0])}</strong><span>${[t.type === "sout" ? "din economii" : t.type === "deposit" && t.cat === "income" ? "în economii" : "", t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : MOVES[t.type] && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
+    return head + `<button class="tx" data-id="${esc(t.id)}">${icon(k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(CATS[k][0])}</strong><span>${[t.type === "sout" ? "din economii" : t.type === "deposit" && t.cat === "income" ? "în economii" : "", t.rid ? "recurent" : "", t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : MOVES[t.type] && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
       + (openTx === t.id && !isDemo ? `<div class="actions"><button class="edit" data-edit="${esc(t.id)}">Editează</button><button class="del" data-del="${esc(t.id)}">Șterge tranzacția</button></div>` : "");
   }).join("") : empty; };
   $("list").innerHTML = rowsHTML(recent, `<p class="empty">${list.length ? "Nicio tranzacție în ultimele 3 zile." : "Apasă „Adaugă” ca să notezi prima cheltuială."}</p>`);
@@ -604,6 +637,7 @@ function render() {
     $("savcount").textContent = sl.length === 1 ? "1 tranzacție" : sl.length + " tranzacții";
     $("savlist").innerHTML = rowsHTML(sl, `<p class="empty">Nicio tranzacție în contul de economii încă. Folosește butoanele de mai sus.</p>`);
   }
+  renderItems();
 }
 
 /* ---------- foaia de adăugare ---------- */
@@ -613,12 +647,12 @@ function sheetRender() {
   if (cat && !CATS[cat]) { cat = ""; sub = []; }
   const [i, d] = raw.split(",");
   $("amount").innerHTML = `${Number(i || 0).toLocaleString("ro-RO")}${d !== undefined ? "," + d : ""} <small>lei</small>`;
-  const isTx = mode === "tx" || mode === "edit", isNew = mode === "tx", isLimit = mode === "limit";
-  $("sheettitle").textContent = isLimit ? (limitId ? "Editează bugetul" : "Buget nou") : isNew ? (fromSavings ? "Cont de economii" : "Tranzacție nouă") : isTx ? "Editează tranzacția" : "Buget lunar de bază";
-  $("daterow").hidden = !isTx;
-  $("memo").placeholder = isLimit ? "Nume buget (opțional)" : "Notă (opțional), ex. Lidl";
+  const isItem = mode === "recur" || mode === "tpl", isTx = mode === "tx" || mode === "edit" || isItem, isNew = mode === "tx", isLimit = mode === "limit";
+  $("sheettitle").textContent = isItem ? (mode === "recur" ? (itemId ? "Editează recurența" : "Recurență nouă") : (itemId ? "Editează șablonul" : "Șablon nou")) : isLimit ? (limitId ? "Editează bugetul" : "Buget nou") : isNew ? (fromSavings ? "Cont de economii" : "Tranzacție nouă") : isTx ? "Editează tranzacția" : "Buget lunar de bază";
+  $("daterow").hidden = !(isTx && mode !== "tpl"); $("datelabel").textContent = mode === "recur" ? "Prima dată" : "Data";
+  $("memo").placeholder = isItem ? (mode === "recur" ? "Nume (opțional), ex. Chirie" : "Nume (opțional), ex. Cafea") : isLimit ? "Nume buget (opțional)" : "Notă (opțional), ex. Lidl";
   $("dellimit").hidden = !(isLimit && limitId);
-  $("type").hidden = !isNew;
+  $("type").hidden = !(isNew || isItem); $("type").querySelector("[data-v=save]").hidden = isItem; $("delitem").hidden = !(isItem && itemId);
   $("dir").querySelector("[data-v=deposit]").hidden = true;
   $("memo").hidden = !(isTx || isLimit);
   $("dir").hidden = !(isNew && MOVES[type]);
@@ -642,7 +676,11 @@ function sheetRender() {
   [...$("dir").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === type));
   const noCat = picking && (isLimit ? !lcats.length : !cat);
   $("save").disabled = !toBani() || !store || noCat || (isLimit && !loaded);
-  $("save").textContent = !store ? "Se încarcă…" : noCat && toBani() ? "Alege o categorie" : !isTx ? "Salvează bugetul" : isNew ? "Salvează" : "Salvează modificările";
+  $("save").textContent = !store ? "Se încarcă…" : noCat && toBani() ? "Alege o categorie" : isItem ? (itemId ? "Salvează modificările" : mode === "recur" ? "Salvează recurența" : "Salvează șablonul") : !isTx ? "Salvează bugetul" : isNew ? "Salvează" : "Salvează modificările";
+  const tp = isNew && !fromSavings ? cfg.tpls.filter(t => CATS[catKey(t)]) : [];
+  $("tplwrap").hidden = !tp.length;
+  const tkey = tp.map(t => t.id + t.amount + (t.memo || "") + t.sub).join("|");
+  if (tp.length && $("tplrow").dataset.k !== tkey) { $("tplrow").dataset.k = tkey; $("tplrow").innerHTML = tp.map(t => `<button class="tplchip" data-id="${esc(t.id)}">${esc(itemName(t))} · ${fmt(t.amount, t.amount % 100 ? 2 : 0)}</button>`).join(""); }
   const spare = savingsBalance() + (mode === "edit" ? editOld : 0);
   if (isTx && (type === "unsave" || (type === "out" && (fromSavings || savEdit))) && toBani() > spare) {
     $("save").disabled = true;
@@ -662,6 +700,7 @@ function press(k) {
   }
   sheetRender();
 }
+let itemId = null;
 function openSheet(m) {
   fresh = false; fromSavings = false; savEdit = false; mode = m; raw = ""; type = "out"; cat = ""; sub = []; adding = false; $("memo").value = "";
   lcats = []; $("subwin").hidden = true; $("tiles").scrollLeft = 0;
@@ -891,7 +930,7 @@ $("subname").onkeydown = e => { if (e.key === "Enter") addSub(); };
 $("drop").onclick = () => {
   if (!store || !loaded) return;
   const {[winCat]: gone, ...subs} = cfg.subs;
-  cfg = {order: cfg.order, cats: cfg.cats.filter(c => c.id !== winCat), subs, limits: cfg.limits.map(l => ({...l, cats: limitCats(l).filter(k => k !== winCat)})).filter(l => l.cats.length).map(l => ({...l, cat: l.cats[0]}))};
+  cfg = {...cfg, recur: cfg.recur.filter(r => r.cat !== winCat), tpls: cfg.tpls.filter(r => r.cat !== winCat), cats: cfg.cats.filter(c => c.id !== winCat), subs, limits: cfg.limits.map(l => ({...l, cats: limitCats(l).filter(k => k !== winCat)})).filter(l => l.cats.length).map(l => ({...l, cat: l.cats[0]}))};
   lcats = lcats.filter(k => k !== winCat);
   if (cat === winCat) { cat = ""; sub = []; }
   closeSub(); saveSettings(); sheetRender();
@@ -908,6 +947,15 @@ $("save").onclick = () => {
     const l = {id: limitId || "b" + Date.now(), cat: lcats[0], cats: lcats, subs: keep, sub: keep.join(", "), amount, name: $("memo").value.trim()};
     cfg = {...cfg, limits: limitId ? cfg.limits.map(x => x.id === limitId ? l : x) : [...cfg.limits, l]};
     saveSettings();
+  } else if (mode === "recur" || mode === "tpl") {
+    if (!loaded) return;
+    const base = {type, cat: type === "in" ? "income" : cat, subs: sub, sub: sub.join(", "), amount, memo: $("memo").value.trim()};
+    const key = mode === "recur" ? "recur" : "tpls";
+    let it;
+    if (mode === "recur") { const old = cfg.recur.find(x => x.id === itemId); it = {...base, id: itemId || "r" + Date.now(), start: $("date").value || isoDay(new Date()), last: old ? old.last : ""}; }
+    else it = {...base, id: itemId || "t" + Date.now()};
+    cfg = {...cfg, [key]: itemId ? cfg[key].map(x => x.id === itemId ? it : x) : [...cfg[key], it]};
+    saveSettings(); if (mode === "recur") runRecurring();
   } else if (mode === "edit") {
     const t = txs.find(x => x.id === editId), today = isoDay(new Date());
     if (t) {
@@ -1000,12 +1048,12 @@ function localStore() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { txs = s.txs || []; budget = s.budget || 0; cfg = readCfg(s); } } catch (e) {}
   const persist = () => localStorage.setItem(KEY, JSON.stringify({txs, budget, ...cfg}));
   store = {
-    add: async t => { txs = [...txs, {...t, id: "l" + Date.now()}]; persist(); },
+    add: async t => { txs = [...txs, {...t, id: "l" + Date.now() + Math.random().toString(36).slice(2, 6)}]; persist(); },
     remove: async id => { txs = txs.filter(t => t.id !== id); persist(); },
     update: async (id, patch) => { txs = txs.map(t => t.id === id ? {...t, ...patch} : t); persist(); },
     saveSettings: async () => persist()
   };
-  loaded = true; render(); if (!$("scrim").hidden) sheetRender();
+  loaded = true; render(); if (!$("scrim").hidden) sheetRender(); runRecurring();
 }
 async function start() {
   render();
@@ -1058,6 +1106,90 @@ async function start() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
+/* recurente și șabloane */
+const itemName = t => t.memo || t.sub || CATS[catKey(t)][0];
+function openItem(kind, it) {
+  openSheet(kind); itemId = it ? it.id : null;
+  if (kind === "recur") $("date").max = "";
+  if (it) {
+    type = it.type; raw = String(it.amount / 100).replace(".", ","); fresh = true;
+    cat = it.type === "out" ? it.cat : "income"; sub = [...subsList(it)]; $("memo").value = it.memo || "";
+    if (kind === "recur" && it.start) $("date").value = it.start;
+  }
+  sheetRender(); showSelected();
+}
+function itemRow(it, kind) {
+  const k = catKey(it); if (!CATS[k]) return "";
+  const line = kind === "recur" ? `Lunar, pe ${Number(it.start.split("-")[2])} · din ${it.start.split("-").reverse().join(".")}` : [CATS[k][0], it.sub && it.sub !== itemName(it) ? it.sub : ""].filter(Boolean).join(" · ");
+  const inc = it.type === "in";
+  return `<button class="itemrow" data-id="${esc(it.id)}">${icon(k)}<span><strong>${esc(itemName(it))}</strong><small>${esc(line)}</small></span><span class="amt num" style="color:var(${inc ? "--in" : "--over"})">${inc ? "+" : "−"}${fmt(it.amount)} lei</span></button>`;
+}
+function renderItems() {
+  $("reclist").innerHTML = cfg.recur.map(r => itemRow(r, "recur")).join("") || `<p class="empty">Nicio recurență încă. Adaugă una cu butonul de mai jos.</p>`;
+  $("tpllist").innerHTML = cfg.tpls.map(r => itemRow(r, "tpl")).join("") || `<p class="empty">Niciun șablon încă. Adaugă unul cu butonul de mai jos.</p>`;
+}
+$("reclist").onclick = e => { const b = e.target.closest("[data-id]"); if (b) openItem("recur", cfg.recur.find(x => x.id === b.dataset.id)); };
+$("tpllist").onclick = e => { const b = e.target.closest("[data-id]"); if (b) openItem("tpl", cfg.tpls.find(x => x.id === b.dataset.id)); };
+$("recadd").onclick = () => openItem("recur");
+$("tpladd").onclick = () => openItem("tpl");
+$("delitem").onclick = () => {
+  if (!store || !loaded) return;
+  const key = mode === "recur" ? "recur" : "tpls";
+  cfg = {...cfg, [key]: cfg[key].filter(x => x.id !== itemId)};
+  saveSettings(); closeSheet();
+};
+$("tplrow").onclick = e => {
+  const b = e.target.closest("[data-id]"); if (!b || mode !== "tx") return;
+  const t = cfg.tpls.find(x => x.id === b.dataset.id); if (!t) return;
+  type = t.type; cat = t.type === "out" ? t.cat : "income"; sub = [...subsList(t)]; raw = String(t.amount / 100).replace(".", ","); fresh = true;
+  $("memo").value = t.memo || ""; sheetRender(); showSelected();
+};
+function slideView(el, backBtn) {
+  let timer;
+  const api = {
+    open() { clearTimeout(timer); el.classList.remove("closing"); el.hidden = false; el.scrollTop = 0; document.body.style.overflow = "hidden"; backBtn.focus({preventScroll: true}); },
+    close() {
+      if (el.classList.contains("closing")) return;
+      el.classList.add("closing");
+      timer = setTimeout(() => { el.hidden = true; el.classList.remove("closing"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+    }
+  };
+  backBtn.onclick = api.close;
+  return api;
+}
+const recV = slideView($("recview"), $("recback")), tplV = slideView($("tplview"), $("tplback"));
+$("recrow").onclick = recV.open;
+$("tplsrow").onclick = tplV.open;
+let recBusy = false;
+async function runRecurring() {
+  if (recBusy || !store || !loaded || !cfg.recur.length) return;
+  recBusy = true;
+  try {
+    const now = new Date(), todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const out = []; let changed = false;
+    for (const r of cfg.recur) {
+      let last = r.last || ""; const [sy, sm, sd] = (r.start || isoDay(now)).split("-").map(Number);
+      const startDay = new Date(sy, sm - 1, sd).getTime();
+      for (let y = sy, m = sm - 1; y * 12 + m <= now.getFullYear() * 12 + now.getMonth(); m++) {
+        if (m > 11) { m = 0; y++; }
+        const rm = y + "-" + String(m + 1).padStart(2, "0");
+        if (rm <= last) continue;
+        const dd = new Date(y, m, Math.min(sd, new Date(y, m + 1, 0).getDate()));
+        if (dd.getTime() > todayStart) break;
+        if (dd.getTime() >= startDay && !txs.some(t => t.rid === r.id && t.rm === rm)) {
+          const ts = dd.getTime() === todayStart ? Date.now() : dd.getTime() + 9 * 36e5;
+          await store.add({amount: r.amount, type: r.type, cat: r.cat, sub: r.sub || "", subs: r.subs || [], memo: r.memo || "", ts, rid: r.id, rm});
+        }
+        last = rm; changed = true;
+      }
+      out.push({...r, last});
+    }
+    if (changed) { cfg = {...cfg, recur: out}; saveSettings(); }
+  } catch (e) {}
+  recBusy = false;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) runRecurring(); });
+
 let setTimer;
 function openSet() {
   clearTimeout(setTimer); $("setview").classList.remove("closing"); $("setview").hidden = false; $("setview").scrollTop = 0;
