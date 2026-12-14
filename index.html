@@ -11,9 +11,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+<style>html{min-height:100vh}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,input.field,.frange input,#memo,#fq,#newname,#subname,#date{font-size:16px}
+main{padding-top:calc(20px + env(safe-area-inset-top,0px));min-height:calc(100vh + 2px)}
+body::before{top:-200px;bottom:-200px}
+.hero{position:relative}
+.gear{position:absolute;top:2px;right:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);color:var(--fg)}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.setrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:2px 0}
+.setrow>span:nth-child(2){min-width:0}
+.setrow strong{display:block;font-size:16px}
+.setrow small{color:var(--muted);font-size:13px}
+.setrow .chev{margin-left:auto;flex:none;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.setrow[aria-expanded=true] .chev{transform:rotate(90deg)}
+.bkpanel{display:flex;flex-direction:column;gap:12px;padding-top:14px}
+.bkpanel p{margin:0;color:var(--muted);font-size:13px}
+
 </style>
 <title>Bănuț</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
@@ -246,6 +260,7 @@ button.cat{width:100%;text-align:left}
   <div class="note" id="note" hidden></div>
   <div class="view" id="view-dash">
   <section class="hero">
+    <button class="gear" id="gear" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <p id="greet"></p>
     <div class="big num" id="left"></div>
     <p id="leftlabel"></p>
@@ -261,12 +276,6 @@ button.cat{width:100%;text-align:left}
   </section>
   <section class="card" data-w="cats"><div class="cardhead"><h2>Categorii, luna aceasta</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="cats"></div></section>
   <section class="card" data-w="list"><div class="cardhead"><h2>Tranzacții recente</h2><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div><div id="list"></div><div class="morerow" id="morerow" hidden><button class="more" id="more"></button></div></section>
-  <section class="card" data-w="backup"><div class="cardhead"><h2>Copie de siguranță</h2></div>
-    <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Datele sunt salvate doar pe acest telefon. Descarcă o copie din când în când, ca să nu le pierzi.</p>
-    <div class="savacts" style="grid-template-columns:1fr 1fr"><button id="bkexp">Exportă</button><button id="bkimp">Importă</button></div>
-    <input type="file" id="bkfile" accept="application/json,.json" hidden aria-label="Alege copia de siguranță">
-    <p id="bkmsg" role="status" style="margin:10px 0 0;font-size:13px;color:var(--muted)"></p>
-  </section>
   </div>
   <div class="view" id="view-limits" hidden>
     <div class="pagehead"><h1>Bugete</h1><p id="limitmonth"></p></div>
@@ -279,6 +288,20 @@ button.cat{width:100%;text-align:left}
   <button data-tab="limits"><svg viewBox="0 0 24 24"><path d="M11 2.1A10 10 0 1 0 21.9 13H11zM13 2.1V11h8.9A10 10 0 0 0 13 2.1z"/></svg>Bugete</button>
 </nav>
 
+<div class="savview" id="setview" hidden role="dialog" aria-modal="true" aria-labelledby="settitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="setback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="settitle">Setări</h2><span></span></div>
+    <section class="card">
+      <button class="setrow" id="bkrow" aria-expanded="false" aria-controls="bkpanel"><span class="ico" style="color:#5ab4ff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span><strong>Backup</strong><small>Exportă sau importă datele</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="bkpanel" id="bkpanel" hidden>
+        <p>Datele sunt salvate doar pe acest telefon. Descarcă o copie din când în când, ca să nu le pierzi.</p>
+        <div class="savacts" style="grid-template-columns:1fr 1fr"><button id="bkexp">Exportă</button><button id="bkimp">Importă</button></div>
+        <input type="file" id="bkfile" accept="application/json,.json" hidden aria-label="Alege copia de siguranță">
+        <p id="bkmsg" role="status"></p>
+      </div>
+    </section>
+  </div>
+</div>
 <div class="savview" id="savview" hidden role="dialog" aria-modal="true" aria-labelledby="savtitle">
   <div class="savinner">
     <div class="savtop"><button class="savback" id="savback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="savtitle">Cont de economii</h2><span></span></div>
@@ -414,7 +437,7 @@ function sample() {
 }
 
 const DOTS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
-const DASH_W = {savings: "Cont de economii", week: "Săptămâna aceasta", cats: "Categorii, luna aceasta", list: "Tranzacții recente", backup: "Copie de siguranță"};
+const DASH_W = {savings: "Cont de economii", week: "Săptămâna aceasta", cats: "Categorii, luna aceasta", list: "Tranzacții recente"};
 function sortBy(arr, kind, key) {
   const o = (cfg.order && cfg.order[kind]) || [], rank = x => { const i = o.indexOf(key(x)); return i < 0 ? 1e6 : i; };
   return [...arr].sort((a, b) => rank(a) - rank(b));
@@ -1034,6 +1057,20 @@ async function start() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
+let setTimer;
+function openSet() {
+  clearTimeout(setTimer); $("setview").classList.remove("closing"); $("setview").hidden = false; $("setview").scrollTop = 0;
+  document.body.style.overflow = "hidden"; $("setback").focus({preventScroll: true});
+}
+function closeSet() {
+  if ($("setview").classList.contains("closing")) return;
+  $("setview").classList.add("closing");
+  setTimer = setTimeout(() => { $("setview").hidden = true; $("setview").classList.remove("closing"); if ($("scrim").hidden) document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+$("gear").onclick = openSet;
+$("setback").onclick = closeSet;
+$("bkrow").onclick = () => { const o = $("bkpanel").hidden; $("bkpanel").hidden = !o; $("bkrow").setAttribute("aria-expanded", String(o)); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("setview").hidden && $("scrim").hidden) closeSet(); });
 start();
 </script>
 
