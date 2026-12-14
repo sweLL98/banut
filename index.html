@@ -14,7 +14,8 @@
 <style>html{min-height:100vh}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,input.field,.frange input,#memo,#fq,#newname,#subname,#date{font-size:16px}
-main{padding-top:calc(20px + env(safe-area-inset-top,0px));min-height:calc(100vh + 2px)}
+html{padding-top:env(safe-area-inset-top,0px)}
+main{min-height:calc(100vh + 2px)}
 body::before{top:-200px;bottom:-200px}
 .hero{position:relative}
 .gear{position:absolute;top:2px;right:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);color:var(--fg)}
@@ -80,7 +81,7 @@ h2{font-size:14px;font-weight:600;margin:0;color:var(--muted)}
 .day.sel{color:var(--fg);font-weight:600}
 .cat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
 .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--key);flex:none}
-.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .track{height:4px;background:var(--line);border-radius:9px;margin-top:5px}
 .track i{display:block;height:100%;border-radius:9px;background:currentColor}
 .daytitle{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:6px}
@@ -374,16 +375,16 @@ button.cat{width:100%;text-align:left}
 <script>
 const $ = id => document.getElementById(id);
 const BASE = {
-  food:  ["Mâncare", "#5ee0d6", "M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 9h3v9"],
-  shop:  ["Cumpărături", "#c69bff", "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"],
-  car:   ["Transport", "#6fc3ff", "M5 16V9l2-4h10l2 4v7zM5 11h14M7 16v3M17 16v3"],
-  home:  ["Casă și facturi", "#7ed9a9", "M4 11l8-7 8 7M6 10v10h12V10"],
-  fun:   ["Distracție", "#ff8fc0", "M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"],
-  health:["Sănătate", "#ff7d6e", "M12 5v14M5 12h14"],
-  care:  ["Îngrijire", "#9db4ff", "M12 4c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"],
-  other: ["Altele", "#a89db9", "M5 12h.01M12 12h.01M19 12h.01"],
-  income:["Venit", "#7ed9a9", "M12 19V5M6 11l6-6 6 6"],
-  transfer:["Transfer", "#5ab4ff", "M5 8h13l-4-4M19 16H6l4 4"]
+  food:  ["Mâncare", "#5ee0d6", "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"],
+  shop:  ["Cumpărături", "#c69bff", "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"],
+  car:   ["Transport", "#6fc3ff", "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"],
+  home:  ["Casă și facturi", "#7ed9a9", "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
+  fun:   ["Distracție", "#ff8fc0", "M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"],
+  health:["Sănătate", "#ff7d6e", "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7zM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"],
+  care:  ["Îngrijire", "#9db4ff", "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0zM20 3v4M22 5h-4M4 17v2M5 18H3"],
+  other: ["Altele", "#a89db9", "M4.2 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M10.7 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M17.2 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0"],
+  income:["Venit", "#7ed9a9", "M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"],
+  transfer:["Transfer", "#5ab4ff", "M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"]
 };
 const MOVES = {deposit: "Adăugat direct", save: "Cont curent → Economii", unsave: "Economii → Cont curent"};
 const isSpecial = k => k === "income" || k === "transfer";
