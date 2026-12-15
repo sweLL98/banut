@@ -18,8 +18,9 @@ html{padding-top:env(safe-area-inset-top,0px)}
 main{min-height:calc(100vh + 2px)}
 body::before{top:-200px;bottom:-200px}
 .hero{position:relative}
-.gear{position:absolute;top:2px;right:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);color:var(--fg)}
-.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toprow{position:relative;display:flex;justify-content:center;align-items:center}
+.gear{position:absolute;top:50%;right:0;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);color:var(--fg)}
+.gear svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .setrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:2px 0}
 .setrow>span:nth-child(2){min-width:0}
 .setrow strong{display:block;font-size:16px}
@@ -256,6 +257,34 @@ button.cat{width:100%;text-align:left}
 .opt>button{flex:1;min-width:0;min-height:62px;padding:10px 14px;background:var(--key);box-shadow:var(--glass-edge);border-radius:22px;border:1.5px solid transparent;font-weight:600;overflow-wrap:anywhere}
 .opt>button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .opt>button.plus{background:none}
+.tile.freq em{color:var(--muted)}
+.tile.freq[aria-pressed=true] em{color:var(--accent)}
+.catsheet{height:88%;overflow:hidden;gap:12px}
+.catlist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;display:flex;flex-direction:column;gap:10px;padding:2px 2px 10px}
+.cblock{flex:none;border-radius:24px;border:1.5px solid transparent;background:var(--key);box-shadow:var(--glass-edge);overflow:hidden}
+.cblock.sel{border-color:var(--accent)}
+.cname{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;text-align:left}
+.ctext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ctext strong{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.ctext small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center}
+.tick svg{width:14px;height:14px;fill:none;stroke:var(--on-fill);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.sel>.cname .tick,.copt[aria-pressed=true] .tick{background:var(--fill);border-color:var(--fill)}
+.sel>.cname .tick svg,.copt[aria-pressed=true] .tick svg{opacity:1}
+.cchev{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.open>.cname .cchev{transform:rotate(180deg)}
+.cpanel{background:rgba(0,0,0,.22);padding:12px;display:flex;flex-direction:column;gap:10px}
+.clabel{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.copt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 12px;background:var(--key);box-shadow:var(--glass-edge);border-radius:18px;border:1.5px solid transparent;font-weight:600;font-size:14px;text-align:left;overflow-wrap:anywhere}
+.copt[aria-pressed=true]{border-color:var(--accent)}
+.copt.plus{justify-content:center;background:none;box-shadow:none;color:var(--accent)}
+.coptwrap{position:relative;display:flex}
+.coptwrap .copt{flex:1;min-width:0}
+.chipx{position:absolute;top:-6px;right:-4px;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:#2a3b5c;color:var(--over);font-size:15px;line-height:1}
+.cdrop{align-self:flex-start;padding:2px 6px}
+.cadd .ico{color:var(--accent)}
+.cadd .ctext strong{color:var(--accent)}
 .opt>.x{position:absolute;top:-5px;right:-3px;flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:#2a3b5c;color:var(--over);font-size:16px}
 .field{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:9px 12px;width:100%;font-size:16px}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
@@ -277,12 +306,14 @@ button.cat{width:100%;text-align:left}
 <body>
 
 <main>
-  <div class="monthnav" id="monthnav"><button class="mbtn" id="mprev" aria-label="Luna anterioară"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mlabel" id="mlabel" aria-live="polite"></button><button class="mbtn" id="mnext" aria-label="Luna următoare"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="toprow" id="toprow">
+    <div class="monthnav" id="monthnav"><button class="mbtn" id="mprev" aria-label="Luna anterioară"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mlabel" id="mlabel" aria-live="polite"></button><button class="mbtn" id="mnext" aria-label="Luna următoare"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <button class="gear" id="gear" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
   <button class="pastnote" id="pastnote" hidden>Înapoi la luna curentă</button>
   <div class="note" id="note" hidden></div>
   <div class="view" id="view-dash">
   <section class="hero">
-    <button class="gear" id="gear" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <p id="greet"></p>
     <div class="big num" id="left"></div>
     <p id="leftlabel"></p>
@@ -394,6 +425,14 @@ button.cat{width:100%;text-align:left}
     <div class="newrow" id="subrow"><input class="field" id="subname" maxlength="24" placeholder="Numele subcategoriei noi"><button id="subok">Adaugă</button></div>
     <button class="save" id="subdone">Gata</button>
     <button class="drop" id="drop"></button>
+  </div>
+</div>
+
+<div class="scrim over-sheet" id="catwin" hidden>
+  <div class="sheet catsheet" role="dialog" aria-modal="true" aria-labelledby="cattitle">
+    <div class="sheethead"><h2 id="cattitle">Alege o categorie</h2><button class="close" id="catclose">Înapoi</button></div>
+    <div class="catlist" id="catlist"></div>
+    <button class="save" id="catdone">Gata</button>
   </div>
 </div>
 
@@ -676,15 +715,17 @@ function sheetRender() {
   $("dir").hidden = !(isNew && MOVES[type]);
   $("keys").hidden = false;
   $("amount").className = "amount num" + (isTx ? " t-" + type : "");
-  const picking = (isTx && type === "out") || isLimit;
-  const income = isTx && type === "in";
-  const on = k => isLimit ? lcats.includes(k) : k === cat;
+  const picking = isLimit;
+  const flow = isTx && !MOVES[type];
+  if (flow && type === "in" && cat !== "income") { cat = "income"; sub = []; }
+  const on = k => lcats.includes(k);
   const allKeys = Object.keys(CATS).filter(k => !isSpecial(k));
   const allOn = allKeys.every(k => lcats.includes(k));
-  $("tiles").hidden = !(picking || income);
+  $("tiles").hidden = !(isLimit || flow);
   const x1 = $("tiles").scrollLeft;
-  $("tiles").innerHTML = (isLimit ? `<button class="tile" data-all="1" aria-pressed="${allOn}"><span class="ico">✓</span>Toate</button>` : "") + Object.keys(CATS).filter(k => income ? k === "income" : !isSpecial(k)).map(k => `<button class="tile" data-v="${esc(k)}" aria-pressed="${on(k)}">${icon(k)}${esc(CATS[k][0])}${on(k) && cat === k && sub.length ? `<em>${sub.length > 1 ? sub.length + " alese" : esc(sub[0])}</em>` : ""}</button>`).join("")
-    + (income ? "" : `<button class="tile plus" data-new="cat"><span class="ico">+</span>Categorie</button>`);
+  if (isLimit) $("tiles").innerHTML = `<button class="tile" data-all="1" aria-pressed="${allOn}"><span class="ico">✓</span>Toate</button>` + Object.keys(CATS).filter(k => !isSpecial(k)).map(k => `<button class="tile" data-v="${esc(k)}" aria-pressed="${on(k)}">${icon(k)}${esc(CATS[k][0])}${on(k) && cat === k && sub.length ? `<em>${sub.length > 1 ? sub.length + " alese" : esc(sub[0])}</em>` : ""}</button>`).join("")
+    + `<button class="tile plus" data-new="cat"><span class="ico">+</span>Categorie</button>`;
+  else if (flow) $("tiles").innerHTML = freqTiles();
   $("tiles").scrollLeft = x1;
   $("subbtn").hidden = !(isLimit && lcats.length === 1 && CATS[lcats[0]]);
   if (!$("subbtn").hidden) $("subbtn").textContent = sub.length ? `Subcategorii: ${sub.length > 1 ? sub.length + " alese" : sub[0]}` : `Alege subcategorii la ${CATS[lcats[0]][0]}`;
@@ -692,9 +733,10 @@ function sheetRender() {
   if (!$("subwin").hidden) subRender();
   [...$("type").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (MOVES[type] ? "save" : type)));
   [...$("dir").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === type));
-  const noCat = picking && (isLimit ? !lcats.length : !cat);
+  const pickCat = isTx && type === "out" && !cat;
+  const noCat = isLimit && !lcats.length;
   $("save").disabled = !toBani() || !store || noCat || (isLimit && !loaded);
-  $("save").textContent = !store ? "Se încarcă…" : noCat && toBani() ? "Alege o categorie" : isItem ? (itemId ? "Salvează modificările" : mode === "recur" ? "Salvează recurența" : "Salvează șablonul") : !isTx ? "Salvează bugetul" : isNew ? "Salvează" : "Salvează modificările";
+  $("save").textContent = !store ? "Se încarcă…" : pickCat || (noCat && toBani()) ? "Alege o categorie" : isItem ? (itemId ? "Salvează modificările" : mode === "recur" ? "Salvează recurența" : "Salvează șablonul") : !isTx ? "Salvează bugetul" : isNew ? "Salvează" : "Salvează modificările";
   const tp = isNew && !fromSavings ? cfg.tpls.filter(t => CATS[catKey(t)]) : [];
   $("tplwrap").hidden = !tp.length;
   const tkey = tp.map(t => t.id + t.amount + (t.memo || "") + t.sub).join("|");
@@ -721,7 +763,7 @@ function press(k) {
 let itemId = null;
 function openSheet(m) {
   fresh = false; fromSavings = false; savEdit = false; mode = m; raw = ""; type = "out"; cat = ""; sub = []; adding = false; $("memo").value = "";
-  lcats = []; $("subwin").hidden = true; $("tiles").scrollLeft = 0;
+  lcats = []; $("subwin").hidden = true; $("catwin").hidden = true; $("tiles").scrollLeft = 0;
   $("date").value = $("date").max = isoDay(new Date());
   if (m === "budget" && budget) raw = String(budget / 100).replace(".", ",");
   clearTimeout(closeTimer); $("scrim").classList.remove("closing");
@@ -773,6 +815,7 @@ $("tabs").onclick = e => {
   $("tabs").classList.toggle("second", tab === "limits");
   [...$("tabs").children].forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
   $("view-dash").hidden = tab !== "dash"; $("view-limits").hidden = tab !== "limits";
+  $("gear").hidden = tab !== "dash";
   $("add").setAttribute("aria-label", tab === "limits" ? "Adaugă buget" : "Adaugă tranzacție");
   window.scrollTo(0, 0);
 };
@@ -894,17 +937,23 @@ $("subdone").onclick = () => {
 };
 $("tiles").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.new) { if (!loaded) return; adding = true; $("newname").value = ""; sheetRender(); return $("newname").focus({preventScroll: true}); }
-  adding = false;
-  if (mode === "limit") {
-    const all = Object.keys(CATS).filter(k => !isSpecial(k));
-    const k = b.dataset.v;
-    lcats = b.dataset.all ? (all.every(x => lcats.includes(x)) ? [] : all) : lcats.includes(k) ? lcats.filter(x => x !== k) : [...lcats, k];
-    if (lcats.length !== 1 || lcats[0] !== cat) sub = [];
-    cat = lcats.length === 1 ? lcats[0] : "";
+  if (mode !== "limit") {
+    if (b.dataset.more) return openCats();
+    if (b.dataset.sel) { cat = type === "in" ? "income" : ""; sub = []; return sheetRender(); }
+    const c = b.dataset.c, s = b.dataset.s || "";
+    const same = cat === c && (s ? sub.length === 1 && sub[0] === s : !sub.length);
+    if (same) { cat = type === "in" ? "income" : ""; sub = []; }
+    else { cat = c; sub = s ? [s] : []; }
     return sheetRender();
   }
-  sheetRender(); openSub(b.dataset.v);
+  if (b.dataset.new) { if (!loaded) return; adding = true; $("newname").value = ""; sheetRender(); return $("newname").focus({preventScroll: true}); }
+  adding = false;
+  const all = Object.keys(CATS).filter(k => !isSpecial(k));
+  const k = b.dataset.v;
+  lcats = b.dataset.all ? (all.every(x => lcats.includes(x)) ? [] : all) : lcats.includes(k) ? lcats.filter(x => x !== k) : [...lcats, k];
+  if (lcats.length !== 1 || lcats[0] !== cat) sub = [];
+  cat = lcats.length === 1 ? lcats[0] : "";
+  return sheetRender();
 };
 $("subbtn").onclick = () => { if (lcats.length === 1) openSub(lcats[0]); };
 $("subgrid").onclick = e => {
@@ -921,6 +970,134 @@ $("subgrid").onclick = e => {
 };
 $("subclose").onclick = closeSub;
 $("subwin").onclick = e => { if (e.target === $("subwin")) closeSub(); };
+/* fereastra cu toate categoriile și subcategoriile */
+let cd = {cat: "", subs: []}, cOpen = "", csubAdding = "", cnewAdding = false, cdelArm = "", catTimer;
+const catKeys = () => type === "in" ? ["income"] : Object.keys(CATS).filter(k => !isSpecial(k));
+function combos(kind) {
+  const m = new Map();
+  txs.forEach(t => {
+    if (kindOf(t) !== kind) return;
+    const c = kind === "in" ? "income" : catKey(t);
+    if (!CATS[c] || (kind === "out" && isSpecial(c))) return;
+    const ok = subsOf(c), ss = subsList(t).filter(s => ok.includes(s));
+    (ss.length ? ss : [""]).forEach(s => {
+      const key = c + "\u0001" + s, e = m.get(key) || {c, s, n: 0, last: 0};
+      e.n++; e.last = Math.max(e.last, t.ts || 0); m.set(key, e);
+    });
+  });
+  return [...m.values()].sort((a, b) => b.n - a.n || b.last - a.last);
+}
+function freqTiles() {
+  const kind = type === "in" ? "in" : "out";
+  const list = combos(kind).slice(0, 8);
+  if (list.length < 6) {
+    const have = new Set(list.map(x => kind === "in" ? x.s : x.c));
+    const more = kind === "in" ? subsOf("income").filter(s => !have.has(s)).map(s => ({c: "income", s})) : Object.keys(CATS).filter(k => !isSpecial(k) && !have.has(k)).map(k => ({c: k, s: ""}));
+    list.push(...more.slice(0, 6 - list.length));
+  }
+  const isOn = x => x.c === cat && (x.s ? sub.length === 1 && sub[0] === x.s : !sub.length);
+  const extra = cat && CATS[cat] && !(kind === "in" && !sub.length) && !list.some(isOn);
+  if (extra) list.unshift({c: cat, s: sub.length > 1 ? sub.length + " alese" : sub[0] || "", sel: true});
+  return list.map(x => `<button class="tile freq" data-c="${esc(x.c)}" data-s="${esc(x.s)}"${x.sel ? ' data-sel="1"' : ""} aria-pressed="${!!x.sel || isOn(x)}">${icon(x.c)}${esc(CATS[x.c][0])}${x.s ? `<em>${esc(x.s)}</em>` : ""}</button>`).join("")
+    + `<button class="tile plus" data-more="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Toate</button>`;
+}
+function catRender() {
+  const y = $("catlist").scrollTop, own = c => cfg.cats.some(x => x.id === c);
+  const tick = `<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>`;
+  $("catlist").innerHTML = catKeys().map(k => {
+    const mine = cfg.subs[k] || [], open = cOpen === k, sel = cd.cat === k;
+    const subs = subsOf(k).map(s => {
+      const o = `<button class="copt" data-c="${esc(k)}" data-s="${esc(s)}" aria-pressed="${sel && cd.subs.includes(s)}"><span>${esc(s)}</span>${tick}</button>`;
+      return mine.includes(s) ? `<div class="coptwrap">${o}<button class="chipx" data-x="${esc(s)}" data-c="${esc(k)}" aria-label="Șterge ${esc(s)}">×</button></div>` : o;
+    }).join("");
+    return `<section class="cblock${sel ? " sel" : ""}${open ? " open" : ""}" data-block="${esc(k)}"><button class="cname" data-c="${esc(k)}" data-row="1" aria-expanded="${open}">${icon(k)}<span class="ctext"><strong>${esc(CATS[k][0])}</strong><small>${esc(subsOf(k).join(", ") || "Fără subcategorii")}</small></span>${tick}<svg class="cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`
+      + (open ? `<div class="cpanel"><p class="clabel">Subcategorii</p><div class="cgrid">${subs}<button class="copt plus" data-newsub="${esc(k)}">+ Subcategorie</button></div>`
+        + (csubAdding === k ? `<div class="newrow"><input class="field" id="csubname" maxlength="24" placeholder="Numele subcategoriei noi"><button data-addsub="${esc(k)}">Adaugă</button></div>` : "")
+        + (own(k) ? `<button class="drop cdrop" data-del="${esc(k)}">${cdelArm === k ? "Apasă încă o dată ca să ștergi" : "Șterge această categorie"}</button>` : "") + `</div>` : "")
+      + `</section>`;
+  }).join("") + (type === "in" ? "" : cnewAdding
+    ? `<div class="newrow"><input class="field" id="cnewname" maxlength="24" placeholder="Numele categoriei noi"><button data-addcat="1">Adaugă</button></div>`
+    : `<section class="cblock"><button class="cname cadd" data-newcat="1"><span class="ico">+</span><span class="ctext"><strong>Categorie nouă</strong></span></button></section>`);
+  $("catlist").scrollTop = y;
+  $("catdone").disabled = !cd.cat;
+}
+const catShow = id => { const el = [...$("catlist").children].find(x => x.dataset.block === id); if (el) $("catlist").scrollTop = Math.max(0, el.offsetTop - 8); };
+function openCats() {
+  cd = cat && catKeys().includes(cat) ? {cat, subs: [...sub]} : {cat: "", subs: []};
+  csubAdding = ""; cnewAdding = false; cdelArm = ""; cOpen = cd.cat;
+  clearTimeout(catTimer); $("catwin").classList.remove("closing"); $("catwin").hidden = false;
+  catRender(); $("catclose").focus({preventScroll: true});
+  $("catlist").scrollTop = 0; if (cd.cat) catShow(cd.cat);
+}
+function closeCats() {
+  if ($("catwin").classList.contains("closing")) return;
+  $("catwin").classList.add("closing");
+  catTimer = setTimeout(() => { $("catwin").hidden = true; $("catwin").classList.remove("closing"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+function catFocus(id) { const el = $("catlist").querySelector("#" + id); if (el) el.focus({preventScroll: true}); }
+function addCatSub(c) {
+  const input = $("csubname"), name = input ? input.value.trim() : ""; if (!name || !store || !loaded) return;
+  const found = subsOf(c).find(matches(name)), added = found || name;
+  if (!found) { cfg = {...cfg, subs: {...cfg.subs, [c]: [...(cfg.subs[c] || []), name]}}; saveSettings(); }
+  csubAdding = "";
+  cd = cd.cat === c ? {cat: c, subs: cd.subs.includes(added) ? cd.subs : [...cd.subs, added]} : {cat: c, subs: [added]};
+  catRender();
+}
+function addCatNew() {
+  const input = $("cnewname"), name = input ? input.value.trim() : ""; if (!name || !store || !loaded) return;
+  let id = Object.keys(CATS).find(k => !isSpecial(k) && matches(name)(CATS[k][0]));
+  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length]}]}; saveSettings(); }
+  rebuild(); cnewAdding = false; cd = {cat: id, subs: []}; cOpen = id; catRender(); catShow(id);
+}
+function delCat(id) {
+  const {[id]: gone, ...subs} = cfg.subs;
+  cfg = {...cfg, cats: cfg.cats.filter(c => c.id !== id), subs, limits: cfg.limits.map(l => ({...l, cats: limitCats(l).filter(k => k !== id)})).filter(l => l.cats.length).map(l => ({...l, cat: l.cats[0]}))};
+  if (cfg.recur) cfg = {...cfg, recur: cfg.recur.filter(r => r.cat !== id), tpls: cfg.tpls.filter(r => r.cat !== id)};
+  lcats = lcats.filter(k => k !== id);
+  if (cat === id) { cat = ""; sub = []; }
+  if (cd.cat === id) cd = {cat: "", subs: []};
+  cdelArm = ""; if (cOpen === id) cOpen = ""; saveSettings(); rebuild(); catRender(); sheetRender();
+}
+$("catlist").onclick = e => {
+  const b = e.target.closest("button"); if (!b || $("catwin").classList.contains("closing")) return;
+  const d = b.dataset;
+  if (d.del) {
+    if (!store || !loaded) return;
+    if (cdelArm !== d.del) { cdelArm = d.del; return catRender(); }
+    return delCat(d.del);
+  }
+  cdelArm = "";
+  if (d.newsub) { csubAdding = d.newsub; cnewAdding = false; catRender(); return catFocus("csubname"); }
+  if (d.newcat) { cnewAdding = true; csubAdding = ""; catRender(); return catFocus("cnewname"); }
+  if (d.addsub) return addCatSub(d.addsub);
+  if (d.addcat) return addCatNew();
+  if (d.x !== undefined) {
+    if (!store || !loaded) return;
+    cfg = {...cfg, subs: {...cfg.subs, [d.c]: (cfg.subs[d.c] || []).filter(s => s !== d.x)}};
+    cd = {...cd, subs: cd.subs.filter(s => s !== d.x)};
+    if (cat === d.c) sub = sub.filter(s => s !== d.x);
+    saveSettings(); catRender(); return sheetRender();
+  }
+  if (d.c === undefined) return;
+  if (d.row) {
+    if (cd.cat !== d.c) { cd = {cat: d.c, subs: []}; cOpen = d.c; csubAdding = ""; catRender(); return catShow(d.c); }
+    cOpen = cOpen === d.c ? "" : d.c; csubAdding = ""; return catRender();
+  }
+  if (d.s === undefined) return;
+  cd = cd.cat === d.c ? {cat: d.c, subs: cd.subs.includes(d.s) ? cd.subs.filter(x => x !== d.s) : [...cd.subs, d.s]} : {cat: d.c, subs: [d.s]};
+  catRender();
+};
+$("catlist").onkeydown = e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "csubname") { const b = $("catlist").querySelector("[data-addsub]"); if (b) b.click(); }
+  else if (e.target.id === "cnewname") addCatNew();
+};
+$("catdone").onclick = () => {
+  if (!cd.cat || $("catwin").classList.contains("closing")) return;
+  cat = cd.cat; sub = [...cd.subs]; closeCats(); sheetRender(); showSelected();
+};
+$("catclose").onclick = closeCats;
+$("catwin").onclick = e => { if (e.target === $("catwin")) closeCats(); };
 let saving = Promise.resolve();
 function saveSettings() {
   const next = {budget, ...cfg};
@@ -960,7 +1137,7 @@ $("drop").onclick = () => {
 $("cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { openCat = openCat === b.dataset.cat ? null : b.dataset.cat; render(); } };
 $("save").onclick = () => {
   const amount = toBani(); if (!amount || !store || $("scrim").classList.contains("closing")) return;
-  if (mode !== "budget" && mode !== "limit" && type === "out" && !cat) return;
+  if (mode !== "budget" && mode !== "limit" && type === "out" && !cat) return openCats();
   if (mode === "budget") { budget = amount; saveSettings(); }
   else if (mode === "limit") {
     if (!loaded) return;
@@ -1001,6 +1178,7 @@ document.addEventListener("keydown", e => {
   if (!$("detail").hidden && e.key === "Escape") return closeDetail();
   if (!$("savview").hidden && $("scrim").hidden && $("alltx").hidden && e.key === "Escape") return closeSav();
   if ($("scrim").hidden) return;
+  if (!$("catwin").hidden) { if (e.key === "Escape") closeCats(); return; }
   if (!$("subwin").hidden) { if (e.key === "Escape") closeSub(); return; }
   if (e.key === "Escape") return closeSheet();
   if (e.target === $("memo") || e.target === $("date") || e.target === $("newname")) return;
