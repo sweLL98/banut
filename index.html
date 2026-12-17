@@ -86,6 +86,7 @@ h2{font-size:14px;font-weight:600;margin:0;color:var(--muted)}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:16px 8px 10px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
 .bar i.over{background:var(--over)}
+
 .link{color:var(--accent);font-weight:600;font-size:14px;padding:6px 10px}
 .card{background:var(--card);border-radius:26px;padding:16px;min-width:0;box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:14px 6px}
@@ -118,14 +119,19 @@ h2{font-size:14px;font-weight:600;margin:0;color:var(--muted)}
 .actions button{flex:1;min-width:0}
 .fab{position:fixed;z-index:4;right:max(16px,calc(50% - 215px),env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));
   width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.92);color:var(--on-fill);box-shadow:var(--glass-edge),0 8px 28px rgba(10,132,255,.45)}
+.fab{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s}
+.fab:active{transform:scale(.86);filter:brightness(1.12);box-shadow:var(--glass-edge),0 3px 12px rgba(10,132,255,.4);transition-duration:.12s}
+.fab:active svg{transform:rotate(90deg)}
+.fab svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .fab svg{width:23px;height:23px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
-.tabbar{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(240px,calc(100% - 32px));
-  display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:40px;background:rgba(255,255,255,.07);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 10px 30px rgba(0,0,0,.35);
-  -webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%)}
-.tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;border-radius:34px;font-size:11px;font-weight:600}
-.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:34px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
+.tabbar{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(272px,calc(100% - 32px));
+  display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:40px;background:rgba(255,255,255,.025);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.34),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10),0 10px 30px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(5px) saturate(160%);backdrop-filter:blur(5px) saturate(160%)}
+.tabbar button{text-shadow:0 1px 7px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border-radius:34px;font-size:11px;font-weight:600}
+.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:34px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.24);transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
 .tabbar.second::before{transform:translateX(100%)}
+.tabbar.third::before{transform:translateX(200%)}
 .tabbar button{position:relative;transition:color .3s}
 .tabbar button[aria-current=page]{color:var(--accent)}
 .tabbar svg{width:21px;height:21px;fill:currentColor}
@@ -257,6 +263,61 @@ button.cat{width:100%;text-align:left}
 .opt>button{flex:1;min-width:0;min-height:62px;padding:10px 14px;background:var(--key);box-shadow:var(--glass-edge);border-radius:22px;border:1.5px solid transparent;font-weight:600;overflow-wrap:anywhere}
 .opt>button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .opt>button.plus{background:none}
+.erow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;min-height:56px}
+.erow>span:nth-child(2){min-width:0}
+.erow strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.erow small{color:var(--muted);font-size:13px}
+.erow .chev{margin-left:auto;flex:none;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.erow.dim{opacity:.55}
+.erow.eadd strong{color:var(--accent)}
+.ecard{display:flex;flex-direction:column;padding-block:4px}
+.ecard>*+*{border-top:1px solid var(--line)}
+.elab{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:56px}
+.elab>span{flex:none;font-size:16px}
+.elab input[type=text],.elab input:not([type]){flex:1;min-width:0;text-align:right;background:none;border:0;color:var(--muted);padding:0;box-shadow:none}
+.elab input:focus{color:var(--fg);outline:none}
+.elab input[type=color]{flex:1;min-width:0;height:36px;border:0;background:none;padding:0}
+.ehead{position:relative;align-self:center;margin:6px 0 4px}
+.bigico{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;padding:0}
+.bigico svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pen{position:absolute;right:-4px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:#e6f3ff;color:#0a84ff;display:grid;place-items:center;pointer-events:none}
+.pen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sw{flex:none;margin-left:auto;width:51px;height:31px;min-height:0;padding:0;border-radius:16px;background:rgba(255,255,255,.18);position:relative;transition:background .3s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.34,1.45,.64,1),width .25s cubic-bezier(.34,1.45,.64,1)}
+.sw[aria-checked=true]{background:#30d158}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.sw:active::after{width:35px;background:rgba(255,255,255,.92)}
+.sw[aria-checked=true]:active::after{transform:translateX(12px)}
+@media (prefers-reduced-motion:reduce){.fab,.fab svg,.sw,.sw::after{transition:none}}
+.esec{margin:8px 6px 0;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.edanger{padding:14px;border-radius:40px;background:rgba(255,105,97,.12);color:var(--over);font-weight:600;text-align:center}
+.eprimary{padding:15px;border-radius:40px;background:var(--fill);color:var(--on-fill);font-weight:700}
+.eprimary:disabled{opacity:.4}
+.hint.err{color:var(--over);text-align:center}
+#eover{z-index:9}
+#ecatsview,#ecatview,#esubview{z-index:8}
+#eover.menu{align-items:flex-start;padding-top:var(--mt,200px)}
+.sheet.pop{width:min(300px,calc(100% - 32px));border-radius:30px;padding:16px;display:flex;flex-direction:column;gap:10px;animation:epop .18s ease-out}
+@keyframes epop{from{opacity:0;transform:scale(.92)}}
+.mtitle{margin:0;text-align:center;font-size:16px}
+.menubtn{padding:15px;border-radius:30px;background:rgba(255,255,255,.12);font-weight:600;text-align:center;width:100%}
+#esheet .ipick{max-height:52vh}
+.cpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px;padding:4px}
+.cswatch{height:44px;border-radius:50%;border:3px solid transparent;background-clip:padding-box}
+.cswatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--fg)}
+.ico.sm{width:28px;height:28px;border-radius:9px}
+.ico.sm svg{width:16px;height:16px}
+.ipick{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:136px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.ipbtn{height:40px;border-radius:12px;display:grid;place-items:center;background:var(--key);border:1.5px solid transparent;color:var(--fg)}
+.ipbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ipbtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.newbox{display:flex;flex-direction:column;gap:8px}
+.copt .cl{display:flex;align-items:center;gap:10px;min-width:0}
+.copt{position:relative}
+.copt .tick{position:absolute;top:-7px;left:-5px;width:20px;height:20px;display:none}
+.copt[aria-pressed=true] .tick{display:grid}
+.copt .tick svg{width:12px;height:12px}
+.opt>button.hasico{display:flex;align-items:center;gap:10px;text-align:left}
 .tile.freq em{color:var(--muted)}
 .tile.freq[aria-pressed=true] em{color:var(--accent)}
 .catsheet{height:88%;overflow:hidden;gap:12px}
@@ -300,6 +361,68 @@ button.cat{width:100%;text-align:left}
 .scrim.closing .sheet{animation:sink .28s cubic-bezier(.4,0,1,1) forwards}
 @keyframes fadeout{to{background-color:rgba(2,8,20,0)}}
 @keyframes sink{to{transform:translateY(100%)}}
+/* ---- Grafice ---- */
+.gchart{padding:16px 14px 14px}
+.ghead{display:flex;align-items:center;gap:12px;margin:0 2px 8px}
+.gico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:rgba(90,180,255,.14);box-shadow:var(--glass-edge)}
+.gico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ghead h2{margin:0;font-family:var(--display);font-size:16.5px;flex:1;min-width:0;line-height:1.2}
+.gpill{flex:none;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:30px;background:var(--key);box-shadow:var(--glass-edge);font-size:12.5px;font-weight:600}
+.gpill i{width:10px;height:10px;border-radius:50%;background:var(--fill);box-shadow:0 0 8px var(--fill)}
+.chplot{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.chplot svg{display:block;width:100%;height:auto;overflow:visible}
+.chplot text{font-family:var(--body);font-size:11.5px;fill:var(--muted)}
+.chtip{position:absolute;top:0;left:0;pointer-events:none;padding:8px 14px 9px;border-radius:18px;background:rgba(24,38,62,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--glass-edge),0 8px 24px rgba(0,0,0,.4);white-space:nowrap;text-align:center;transition:transform .12s ease-out;will-change:transform}
+.chtip small{display:block;color:var(--muted);font-size:12px}
+.chtip b{display:block;font-family:var(--display);font-size:19px;line-height:1.25}
+.chtip em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.grow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;--tone:var(--accent);transition:background .4s,box-shadow .4s}
+.gcard .gt{display:flex;align-items:center;gap:10px;min-width:0}
+.gcard .gt .gi{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 20%,transparent);font-family:var(--display);font-size:20px;font-weight:700}
+.gcard .gt .gi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gcard .gt span{color:var(--muted);font-size:13.5px;line-height:1.2}
+.gcard .gv{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.gcard .gs{color:var(--muted);font-size:12.5px}
+.gcard .gs.up{color:#ffb04a}.gcard .gs.down{color:var(--in)}
+.gcard svg.spark{display:block;width:100%;height:34px;margin-top:auto}
+.gbudget{--tone:#4cd97b;background:color-mix(in srgb,var(--tone) 9%,rgba(255,255,255,.06));box-shadow:var(--glass-edge),0 0 0 1px color-mix(in srgb,var(--tone) 18%,transparent),0 8px 28px color-mix(in srgb,var(--tone) 10%,transparent)}
+.gbudget.warn{--tone:#ffb04a}.gbudget.over{--tone:#ff6961}.gbudget.neutral{--tone:var(--accent)}
+.gbudget .gv{color:var(--tone)}
+.gbudget .bar{margin:auto 0 2px;height:8px}
+.gbudget .bar i{background:var(--tone)}
+.gbudget .gp{text-align:right;font-size:12.5px;color:var(--fg)}
+.gtip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px}
+.gtip .gl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#ffc04d;background:rgba(255,192,77,.16);box-shadow:var(--glass-edge)}
+.gtip .gl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gtip .gx{flex:1 1 calc(100% - 64px);min-width:0}
+.gtip strong{display:block;font-size:16px;font-family:var(--display)}
+.gtip p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.gtip button{flex:none;margin-left:auto;display:flex;align-items:center;gap:4px;padding:9px 14px;border-radius:30px;background:var(--key);box-shadow:var(--glass-edge);font-size:13px;font-weight:600}
+.gtip button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.chtip,.gcard{transition:none}}
+/* ---- tranziții între pagini + lentila Liquid Glass ---- */
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+.view.vout{opacity:0;transition:opacity .12s ease-in}
+.view.vin{animation:vfade .3s ease-out both}
+.tabbar{transform-origin:50% 100%;transition:transform .42s cubic-bezier(.34,1.3,.5,1);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tabbar::before{display:none!important}
+.tabbar.lensing>button[aria-current=page]{color:var(--fg)}
+.tabbar>button.under,.tabbar.lensing>button.under{color:transparent}
+.tabbar.mini{transform:translateX(-50%) scale(.86)}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
+.tabbar::before{transition:transform .45s cubic-bezier(.34,1.35,.5,1),opacity .25s}
+.lens{position:absolute;top:4px;bottom:4px;left:4px;pointer-events:none;overflow:hidden;border-radius:40px;opacity:1;scale:1;translate:var(--lx,0px) 0;
+  transition:opacity .2s;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%,rgba(120,180,255,.05));
+  -webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.06);backdrop-filter:blur(3px) saturate(200%) brightness(1.06);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.28),inset 3px 4px 10px rgba(255,255,255,.14),inset -3px -4px 12px rgba(90,170,255,.2),inset 2px 0 6px rgba(255,90,140,.12),inset -2px 0 6px rgba(90,200,255,.16),0 10px 34px rgba(0,0,0,.4)}
+.lens .lensin{position:absolute;transition:scale 0s}
+.lens .lensgrid{display:grid;grid-template-columns:repeat(3,1fr);height:100%}
+.lens .lensL{position:absolute;inset:0}
+.lens .lensB{-webkit-mask-image:radial-gradient(ellipse closest-side,#000 var(--mk,100%),transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 var(--mk,100%),transparent 100%)}
+.lens .lensgrid button{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.view.vout{transition:none}.view.vin{animation:none}.lens{transition:none}}
 @media (prefers-reduced-motion:reduce){.tabbar::before{transition:none}.bar i{transition:none}.scrim,.sheet,.scrim.closing,.scrim.closing .sheet{animation:none}}
 </style>
 </head>
@@ -334,17 +457,40 @@ button.cat{width:100%;text-align:left}
     <div class="pagehead"><h1>Bugete</h1><p id="limitmonth"></p></div>
     <div class="view" id="limits"></div>
   </div>
+  <div class="view" id="view-charts" hidden>
+    <div class="pagehead"><h1>Grafice</h1><p id="chartmonth"></p></div>
+    <section class="card gchart">
+      <div class="ghead"><span class="gico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><h2>Evoluția cheltuielilor</h2><span class="gpill"><i></i>Cheltuieli</span></div>
+      <div class="chplot" id="chplot"></div>
+    </section>
+    <div class="grow2" id="gcards"></div>
+    <section class="card gtip" id="gtip"></section>
+  </div>
 </main>
 <button class="fab" id="add" aria-label="Adaugă tranzacție"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="lq" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.008 0.025" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="R" yChannelSelector="G" result="db"/>
+<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+<feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen" result="rgb"/>
+<feGaussianBlur in="rgb" stdDeviation="2.2"/>
+</filter></defs></svg>
 <nav class="tabbar" id="tabs">
   <button data-tab="dash" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 2.5 2.5 10H4v10a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V10h1.5z"/></svg>Dashboard</button>
   <button data-tab="limits"><svg viewBox="0 0 24 24"><path d="M11 2.1A10 10 0 1 0 21.9 13H11zM13 2.1V11h8.9A10 10 0 0 0 13 2.1z"/></svg>Bugete</button>
+  <button data-tab="charts"><svg viewBox="0 0 24 24"><path d="M4 20V4h2v14h14v2zM8 16V10h3v6zM13 16V7h3v9zM18 16v-4h2v4z"/></svg>Grafice</button>
 </nav>
 
 <div class="savview" id="setview" hidden role="dialog" aria-modal="true" aria-labelledby="settitle">
   <div class="savinner">
     <div class="savtop"><button class="savback" id="setback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="settitle">Setări</h2><span></span></div>
     <section class="card setcard">
+      <button class="setrow" id="catsrow"><span class="ico" style="color:#ff8fc0;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6h-6l0 -6M14 4h6v6h-6l0 -6M4 14h6v6h-6l0 -6M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span><span><strong>Categorii</strong><small>Iconițe, culori și subcategorii</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="setrow" id="recrow"><span class="ico" style="color:#6fc3ff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span><strong>Tranzacții recurente</strong><small>Chirie, abonamente, salariu</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="setrow" id="tplsrow"><span class="ico" style="color:#c69bff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span><strong>Șabloane rapide</strong><small>Cheltuieli pe care le repeți des</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="setrow" id="bkrow" aria-expanded="false" aria-controls="bkpanel"><span class="ico" style="color:#5ab4ff;background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span><strong>Backup</strong><small>Exportă sau importă datele</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -355,6 +501,24 @@ button.cat{width:100%;text-align:left}
         <p id="bkmsg" role="status"></p>
       </div>
     </section>
+  </div>
+</div>
+<div class="savview" id="ecatsview" hidden role="dialog" aria-modal="true" aria-labelledby="ecatstitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="ecatsback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="ecatstitle">Editează categoriile</h2><span></span></div>
+    <section class="card ecard" id="ecatslist"></section>
+  </div>
+</div>
+<div class="savview" id="ecatview" hidden role="dialog" aria-modal="true" aria-labelledby="ecattitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="ecatback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="ecattitle">Editează categoria</h2><span></span></div>
+    <div id="ecatbody" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+</div>
+<div class="savview" id="esubview" hidden role="dialog" aria-modal="true" aria-labelledby="esubtitle">
+  <div class="savinner">
+    <div class="savtop"><button class="savback" id="esubback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Înapoi</button><h2 id="esubtitle">Editează subcategoria</h2><span></span></div>
+    <div id="esubbody" style="display:flex;flex-direction:column;gap:14px"></div>
   </div>
 </div>
 <div class="savview" id="recview" hidden role="dialog" aria-modal="true" aria-labelledby="rectitle">
@@ -409,6 +573,7 @@ button.cat{width:100%;text-align:left}
     <div class="tiles" id="tiles"></div>
     <button class="chip" id="subbtn" hidden style="align-self:center"></button>
     <div class="newrow" id="newrow"><input class="field" id="newname" maxlength="24" placeholder="Numele categoriei noi"><button id="newok">Adaugă</button></div>
+    <div class="ipick" id="newicons" hidden></div>
     <label class="daterow" id="daterow"><span id="datelabel">Data</span> <input class="field" type="date" id="date"></label>
     <input class="field" id="memo" maxlength="60" placeholder="Notă (opțional), ex. Lidl">
     <div class="keys" id="keys"></div>
@@ -423,11 +588,13 @@ button.cat{width:100%;text-align:left}
     <div class="subhead"><span id="subicon"></span><strong id="subtitle"></strong><button class="close" id="subclose">Înapoi</button></div>
     <div class="subgrid" id="subgrid"></div>
     <div class="newrow" id="subrow"><input class="field" id="subname" maxlength="24" placeholder="Numele subcategoriei noi"><button id="subok">Adaugă</button></div>
+    <div class="ipick" id="subicons" hidden></div>
     <button class="save" id="subdone">Gata</button>
     <button class="drop" id="drop"></button>
   </div>
 </div>
 
+<div class="scrim over-sheet" id="eover" hidden><div class="sheet" id="esheet" role="dialog" aria-modal="true"></div></div>
 <div class="scrim over-sheet" id="catwin" hidden>
   <div class="sheet catsheet" role="dialog" aria-modal="true" aria-labelledby="cattitle">
     <div class="sheethead"><h2 id="cattitle">Alege o categorie</h2><button class="close" id="catclose">Înapoi</button></div>
@@ -454,17 +621,18 @@ button.cat{width:100%;text-align:left}
 
 <script>
 const $ = id => document.getElementById(id);
+const IC = {"tools-kitchen-2":"M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3","shopping-bag":"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304M9 11v-5a3 3 0 0 1 6 0v5","car":"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5","home":"M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6","ticket":"M15 5l0 2M15 11l0 2M15 17l0 2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2","heartbeat":"M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572M3 13h2l2 3l2 -6l1 3h3","sparkles":"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6","dots":"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0","trending-up":"M3 17l6 -6l4 4l8 -8M14 7l7 0l0 7","arrows-exchange":"M7 10h14l-4 -4M17 14h-14l4 4","shopping-cart":"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M17 17h-11v-14h-2M6 5l14 1l-1 7h-13","coffee":"M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5M16.746 16.726a3 3 0 1 0 .252 -5.555","motorbike":"M2 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M16 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M7.5 14h5l4 -4h-10.5m1.5 4l4 -4M13 6h2l1.5 3l2 4","shirt":"M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0","device-laptop":"M3 19l18 0M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8","armchair":"M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5M6 19v2M18 19v2","gift":"M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2M12 8l0 13M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5","gas-station":"M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14M3 20l12 0M18 7v1a1 1 0 0 0 1 1h1M4 11l10 0","bus":"M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8M16 5l1.5 7l4.5 0M2 10l15 0M7 5l0 5M12 5l0 5","car-suv":"M5 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0M16 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0M5 9l2 -4h7.438a2 2 0 0 1 1.94 1.515l.622 2.485h3a2 2 0 0 1 2 2v3M10 9v-4M2 7v4M22.001 14.001a4.992 4.992 0 0 0 -4.001 -2.001a4.992 4.992 0 0 0 -4 2h-3a4.998 4.998 0 0 0 -8.003 .003M5 12v-3h13","parking":"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14M10 16v-8h2.667c.736 0 1.333 .895 1.333 2s-.597 2 -1.333 2h-2.667","tool":"M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5","key":"M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0M15 9h.01","bolt":"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11","flame":"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235","droplet":"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546","wifi":"M12 18l.01 0M9.172 15.172a4 4 0 0 1 5.656 0M6.343 12.343a8 8 0 0 1 11.314 0M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0","tools":"M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4M14.5 5.5l4 4M12 8l-5 -5l-4 4l5 5M7 8l-1.5 1.5M16 12l5 5l-4 4l-5 -5M16 17l-1.5 1.5","glass-cocktail":"M8 21h8M12 15v6M5 5a7 2 0 1 0 14 0a7 2 0 1 0 -14 0M5 5v.388c0 .432 .126 .853 .362 1.206l5 7.509c.633 .951 1.88 1.183 2.785 .517c.191 -.141 .358 -.316 .491 -.517l5 -7.509c.236 -.353 .362 -.774 .362 -1.206v-.388","device-tv":"M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9M16 3l-4 4l-4 -4","plane":"M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3l4 7","palette":"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0","pill":"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7M8.5 8.5l7 7","stethoscope":"M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1M8 15a6 6 0 1 0 12 0v-3M11 3v2M6 3v2M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","barbell":"M2 12h1M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1M9 12h6M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2M22 12h-1","scissors":"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M8.6 8.6l10.4 10.4M8.6 15.4l10.4 -10.4","brush":"M3 21v-4a4 4 0 1 1 4 4h-4M21 3a16 16 0 0 0 -12.8 10.2M21 3a16 16 0 0 1 -10.2 12.8M10.6 9a9 9 0 0 1 4.4 4.4","cash":"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0","award":"M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889","receipt":"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2","building-store":"M3 21l18 0M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4M5 21l0 -10.15M19 21l0 -10.15M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4","percentage":"M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M6 18l12 -12","tag":"M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3","heart":"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572","star":"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245","paw":"M14.7 13.5c-1.1 -2 -1.441 -2.5 -2.7 -2.5c-1.259 0 -1.736 .755 -2.836 2.747c-.942 1.703 -2.846 1.845 -3.321 3.291c-.097 .265 -.145 .677 -.143 .962c0 1.176 .787 2 1.8 2c1.259 0 3 -1 4.5 -1s3.241 1 4.5 1c1.013 0 1.8 -.823 1.8 -2c0 -.285 -.049 -.697 -.146 -.962c-.475 -1.451 -2.512 -1.835 -3.454 -3.538M20.188 8.082a1.039 1.039 0 0 0 -.406 -.082h-.015c-.735 .012 -1.56 .75 -1.993 1.866c-.519 1.335 -.28 2.7 .538 3.052c.129 .055 .267 .082 .406 .082c.739 0 1.575 -.742 2.011 -1.866c.516 -1.335 .273 -2.7 -.54 -3.052l-.001 0M9.474 9c.055 0 .109 0 .163 -.011c.944 -.128 1.533 -1.346 1.32 -2.722c-.203 -1.297 -1.047 -2.267 -1.932 -2.267c-.055 0 -.109 0 -.163 .011c-.944 .128 -1.533 1.346 -1.32 2.722c.204 1.293 1.048 2.267 1.933 2.267M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082","pizza":"M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479M13 11.01v-.01M11 14v-.01","bike":"M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M12 19v-4l-3 -3l5 -4l2 3h3M13.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","device-gamepad-2":"M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232M8 9v2M7 10h2M14 10h2","music":"M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M9 17v-13h10v13M9 8h10","book":"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6l0 13M12 6l0 13M21 6l0 13","school":"M22 9l-10 -4l-10 4l10 4l10 -4v6M6 10.6v5.4a6 3 0 0 0 12 0v-5.4","baby-carriage":"M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6M6 9h14M9 17l1 -3M16 14l1 3","train":"M21 13c0 -3.87 -3.37 -7 -10 -7h-8M3 15h16a2 2 0 0 0 2 -2M3 6v5h17.5M3 11v4M8 11v-5M13 11v-4.5M3 19h18","camera":"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0","beer":"M9 21h6a1 1 0 0 0 1 -1v-3.625c0 -1.397 .29 -2.775 .845 -4.025l.31 -.7c.556 -1.25 .845 -2.253 .845 -3.65v-4a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v4c0 1.397 .29 2.4 .845 3.65l.31 .7a9.931 9.931 0 0 1 .845 4.025v3.625a1 1 0 0 0 1 1M6 8h12","device-mobile":"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14M11 4h2M12 17v.01","plant":"M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3M12 15l0 -6","dog":"M11 5h2M19 12c-.667 5.333 -2.333 8 -5 8h-4c-2.667 0 -4.333 -2.667 -5 -8M11 16c0 .667 .333 1 1 1s1 -.333 1 -1h-2M12 18v2M10 11v.01M14 11v.01M5 4l6 .97l-6.238 6.688a1.021 1.021 0 0 1 -1.41 .111a.953 .953 0 0 1 -.327 -.954l1.975 -6.815M19 4l-6 .97l6.238 6.688c.358 .408 .989 .458 1.41 .111a.953 .953 0 0 0 .327 -.954l-1.975 -6.815","cat":"M20 3v10a8 8 0 1 1 -16 0v-10l3.432 3.432a7.963 7.963 0 0 1 4.568 -1.432c1.769 0 3.403 .574 4.728 1.546l3.272 -3.546M2 16h5l-4 4M22 16h-5l4 4M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M9 11v.01M15 11v.01","credit-card":"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8M3 10l18 0M7 15l.01 0M11 15l2 0","wallet":"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12M20 12v4h-4a2 2 0 0 1 0 -4h4","briefcase":"M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2M12 12l0 .01M3 13a20 20 0 0 0 18 0","pig-money":"M15 11v.01M5.173 8.378a3 3 0 1 1 4.656 -1.377M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3","chef-hat":"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151M6.161 17.009l11.839 -.009","basket":"M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304M17 10l-2 -6M7 10l2 -6","cup":"M5 11h14v-3h-14l0 3M17.5 11l-1.5 10h-8l-1.5 -10M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1M15 5v-2","shield-check":"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06M15 19l2 2l4 -4","first-aid-kit":"M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2M4 10a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -8M10 14h4M12 12v4","sun":"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7","moon":"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008","gift-card":"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8M7 16l3 -3l3 3M8 13c-.789 0 -2 -.672 -2 -1.5s.711 -1.5 1.5 -1.5c1.128 -.02 2.077 1.17 2.5 3c.423 -1.83 1.372 -3.02 2.5 -3c.789 0 1.5 .672 1.5 1.5s-1.211 1.5 -2 1.5h-4","ball-football":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7l4.76 3.45l-1.76 5.55h-6l-1.76 -5.55l4.76 -3.45M12 7v-4m3 13l2.5 3m-.74 -8.55l3.74 -1.45m-11.44 7.05l-2.56 2.95m.74 -8.55l-3.74 -1.45","movie":"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12M8 4l0 16M16 4l0 16M4 8l4 0M4 16l4 0M4 12l16 0M16 8l4 0M16 16l4 0","hanger":"M14 6a2 2 0 1 0 -4 0c0 1.667 .67 3 2 4h-.008l7.971 4.428a2 2 0 0 1 1.029 1.749v.823a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-.823a2 2 0 0 1 1.029 -1.749l7.971 -4.428","package":"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5M12 12l8 -4.5M12 12l0 9M12 12l-8 -4.5M16 5.25l-8 4.5","bottle":"M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805","apple":"M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319M7 12c0 -1.47 .454 -2.34 1.5 -3M12 7c0 -1.2 .867 -4 3 -4","carrot":"M3 21s9.834 -3.489 12.684 -6.34a4.487 4.487 0 0 0 0 -6.344a4.483 4.483 0 0 0 -6.342 0c-2.86 2.861 -6.347 12.689 -6.347 12.689l.005 -.005M9 13l-1.5 -1.5M16 14l-2 -2M22 8s-1.14 -2 -3 -2c-1.406 0 -3 2 -3 2s1.14 2 3 2s3 -2 3 -2M16 2s-2 1.14 -2 3s2 3 2 3s2 -1.577 2 -3c0 -1.86 -2 -3 -2 -3","fish":"M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504M18 11v.01M11.5 10.5c-.667 1 -.667 2 0 3","ice-cream":"M12 21.5v-4.5M8 17h8v-10a4 4 0 1 0 -8 0v10M8 10.5l8 -3.5M8 14.5l8 -3.5","cookie":"M8 13v.01M12 17v.01M12 12v.01M16 14v.01M11 8v.01M13.148 3.476l2.667 1.104a4 4 0 0 0 4.656 6.14l.053 .132a3 3 0 0 1 0 2.296q -.745 1.18 -1.024 1.852q -.283 .684 -.66 2.216a3 3 0 0 1 -1.624 1.623q -1.572 .394 -2.216 .661q -.712 .295 -1.852 1.024a3 3 0 0 1 -2.296 0q -1.203 -.754 -1.852 -1.024q -.707 -.292 -2.216 -.66a3 3 0 0 1 -1.623 -1.624q -.397 -1.577 -.661 -2.216q -.298 -.718 -1.024 -1.852a3 3 0 0 1 0 -2.296q .719 -1.116 1.024 -1.852q .257 -.62 .66 -2.216a3 3 0 0 1 1.624 -1.623q 1.547 -.384 2.216 -.661q .687 -.285 1.852 -1.024a3 3 0 0 1 2.296 0","bed":"M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M22 17v-3h-20M2 8v9M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5","bath":"M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-3a1 1 0 0 1 1 -1M6 12v-7a2 2 0 0 1 2 -2h3v2.25M4 21l1 -1.5M20 21l-1 -1.5","calendar-event":"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12M16 3l0 4M8 3l0 4M4 11l16 0M8 15h2v2h-2l0 -2","users":"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85"};
 const BASE = {
-  food:  ["Mâncare", "#5ee0d6", "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"],
-  shop:  ["Cumpărături", "#c69bff", "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"],
-  car:   ["Transport", "#6fc3ff", "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"],
-  home:  ["Casă și facturi", "#7ed9a9", "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
-  fun:   ["Distracție", "#ff8fc0", "M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"],
-  health:["Sănătate", "#ff7d6e", "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7zM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"],
-  care:  ["Îngrijire", "#9db4ff", "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0zM20 3v4M22 5h-4M4 17v2M5 18H3"],
-  other: ["Altele", "#a89db9", "M4.2 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M10.7 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M17.2 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0"],
-  income:["Venit", "#7ed9a9", "M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"],
-  transfer:["Transfer", "#5ab4ff", "M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"]
+  food:  ["Mâncare", "#5ee0d6", IC["tools-kitchen-2"]],
+  shop:  ["Cumpărături", "#c69bff", IC["shopping-bag"]],
+  car:   ["Transport", "#6fc3ff", IC["car"]],
+  home:  ["Casă și facturi", "#7ed9a9", IC["home"]],
+  fun:   ["Distracție", "#ff8fc0", IC["ticket"]],
+  health:["Sănătate", "#ff7d6e", IC["heartbeat"]],
+  care:  ["Îngrijire", "#9db4ff", IC["sparkles"]],
+  other: ["Altele", "#a89db9", IC["dots"]],
+  income:["Venit", "#7ed9a9", IC["trending-up"]],
+  transfer:["Transfer", "#5ab4ff", IC["arrows-exchange"]]
 };
 const MOVES = {deposit: "Adăugat direct", save: "Cont curent → Economii", unsave: "Economii → Cont curent"};
 const isSpecial = k => k === "income" || k === "transfer";
@@ -478,21 +646,42 @@ const BASE_SUBS = {
   care: ["Frizer sau salon", "Cosmetice"],
   income: ["Salariu", "Bonus", "Tichete de masă", "Vânzări", "Dobânzi", "Cadouri primite"]
 };
+const BASE_SUBICONS = {
+  "food|Supermarket": "shopping-cart", "food|Restaurant": "chef-hat", "food|Cafea": "coffee", "food|Livrare": "motorbike",
+  "shop|Haine": "shirt", "shop|Electronice": "device-laptop", "shop|Pentru casă": "armchair", "shop|Cadouri": "gift",
+  "car|Combustibil": "gas-station", "car|Transport public": "bus", "car|Taxi": "car-suv", "car|Parcare": "parking", "car|Service": "tool",
+  "home|Chirie sau rată": "key", "home|Curent": "bolt", "home|Gaz": "flame", "home|Apă": "droplet", "home|Internet și telefon": "wifi", "home|Întreținere": "tools",
+  "fun|Ieșiri": "glass-cocktail", "fun|Abonamente": "device-tv", "fun|Vacanțe": "plane", "fun|Hobby": "palette",
+  "health|Farmacie": "pill", "health|Medic": "stethoscope", "health|Sport": "barbell",
+  "care|Frizer sau salon": "scissors", "care|Cosmetice": "brush",
+  "income|Salariu": "cash", "income|Bonus": "award", "income|Tichete de masă": "receipt", "income|Vânzări": "building-store", "income|Dobânzi": "percentage", "income|Cadouri primite": "gift"
+};
+const PICK = ["tag", ...Object.keys(IC).filter(k => k !== "tag")];
 const COLORS = ["#5ac8fa", "#bf9cff", "#ff9f7a", "#63e6be", "#ff85a8", "#8fa8ff"];
 const TAG = "M4 4h7l9 9-7 7-9-9zM8 8h.01";
-let cfg = {order: {}, recur: [], tpls: [], cats: [], subs: {}, limits: []}, CATS = BASE;
+let cfg = {order: {}, recur: [], tpls: [], cats: [], subs: {}, subicons: {}, catov: {}, hidden: {}, subren: {}, limits: []}, CATS = BASE;
 function rebuild() {
   const {other, income, transfer, ...main} = BASE;
   CATS = {...main};
-  cfg.cats.forEach(c => CATS[c.id] = [c.name, c.color, TAG]);
+  cfg.cats.forEach(c => CATS[c.id] = [c.name, c.color, IC[c.icon] || TAG]);
   Object.assign(CATS, {other, income, transfer});
+  Object.keys(cfg.catov || {}).forEach(k => { const o = cfg.catov[k]; if (CATS[k] && !cfg.cats.some(c => c.id === k)) CATS[k] = [o.name || CATS[k][0], o.color || CATS[k][1], IC[o.icon] || CATS[k][2]]; });
 }
-const subsOf = id => [...(BASE_SUBS[id] || []), ...(cfg.subs[id] || [])];
+const subsOf = id => [...(BASE_SUBS[id] || []).map(s => ((cfg.subren || {})[id] || {})[s] || s), ...(cfg.subs[id] || [])];
 const catKey = t => CATS[t.cat] ? t.cat : "other";
-const readCfg = d => ({recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, limits: Array.isArray(d && d.limits) ? d.limits : []});
+const readCfg = d => ({recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, subicons: (d && d.subicons && typeof d.subicons === "object") ? d.subicons : {}, catov: (d && d.catov && typeof d.catov === "object") ? d.catov : {}, hidden: (d && d.hidden && typeof d.hidden === "object") ? d.hidden : {}, subren: (d && d.subren && typeof d.subren === "object") ? d.subren : {}, limits: Array.isArray(d && d.limits) ? d.limits : []});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (bani, d = 2) => (bani / 100).toLocaleString("ro-RO", {minimumFractionDigits:d, maximumFractionDigits:d});
 const icon = k => `<span class="ico" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></span>`;
+const subKey = (c, s) => c + "|" + s;
+const isCustomSub = (c, s) => (cfg.subs[c] || []).includes(s);
+const origSub = (c, s) => { if (isCustomSub(c, s)) return s; const m = (cfg.subren || {})[c] || {}; return Object.keys(m).find(k => m[k] === s) || s; };
+const eHidden = k => !!(cfg.hidden || {})[k];
+const subPath = (c, s) => IC[(cfg.subicons || {})[subKey(c, s)] || (isCustomSub(c, s) ? "" : BASE_SUBICONS[subKey(c, origSub(c, s))])] || CATS[c][2];
+const icoSpan = (path, color, cls = "") => `<span class="ico ${cls}" style="color:${esc(color)};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></span>`;
+const subIcon = (c, s, cls) => icoSpan(subPath(c, s), CATS[c][1], cls);
+const pickBtns = sel => PICK.map(id => `<button type="button" class="ipbtn" data-ic="${id}" aria-pressed="${sel === id}" aria-label="${id}"><svg viewBox="0 0 24 24"><path d="${IC[id]}"/></svg></button>`).join("");
+const markPick = (box, sel) => [...box.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.ic === sel));
 const startOfDay = t => { const d = new Date(t); d.setHours(0,0,0,0); return d; };
 const sameDay = (a, b) => startOfDay(a).getTime() === startOfDay(b).getTime();
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -560,8 +749,129 @@ function closeDetail() {
   detailTimer = setTimeout(() => { $("detail").hidden = true; $("detail").classList.remove("closing"); document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
 }
 
+const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let replay = true; const cu = {}, cuRaf = {};
+function tween(key, to, apply, play) {
+  cancelAnimationFrame(cuRaf[key]);
+  if (play) delete cu[key];
+  const from = cu[key] ?? to;
+  if (RM() || from === to) { cu[key] = to; apply(to); return; }
+  const t0 = performance.now(), dur = 650;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    cu[key] = k < 1 ? from + (to - from) * e : to; apply(cu[key]);
+    if (k < 1) cuRaf[key] = requestAnimationFrame(step);
+  };
+  cu[key] = from; apply(from); cuRaf[key] = requestAnimationFrame(step);
+}
+function growBar(el, w, i) {
+  el.style.transition = "none"; el.style.width = "0%"; void el.offsetWidth;
+  el.style.transition = `width .9s cubic-bezier(.2,.8,.2,1) ${120 + i * 90}ms`; el.style.width = w;
+  setTimeout(() => { el.style.transition = ""; }, 1300 + i * 90);
+}
+/* ---------- grafice ---------- */
+let chDay = null;
+const CHW = 360, CHH = 260, CHL = 44, CHR = 14, CHT = 92, CHB = 28;
+const niceStep = max => {
+  const raw = Math.max(max, 1) / 3, pw = Math.pow(10, Math.floor(Math.log10(raw)));
+  return ([1, 2, 2.5, 5, 10].map(m => m * pw).find(v => v >= raw)) || 10 * pw;
+};
+function renderCharts(c, play) {
+  const {month, list, ref, isCur, now, hasTotal, left, spent, available, pct} = c;
+  const dim = new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate();
+  const last = isCur ? now.getDate() : dim;
+  $("chartmonth").textContent = ref.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
+  const daily = Array(dim + 1).fill(0);
+  month.filter(t => t.type === "out").forEach(t => { daily[new Date(t.ts).getDate()] += t.amount; });
+  const cum = [0]; for (let d = 1; d <= dim; d++) cum[d] = cum[d - 1] + (d <= last ? daily[d] : 0);
+  const maxLei = cum[last] / 100, step = niceStep(maxLei || 100), ymax = step * Math.max(1, Math.ceil(maxLei / step));
+  const px = d => CHL + (d - 1) / (dim - 1) * (CHW - CHL - CHR);
+  const py = v => CHT + (1 - v / 100 / ymax) * (CHH - CHT - CHB);
+  const base = py(0);
+  let grid = "";
+  for (let v = 0; v <= ymax + 1e-9; v += step) {
+    const y = py(v * 100);
+    grid += `<line x1="${CHL}" x2="${CHW - CHR}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,${v ? .11 : .2})" ${v ? 'stroke-dasharray="3 5"' : ""}/><text x="${CHL - 8}" y="${y + 4}" text-anchor="end">${(v).toLocaleString("ro-RO")}</text>`;
+  }
+  const xs = [...new Set([1, 7, 14, 21, dim])].filter(d => d <= dim);
+  const xt = xs.map(d => `<line x1="${px(d)}" x2="${px(d)}" y1="${base}" y2="${base + 5}" stroke="rgba(255,255,255,.25)"/><text x="${px(d)}" y="${base + 20}" text-anchor="middle">${d}</text>`).join("");
+  const pts = []; for (let d = 1; d <= last; d++) pts.push([px(d), py(cum[d])]);
+  const line = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
+  const area = pts.length > 1 ? line + ` L${pts[pts.length - 1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base}Z` : "";
+  $("chplot").innerHTML = `<svg viewBox="0 0 ${CHW} ${CHH}" role="img" aria-label="Evoluția cheltuielilor pe zile">
+    <defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d9bff" stop-opacity=".5"/><stop offset="1" stop-color="#3d9bff" stop-opacity=".03"/></linearGradient>
+    <filter id="chglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+    ${grid}${xt}
+    <path id="charea" d="${area}" fill="url(#chg)"/>
+    <path id="chglowl" d="${line}" fill="none" stroke="#5ab4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".35" filter="url(#chglow)"/>
+    <path id="chline" d="${line}" pathLength="1" fill="none" stroke="#5ab4ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <line id="chv" y1="${CHT - 6}" y2="${base}" stroke="#7cc4ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle id="chdotg" r="9" fill="#5ab4ff" opacity=".28"/><circle id="chdot" r="5.5" fill="#fff" stroke="#5ab4ff" stroke-width="3"/>
+  </svg><div class="chtip" id="chtip"></div>`;
+  const plot = $("chplot"), svg = plot.firstElementChild, tip = $("chtip");
+  const sel = d => {
+    d = Math.max(1, Math.min(last, d)); chDay = d;
+    const x = px(d), y = py(cum[d]);
+    $("chv").setAttribute("x1", x); $("chv").setAttribute("x2", x);
+    for (const id of ["chdot", "chdotg"]) { $(id).setAttribute("cx", x); $(id).setAttribute("cy", y); }
+    const dt = new Date(ref.getFullYear(), ref.getMonth(), d).toLocaleDateString("ro-RO", {day: "numeric", month: "long"});
+    tip.innerHTML = `<small>${dt}</small><b>${fmt(cum[d])} lei</b><em>în ziua aceea: ${fmt(daily[d])} lei</em>`;
+    const W = plot.clientWidth, k = W / CHW, tw = tip.offsetWidth;
+    tip.style.transform = `translateX(${Math.max(0, Math.min(W - tw, x * k - tw / 2)).toFixed(1)}px)`;
+  };
+  const dayAt = e => { const r = svg.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width * CHW - CHL) / (CHW - CHL - CHR) * (dim - 1)) + 1; };
+  let drag = false;
+  plot.onpointerdown = e => { drag = true; try { plot.setPointerCapture(e.pointerId); } catch (_) {} sel(dayAt(e)); };
+  plot.onpointermove = e => { if (drag || e.pointerType === "mouse") sel(dayAt(e)); };
+  plot.onpointerup = plot.onpointercancel = () => { drag = false; };
+  sel(chDay && chDay <= last ? chDay : last);
+  if (play && !RM()) {
+    const ln = $("chline"), gl = $("chglowl"), ar = $("charea");
+    ln.style.strokeDasharray = "1"; ln.style.strokeDashoffset = "1"; gl.style.opacity = "0"; ar.style.opacity = "0";
+    tip.style.opacity = "0"; $("chdot").style.opacity = $("chdotg").style.opacity = $("chv").style.opacity = "0";
+    void ln.getBoundingClientRect();
+    ln.style.transition = "stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)"; ln.style.strokeDashoffset = "0";
+    ar.style.transition = "opacity .8s .35s"; ar.style.opacity = "1";
+    gl.style.transition = "opacity .8s .35s"; gl.style.opacity = ".35";
+    for (const el of [tip, $("chdot"), $("chdotg"), $("chv")]) { el.style.transition = "opacity .4s .8s"; el.style.opacity = "1"; }
+    setTimeout(() => { for (const el of [ln, gl, ar, tip, $("chdot"), $("chdotg"), $("chv")]) if (el) { el.style.transition = el === tip ? "" : ""; el.style.strokeDasharray = el.style.strokeDashoffset = ""; } }, 1500);
+  }
+
+  /* carduri */
+  const avg = spent / last;
+  const ideal = hasTotal ? available / dim : 0;
+  const st = !hasTotal ? "neutral" : left < 0 ? "over" : avg > ideal ? "warn" : "ok";
+  const pr = new Date(ref.getFullYear(), ref.getMonth() - 1, 1), prDim = new Date(pr.getFullYear(), pr.getMonth() + 1, 0).getDate();
+  const n = Math.min(last, prDim);
+  const prevSum = list.filter(t => { const d = new Date(t.ts); return t.type === "out" && d.getFullYear() === pr.getFullYear() && d.getMonth() === pr.getMonth() && d.getDate() <= n; }).reduce((a, t) => a + t.amount, 0);
+  const prevAvg = prevSum / n;
+  const delta = prevAvg > 0 ? Math.round((avg - prevAvg) / prevAvg * 100) : null;
+  const cmp = delta === null ? "Fără date din luna trecută" : delta === 0 ? "La fel ca luna trecută" : `${delta > 0 ? "↗" : "↘"} ${Math.abs(delta)}% față de luna trecută`;
+  const sp = []; for (let d = 1; d <= last; d++) sp.push(daily[d]);
+  const smax = Math.max(...sp, 1);
+  const spark = sp.length > 1 ? `<svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 ${sp.map((v, i) => `L${(i / (sp.length - 1) * 100).toFixed(1)} ${(32 - v / smax * 28).toFixed(1)}`).join(" ")} L100 34Z" fill="rgba(90,180,255,.18)"/><path d="${sp.map((v, i) => (i ? "L" : "M") + (i / (sp.length - 1) * 100).toFixed(1) + " " + (32 - v / smax * 28).toFixed(1)).join(" ")}" fill="none" stroke="#5ab4ff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>` : "";
+  const bp = Math.min(Math.max(pct, 0), 100);
+  $("gcards").innerHTML =
+    `<section class="card gcard"><div class="gt"><span class="gi">Σ</span><span>Media zilnică</span></div><div class="gv">${fmt(avg)} lei</div><div class="gs ${delta > 0 ? "up" : delta < 0 ? "down" : ""}">${cmp}</div>${spark}</section>`
+    + `<section class="card gcard gbudget ${st}"><div class="gt"><span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>${hasTotal ? (left < 0 ? "Peste buget" : "Rămâi în buget?") : "Buget lunar"}</span></div>`
+    + (hasTotal ? `<div class="gv">${left < 0 ? "−" : ""}${fmt(Math.abs(left))} lei</div><div class="gs">din ${fmt(available, 0)} lei buget</div><div class="bar"><i id="gfill" style="width:${bp}%"></i></div><div class="gp num">${pct}% din buget</div>`
+      : `<div class="gv">–</div><div class="gs">Nu ai setat bugetul</div>`) + `</section>`;
+  if (play && hasTotal && !RM()) growBar($("gfill"), bp + "%", 1);
+  const dleft = dim - last, per = dleft > 0 ? left / dleft : left;
+  const nz = dleft === 1 ? "zi" : "zile", L = v => fmt(Math.max(0, v));
+  let title, body, btn = "Vezi detalii";
+  if (!hasTotal) { title = "Setează bugetul lunar"; body = "Cu un buget setat vezi cât poți cheltui pe zi."; btn = "Setează"; }
+  else if (!isCur) { title = left >= 0 ? "Te-ai încadrat în buget" : "Ai depășit bugetul"; body = left >= 0 ? `Au rămas ${L(left)} lei neconsumați în luna aceasta.` : `Ai cheltuit cu ${fmt(-left)} lei peste buget.`; }
+  else if (left < 0) { title = "Ai depășit bugetul"; body = `Ai cheltuit cu ${fmt(-left)} lei mai mult decât bugetul lunii.`; }
+  else if (dleft === 0) { title = "Azi e ultima zi din lună"; body = `Mai poți cheltui ${L(left)} lei ca să te încadrezi în buget.`; }
+  else { title = `Mai ai ${dleft} ${nz} în lună`; body = (st === "warn" ? "Ritmul tău e peste cel permis de buget. " : "") + `Poți cheltui în medie până la ${L(per)} lei/zi ca să te încadrezi în buget.`; }
+  $("gtip").innerHTML = `<span class="gl"><svg viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3M9.7 17l4.6 0"/></svg></span><div class="gx"><strong>${title}</strong><p>${body}</p></div><button id="gdetails">${btn}<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  $("gdetails").onclick = () => hasTotal ? document.querySelector("[data-tab=limits]").click() : $("setbudget").click();
+}
+
 function render() {
   rebuild();
+  const play = replay && loaded; if (play) replay = false;
   const isDemo = loaded && !txs.length && !budget && !cfg.limits.length;
   const data = isDemo ? sample() : {txs, budget};
   const list = [...data.txs].sort((a, b) => b.ts - a.ts);
@@ -578,7 +888,7 @@ function render() {
   const total = data.budget + income;
   const moved = net(month);
   const left = total - spent - moved;
-  $("savings").textContent = fmt(isDemo ? balance(list) : savingsBalance()) + " lei";
+  tween("sav", isDemo ? balance(list) : savingsBalance(), v => { $("savings").textContent = fmt(v) + " lei"; }, play);
   $("mlabel").textContent = ref.toLocaleDateString("ro-RO", {month: "long", year: "numeric"});
   $("mprev").disabled = vOff <= minOff; $("mnext").disabled = isCur; $("pastnote").hidden = isCur;
   document.querySelector("[data-w=week]").hidden = !isCur;
@@ -592,13 +902,13 @@ function render() {
   $("greet").textContent = !isCur ? "Luna " + mname : h < 11 ? "Bună dimineața" : h < 18 ? "Bună ziua" : "Bună seara";
   const hasTotal = total > 0;
   const shown = hasTotal ? left : spent;
-  const [int, dec] = fmt(Math.abs(shown)).split(",");
-  $("left").innerHTML = `${shown < 0 ? "−" : ""}${int}<small>,${dec} lei</small>`;
+  tween("left", shown, v => { const [int, dec] = fmt(Math.abs(v)).split(","); $("left").innerHTML = `${shown < 0 ? "−" : ""}${int}<small>,${dec} lei</small>`; }, play);
   $("left").classList.toggle("over", hasTotal && left < 0);
   $("leftlabel").textContent = !hasTotal ? (isCur ? "cheltuiți luna aceasta" : "cheltuiți în " + mname) : left < 0 ? "peste buget" : isCur ? "rămași de cheltuit" : "rămași la final de lună";
   const available = total - moved;
   const pct = !hasTotal ? 0 : available > 0 ? Math.round(spent / available * 100) : spent ? 100 : 0;
   $("fill").style.width = Math.min(pct, 100) + "%";
+  if (play) growBar($("fill"), Math.min(pct, 100) + "%", 0);
   $("fill").classList.toggle("over", pct > 100);
   $("setbudget").textContent = total ? `Buget lunar: ${fmt(total, 0)} lei · Modifică` : "Setează bugetul lunar";
   $("breakdown").hidden = !income && !moved;
@@ -608,12 +918,14 @@ function render() {
   ].filter(Boolean).join(" · ");
 
   const today = sum(month.filter(t => t.type === "out" && sameDay(t.ts, now)));
-  $("stats").innerHTML = [
-    [!hasTotal ? "–" : !pct && spent ? "&lt;1%" : pct + "%", "folosit"],
-    isCur ? [fmt(today, 0), "azi"] : [new Set(month.filter(t => t.type === "out").map(t => startOfDay(t.ts).getTime())).size, "zile active"],
-    [fmt(spent / (isCur ? now.getDate() : new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate()), 0), "medie/zi"],
-    [fmt(spent, 0), "luna"]
-  ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+  const statRows = [
+    [!hasTotal ? "–" : !pct && spent ? "&lt;1%" : pct + "%", "folosit", !hasTotal || (!pct && spent) ? null : pct, v => Math.round(v) + "%"],
+    isCur ? [fmt(today, 0), "azi", today, v => fmt(v, 0)] : [0, "zile active", new Set(month.filter(t => t.type === "out").map(t => startOfDay(t.ts).getTime())).size, v => String(Math.round(v))],
+    [0, "medie/zi", spent / (isCur ? now.getDate() : new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate()), v => fmt(v, 0)],
+    [0, "luna", spent, v => fmt(v, 0)]
+  ];
+  $("stats").innerHTML = statRows.map(([v, l, n, f]) => `<div><b>${n === null || n === undefined ? v : f(n)}</b><span>${l}</span></div>`).join("");
+  statRows.forEach(([v, l, n, f], i) => { if (n !== null && n !== undefined) tween("st" + i, n, x => { const b = $("stats").children[i]; if (b) b.firstChild.textContent = f(x); }, play); });
 
   const monday = startOfDay(now); monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
   const days = [...Array(7)].map((_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i);
@@ -649,6 +961,7 @@ function render() {
       + `<small>din ${fmt(l.amount)} lei pe lună</small></button></div>`;
   }).join("") : `<section class="card"><p class="empty">Nu ai încă niciun buget. Apasă butonul + ca să creezi primul, de exemplu pentru Mâncare.</p></section>`;
 
+  if (play && tab === "limits") $("limits").querySelectorAll(".bar i").forEach((el, i) => growBar(el, el.style.width, i));
   detailData = {limits, month, isDemo, mlabel: isCur ? "luna aceasta" : "în " + mname};
   applyOrder();
   if (!$("detail").hidden) detailRender();
@@ -694,6 +1007,7 @@ function render() {
     $("savcount").textContent = sl.length === 1 ? "1 tranzacție" : sl.length + " tranzacții";
     $("savlist").innerHTML = rowsHTML(sl, `<p class="empty">Nicio tranzacție în contul de economii încă. Folosește butoanele de mai sus.</p>`);
   }
+  if (!$("view-charts").hidden) renderCharts({month, list, ref, isCur, now, hasTotal, left, spent, available, pct}, play);
   renderItems();
 }
 
@@ -723,13 +1037,15 @@ function sheetRender() {
   const allOn = allKeys.every(k => lcats.includes(k));
   $("tiles").hidden = !(isLimit || flow);
   const x1 = $("tiles").scrollLeft;
-  if (isLimit) $("tiles").innerHTML = `<button class="tile" data-all="1" aria-pressed="${allOn}"><span class="ico">✓</span>Toate</button>` + Object.keys(CATS).filter(k => !isSpecial(k)).map(k => `<button class="tile" data-v="${esc(k)}" aria-pressed="${on(k)}">${icon(k)}${esc(CATS[k][0])}${on(k) && cat === k && sub.length ? `<em>${sub.length > 1 ? sub.length + " alese" : esc(sub[0])}</em>` : ""}</button>`).join("")
+  if (isLimit) $("tiles").innerHTML = `<button class="tile" data-all="1" aria-pressed="${allOn}"><span class="ico">✓</span>Toate</button>` + Object.keys(CATS).filter(k => !isSpecial(k) && (!eHidden(k) || lcats.includes(k))).map(k => `<button class="tile" data-v="${esc(k)}" aria-pressed="${on(k)}">${icon(k)}${esc(CATS[k][0])}${on(k) && cat === k && sub.length ? `<em>${sub.length > 1 ? sub.length + " alese" : esc(sub[0])}</em>` : ""}</button>`).join("")
     + `<button class="tile plus" data-new="cat"><span class="ico">+</span>Categorie</button>`;
   else if (flow) $("tiles").innerHTML = freqTiles();
   $("tiles").scrollLeft = x1;
   $("subbtn").hidden = !(isLimit && lcats.length === 1 && CATS[lcats[0]]);
   if (!$("subbtn").hidden) $("subbtn").textContent = sub.length ? `Subcategorii: ${sub.length > 1 ? sub.length + " alese" : sub[0]}` : `Alege subcategorii la ${CATS[lcats[0]][0]}`;
   $("newrow").hidden = !picking || !adding;
+  $("newicons").hidden = $("newrow").hidden;
+  if ($("newicons").hidden) { oldCatIcon = ""; $("newicons").innerHTML = ""; } else if (!$("newicons").children.length) $("newicons").innerHTML = pickBtns(oldCatIcon);
   if (!$("subwin").hidden) subRender();
   [...$("type").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (MOVES[type] ? "save" : type)));
   [...$("dir").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === type));
@@ -800,7 +1116,7 @@ function showSelected() {
 }
 
 /* bugete pe categorii și bara de jos */
-function setOff(n) { vOff = n; openCat = null; openTx = null; selDay = null; render(); }
+function setOff(n) { vOff = n; openCat = null; openTx = null; selDay = null; chDay = null; replay = true; render(); }
 $("mprev").onclick = () => setOff(vOff - 1);
 $("mnext").onclick = () => setOff(Math.min(0, vOff + 1));
 $("mlabel").onclick = $("pastnote").onclick = () => { if (vOff) setOff(0); };
@@ -809,16 +1125,138 @@ function openLimit(l) {
   limitId = l ? l.id : null; openSheet("limit");
   if (l) { lcats = [...limitCats(l)].filter(k => CATS[k]); cat = lcats[0] || ""; sub = lcats.length === 1 ? [...subsList(l)] : []; raw = String(l.amount / 100).replace(".", ","); $("memo").value = l.name || ""; sheetRender(); showSelected(); }
 }
-$("tabs").onclick = e => {
-  const b = e.target.closest("[data-tab]"); if (!b) return;
-  tab = b.dataset.tab;
-  $("tabs").classList.toggle("second", tab === "limits");
-  [...$("tabs").children].forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
-  $("view-dash").hidden = tab !== "dash"; $("view-limits").hidden = tab !== "limits";
-  $("gear").hidden = tab !== "dash";
+const VIEWS = {dash: "view-dash", limits: "view-limits", charts: "view-charts"}, TABS = ["dash", "limits", "charts"];
+let swapTimer = null, swapDone = null, lensTo = () => {};
+function goTab(name, instant) {
+  if (!VIEWS[name]) return;
+  if (swapTimer) { clearTimeout(swapTimer); swapTimer = null; swapDone && swapDone(); }
+  const same = name === tab;
+  tab = name; lensTo(TABS.indexOf(name)); $("tabs").classList.remove("mini");
+  $("tabs").classList.toggle("second", tab === "limits"); $("tabs").classList.toggle("third", tab === "charts");
+  [...$("tabs").querySelectorAll(":scope > [data-tab]")].forEach(x => x.dataset.tab === name ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
   $("add").setAttribute("aria-label", tab === "limits" ? "Adaugă buget" : "Adaugă tranzacție");
-  window.scrollTo(0, 0);
+  if (same) return;
+  const old = Object.values(VIEWS).map($).find(v => !v.hidden), nu = $(VIEWS[name]);
+  const done = () => {
+    swapDone = null;
+    if (old) { old.hidden = true; old.classList.remove("vout"); }
+    Object.values(VIEWS).forEach(id => { $(id).hidden = id !== VIEWS[tab]; });
+    $("gear").hidden = tab !== "dash";
+    window.scrollTo(0, 0);
+    replay = true; render();
+    if (!RM()) { $(VIEWS[tab]).classList.add("vin"); setTimeout(() => $(VIEWS[tab]).classList.remove("vin"), 340); }
+  };
+  if (RM() || instant || !old) return done();
+  old.classList.add("vout"); swapDone = done;
+  swapTimer = setTimeout(() => { swapTimer = null; done(); }, 120);
+}
+let lensSuppress = false;
+(() => {
+  let ly = scrollY, lock = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY, dy = y - ly, nav = $("tabs"); ly = y;
+    if (Date.now() < lock || nav.classList.contains("lensing")) return;
+    if (y <= 8 || dy < -6) nav.classList.remove("mini");
+    else if (dy > 6 && y > 60) nav.classList.add("mini");
+  }, {passive: true});
+})();
+$("tabs").onclick = e => {
+  if (lensSuppress) return;
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  goTab(b.dataset.tab);
 };
+/* apăsare lungă + glisare pe bara de jos: lentila Liquid Glass */
+(() => {
+  const nav = $("tabs");
+  const lens = document.createElement("span"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true");
+  lens.innerHTML = '<span class="lensL lensA"><span class="lensin"><span class="lensgrid"></span></span></span><span class="lensL lensB"><span class="lensin"><span class="lensgrid"></span></span></span>';
+  nav.appendChild(lens);
+  const L = [lens.children[0], lens.children[1]].map(w => ({w, lin: w.firstChild, grid: w.firstChild.firstChild}));
+  let lastEv = 0, hold = null, active = false, pressed = false, sx = 0, tw = 0, tgt = 0, lx = 0, prev = 0, vel = 0, idx = -1, navH = 0, pop = 1, g = 0, raf = 0;
+  const WING = 7, GROW = 11, ZOOM = .22;
+  const setCur = c => { if (c === idx && L[0].grid.dataset.k) return; idx = c; L[0].grid.dataset.k = 1;
+    L.forEach(o => [...o.grid.children].forEach((b, i) => i === c ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"))); };
+  const ensure = () => {
+    const w = nav.clientWidth; if (!w) return false;
+    const ntw = (w - 8) / 3;
+    if (L[0].grid.children.length === 3 && ntw === tw && nav.clientHeight === navH) return true;
+    navH = nav.clientHeight; tw = ntw;
+    L.forEach(o => { o.grid.innerHTML = ""; delete o.grid.dataset.k;
+      [...nav.querySelectorAll(":scope > [data-tab]")].forEach(b => { const c = b.cloneNode(true); c.removeAttribute("data-tab"); c.removeAttribute("id"); c.tabIndex = -1; o.grid.appendChild(c); }); });
+    return true;
+  };
+  const place = () => {
+    const wg = WING * g, hg = GROW * g;
+    lens.style.left = (4 - wg) + "px"; lens.style.top = (4 - hg) + "px"; lens.style.bottom = (4 - hg) + "px"; lens.style.width = (tw + 2 * wg) + "px";
+    lens.style.setProperty("--lx", lx.toFixed(2) + "px"); lens.style.setProperty("--mk", "100%");
+    L.forEach((o, n) => {
+      o.lin.style.left = (wg - lx) + "px"; o.lin.style.top = hg + "px"; o.lin.style.width = (tw * 3) + "px"; o.lin.style.height = (navH - 8) + "px";
+      o.lin.style.transformOrigin = (lx + tw / 2) + "px " + (navH / 2 - 4) + "px";
+      o.lin.style.scale = String(1 + ZOOM * g * (n ? 1 : 1.1));
+    });
+    L[0].w.style.opacity = "0";
+    const cc = Math.max(0, Math.min(2, Math.round(lx / tw))), under = Math.abs(lx - cc * tw) < tw * .42 ? cc : -1;
+    [...nav.querySelectorAll(":scope > [data-tab]")].forEach((b, i) => b.classList.toggle("under", i === under));
+    setCur(Math.max(0, Math.min(2, Math.floor((lx + tw / 2) / tw))));
+    /* efect de picătură */
+    const f = lx / tw, d = Math.abs(f - Math.round(f));
+    const size = 1.0 + .07 * (1 - d * 2) * g - 0.24 * d * 2 * (1 - d * .6);
+    const sx = 1 + Math.min(Math.abs(vel) * .04, .3), sy = 1 - Math.min(Math.abs(vel) * .022, .13);
+    lens.style.scale = (size * sx * pop).toFixed(3) + " " + (size * sy * pop).toFixed(3);
+  };
+  const loop = () => {
+    lx += (tgt - lx) * .3; vel += ((lx - prev) - vel) * .5; prev = lx;
+    const gT = (active || pressed) ? 1 : 0;
+    g += (gT - g) * (gT ? .22 : .55); pop += (((active || pressed) ? 1.04 : 1) - pop) * .25;
+    nav.classList.toggle("lensing", active || pressed || g > .05);
+    if ((active || pressed) && performance.now() - lastEv > 6000) end();
+    place();
+    if (!active && !pressed && Math.abs(tgt - lx) < .3 && Math.abs(vel) < .15 && g < .01 && Math.abs(pop - 1) < .005) { lx = prev = tgt; vel = 0; pop = 1; g = 0; place(); raf = 0; nav.classList.add("rest"); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  const run = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  lensTo = i => { if (!ensure()) return; tgt = i * tw; if (RM()) { lx = prev = tgt; vel = 0; g = 0; place(); nav.classList.add("rest"); return; } run(); };
+  const init = () => { if (!ensure()) return; lx = prev = tgt = Math.max(0, TABS.indexOf(tab)) * tw; vel = 0; pop = 1; g = 0; idx = -1; place(); nav.classList.add("rest"); };
+  init(); addEventListener("load", init); addEventListener("resize", init);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
+  const start = e => {
+    if (!ensure()) return;
+    active = true; tgt = lx; run();
+    try { nav.setPointerCapture(e.pointerId); } catch (_) {}
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
+  };
+  const move = e => {
+    const r = nav.getBoundingClientRect();
+    tgt = Math.max(0, Math.min(2 * tw, (e.clientX - r.left) / (r.width / nav.offsetWidth) - 4 - tw / 2));
+  };
+  const end = () => {
+    clearTimeout(hold); hold = null; pressed = false;
+    if (!active) { run(); return; }
+    active = false; lensSuppress = true; setTimeout(() => { lensSuppress = false; }, 400);
+    tgt = idx * tw; run();
+    goTab(TABS[idx]);
+  };
+  nav.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    sx = e.clientX; clearTimeout(hold); lastEv = performance.now(); active = false;
+    if (ensure()) { const r = nav.getBoundingClientRect(); if (Math.floor(((e.clientX - r.left) / (r.width / nav.offsetWidth) - 4) / tw) === TABS.indexOf(tab)) { pressed = true; run(); } }
+    hold = setTimeout(() => start(e), 150);
+  });
+  nav.addEventListener("pointermove", e => {
+    lastEv = performance.now();
+    if ((active || pressed) && e.pointerType === "mouse" && e.buttons === 0) return end();
+    if (active) { e.preventDefault(); move(e); }
+    else if (hold && Math.abs(e.clientX - sx) > 12) { clearTimeout(hold); hold = null; }
+  });
+  nav.addEventListener("pointerup", end);
+  nav.addEventListener("lostpointercapture", end);
+  addEventListener("pointerup", end); addEventListener("pointercancel", end); addEventListener("blur", end);
+  addEventListener("touchend", e => { if (!e.touches.length) end(); }, {passive: true});
+  addEventListener("touchcancel", e => { if (!e.touches.length) end(); }, {passive: true});
+  document.addEventListener("visibilitychange", end);
+  nav.addEventListener("pointercancel", end);
+  nav.addEventListener("contextmenu", e => e.preventDefault());
+})();
 $("limits").onclick = e => {
   const b = e.target.closest("[data-limit]"); if (!b) return;
   openDetail(b.dataset.limit);
@@ -908,6 +1346,7 @@ $("close").onclick = closeSheet;
 $("scrim").onclick = e => { if (e.target === $("scrim")) closeSheet(); };
 $("type").onclick = e => { if (e.target.dataset.v) { type = e.target.dataset.v; cat = ""; sub = []; adding = false; sheetRender(); } };
 /* fereastra cu subcategorii */
+let oldCatIcon = "", oldSubIcon = "";
 let winCat = "", subTimer;
 function subRender() {
   if (!CATS[winCat]) return;
@@ -915,9 +1354,11 @@ function subRender() {
   $("subtitle").textContent = CATS[winCat][0];
   const own = cfg.subs[winCat] || [], chosen = s => s ? draft.includes(s) : !draft.length;
   $("subgrid").innerHTML = `<div class="opt"><button data-v="" aria-pressed="${chosen("")}">${mode === "limit" ? "Toată categoria" : "Fără subcategorie"}</button></div>`
-    + subsOf(winCat).map(s => `<div class="opt"><button data-v="${esc(s)}" aria-pressed="${chosen(s)}">${esc(s)}</button>${own.includes(s) ? `<button class="x" data-x="${esc(s)}" aria-label="Șterge ${esc(s)}">×</button>` : ""}</div>`).join("")
+    + subsOf(winCat).map(s => `<div class="opt"><button class="hasico" data-v="${esc(s)}" aria-pressed="${chosen(s)}">${subIcon(winCat, s, "sm")}<span>${esc(s)}</span></button>${own.includes(s) ? `<button class="x" data-x="${esc(s)}" aria-label="Șterge ${esc(s)}">×</button>` : ""}</div>`).join("")
     + `<div class="opt"><button class="plus" data-new="1">+ Subcategorie</button></div>`;
   $("subrow").hidden = !subAdding;
+  $("subicons").hidden = !subAdding;
+  if (!subAdding) { oldSubIcon = ""; $("subicons").innerHTML = ""; } else if (!$("subicons").children.length) $("subicons").innerHTML = pickBtns(oldSubIcon);
   $("drop").hidden = !cfg.cats.some(c => c.id === winCat);
   $("drop").textContent = "Șterge această categorie";
 }
@@ -958,7 +1399,7 @@ $("tiles").onclick = e => {
 $("subbtn").onclick = () => { if (lcats.length === 1) openSub(lcats[0]); };
 $("subgrid").onclick = e => {
   const b = e.target.closest("button"); if (!b || $("subwin").classList.contains("closing")) return;
-  if (b.dataset.new) { if (!loaded) return; subAdding = true; $("subname").value = ""; subRender(); return $("subname").focus({preventScroll: true}); }
+  if (b.dataset.new) { if (!loaded) return; eCat = winCat; eDelArm = ""; eRenderCat(); return ecatV.open(); }
   if (b.dataset.x !== undefined) {
     if (!loaded) return;
     cfg = {...cfg, subs: {...cfg.subs, [winCat]: cfg.subs[winCat].filter(s => s !== b.dataset.x)}};
@@ -971,14 +1412,15 @@ $("subgrid").onclick = e => {
 $("subclose").onclick = closeSub;
 $("subwin").onclick = e => { if (e.target === $("subwin")) closeSub(); };
 /* fereastra cu toate categoriile și subcategoriile */
+let cNewIcon = "", cSubIcon = "";
 let cd = {cat: "", subs: []}, cOpen = "", csubAdding = "", cnewAdding = false, cdelArm = "", catTimer;
-const catKeys = () => type === "in" ? ["income"] : Object.keys(CATS).filter(k => !isSpecial(k));
+const catKeys = () => type === "in" ? ["income"] : Object.keys(CATS).filter(k => !isSpecial(k) && !eHidden(k));
 function combos(kind) {
   const m = new Map();
   txs.forEach(t => {
     if (kindOf(t) !== kind) return;
     const c = kind === "in" ? "income" : catKey(t);
-    if (!CATS[c] || (kind === "out" && isSpecial(c))) return;
+    if (!CATS[c] || (kind === "out" && (isSpecial(c) || eHidden(c)))) return;
     const ok = subsOf(c), ss = subsList(t).filter(s => ok.includes(s));
     (ss.length ? ss : [""]).forEach(s => {
       const key = c + "\u0001" + s, e = m.get(key) || {c, s, n: 0, last: 0};
@@ -992,33 +1434,36 @@ function freqTiles() {
   const list = combos(kind).slice(0, 8);
   if (list.length < 6) {
     const have = new Set(list.map(x => kind === "in" ? x.s : x.c));
-    const more = kind === "in" ? subsOf("income").filter(s => !have.has(s)).map(s => ({c: "income", s})) : Object.keys(CATS).filter(k => !isSpecial(k) && !have.has(k)).map(k => ({c: k, s: ""}));
+    const more = kind === "in" ? subsOf("income").filter(s => !have.has(s)).map(s => ({c: "income", s})) : Object.keys(CATS).filter(k => !isSpecial(k) && !eHidden(k) && !have.has(k)).map(k => ({c: k, s: ""}));
     list.push(...more.slice(0, 6 - list.length));
   }
   const isOn = x => x.c === cat && (x.s ? sub.length === 1 && sub[0] === x.s : !sub.length);
   const extra = cat && CATS[cat] && !(kind === "in" && !sub.length) && !list.some(isOn);
-  if (extra) list.unshift({c: cat, s: sub.length > 1 ? sub.length + " alese" : sub[0] || "", sel: true});
-  return list.map(x => `<button class="tile freq" data-c="${esc(x.c)}" data-s="${esc(x.s)}"${x.sel ? ' data-sel="1"' : ""} aria-pressed="${!!x.sel || isOn(x)}">${icon(x.c)}${esc(CATS[x.c][0])}${x.s ? `<em>${esc(x.s)}</em>` : ""}</button>`).join("")
+  if (extra) list.unshift({c: cat, s: sub.length > 1 ? "" : sub[0] || "", multi: sub.length > 1 ? sub.length + " alese" : "", sel: true});
+  return list.map(x => `<button class="tile freq" data-c="${esc(x.c)}" data-s="${esc(x.s)}"${x.sel ? ' data-sel="1"' : ""} aria-pressed="${!!x.sel || isOn(x)}">${x.s ? subIcon(x.c, x.s) : icon(x.c)}${esc(x.s || CATS[x.c][0])}${x.multi ? `<em>${esc(x.multi)}</em>` : ""}</button>`).join("")
     + `<button class="tile plus" data-more="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Toate</button>`;
 }
 function catRender() {
   const y = $("catlist").scrollTop, own = c => cfg.cats.some(x => x.id === c);
+  const q1 = $("catlist").querySelector("#cnewname"), q2 = $("catlist").querySelector("#csubname"), t1 = q1 ? q1.value : "", t2 = q2 ? q2.value : "";
   const tick = `<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>`;
   $("catlist").innerHTML = catKeys().map(k => {
     const mine = cfg.subs[k] || [], open = cOpen === k, sel = cd.cat === k;
     const subs = subsOf(k).map(s => {
-      const o = `<button class="copt" data-c="${esc(k)}" data-s="${esc(s)}" aria-pressed="${sel && cd.subs.includes(s)}"><span>${esc(s)}</span>${tick}</button>`;
+      const o = `<button class="copt" data-c="${esc(k)}" data-s="${esc(s)}" aria-pressed="${sel && cd.subs.includes(s)}"><span class="cl">${subIcon(k, s, "sm")}<span>${esc(s)}</span></span>${tick}</button>`;
       return mine.includes(s) ? `<div class="coptwrap">${o}<button class="chipx" data-x="${esc(s)}" data-c="${esc(k)}" aria-label="Șterge ${esc(s)}">×</button></div>` : o;
     }).join("");
     return `<section class="cblock${sel ? " sel" : ""}${open ? " open" : ""}" data-block="${esc(k)}"><button class="cname" data-c="${esc(k)}" data-row="1" aria-expanded="${open}">${icon(k)}<span class="ctext"><strong>${esc(CATS[k][0])}</strong><small>${esc(subsOf(k).join(", ") || "Fără subcategorii")}</small></span>${tick}<svg class="cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`
       + (open ? `<div class="cpanel"><p class="clabel">Subcategorii</p><div class="cgrid">${subs}<button class="copt plus" data-newsub="${esc(k)}">+ Subcategorie</button></div>`
-        + (csubAdding === k ? `<div class="newrow"><input class="field" id="csubname" maxlength="24" placeholder="Numele subcategoriei noi"><button data-addsub="${esc(k)}">Adaugă</button></div>` : "")
+        + (csubAdding === k ? `<div class="newbox"><div class="newrow"><input class="field" id="csubname" maxlength="24" placeholder="Numele subcategoriei noi"><button data-addsub="${esc(k)}">Adaugă</button></div><div class="ipick" data-kind="sub">${pickBtns(cSubIcon)}</div></div>` : "")
         + (own(k) ? `<button class="drop cdrop" data-del="${esc(k)}">${cdelArm === k ? "Apasă încă o dată ca să ștergi" : "Șterge această categorie"}</button>` : "") + `</div>` : "")
       + `</section>`;
   }).join("") + (type === "in" ? "" : cnewAdding
-    ? `<div class="newrow"><input class="field" id="cnewname" maxlength="24" placeholder="Numele categoriei noi"><button data-addcat="1">Adaugă</button></div>`
+    ? `<div class="newbox"><div class="newrow"><input class="field" id="cnewname" maxlength="24" placeholder="Numele categoriei noi"><button data-addcat="1">Adaugă</button></div><div class="ipick" data-kind="cat">${pickBtns(cNewIcon)}</div></div>`
     : `<section class="cblock"><button class="cname cadd" data-newcat="1"><span class="ico">+</span><span class="ctext"><strong>Categorie nouă</strong></span></button></section>`);
   $("catlist").scrollTop = y;
+  const n1 = $("catlist").querySelector("#cnewname"), n2 = $("catlist").querySelector("#csubname");
+  if (n1) n1.value = t1; if (n2) n2.value = t2;
   $("catdone").disabled = !cd.cat;
 }
 const catShow = id => { const el = [...$("catlist").children].find(x => x.dataset.block === id); if (el) $("catlist").scrollTop = Math.max(0, el.offsetTop - 8); };
@@ -1038,7 +1483,7 @@ function catFocus(id) { const el = $("catlist").querySelector("#" + id); if (el)
 function addCatSub(c) {
   const input = $("csubname"), name = input ? input.value.trim() : ""; if (!name || !store || !loaded) return;
   const found = subsOf(c).find(matches(name)), added = found || name;
-  if (!found) { cfg = {...cfg, subs: {...cfg.subs, [c]: [...(cfg.subs[c] || []), name]}}; saveSettings(); }
+  if (!found) { const si = {...(cfg.subicons || {})}; if (cSubIcon) si[subKey(c, name)] = cSubIcon; else delete si[subKey(c, name)]; cfg = {...cfg, subs: {...cfg.subs, [c]: [...(cfg.subs[c] || []), name]}, subicons: si}; saveSettings(); }
   csubAdding = "";
   cd = cd.cat === c ? {cat: c, subs: cd.subs.includes(added) ? cd.subs : [...cd.subs, added]} : {cat: c, subs: [added]};
   catRender();
@@ -1046,7 +1491,7 @@ function addCatSub(c) {
 function addCatNew() {
   const input = $("cnewname"), name = input ? input.value.trim() : ""; if (!name || !store || !loaded) return;
   let id = Object.keys(CATS).find(k => !isSpecial(k) && matches(name)(CATS[k][0]));
-  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length]}]}; saveSettings(); }
+  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length], ...(cNewIcon ? {icon: cNewIcon} : {})}]}; saveSettings(); }
   rebuild(); cnewAdding = false; cd = {cat: id, subs: []}; cOpen = id; catRender(); catShow(id);
 }
 function delCat(id) {
@@ -1067,8 +1512,14 @@ $("catlist").onclick = e => {
     return delCat(d.del);
   }
   cdelArm = "";
-  if (d.newsub) { csubAdding = d.newsub; cnewAdding = false; catRender(); return catFocus("csubname"); }
-  if (d.newcat) { cnewAdding = true; csubAdding = ""; catRender(); return catFocus("cnewname"); }
+  if (d.ic) {
+    const box = b.closest(".ipick");
+    if (box.dataset.kind === "cat") { cNewIcon = cNewIcon === d.ic ? "" : d.ic; markPick(box, cNewIcon); }
+    else { cSubIcon = cSubIcon === d.ic ? "" : d.ic; markPick(box, cSubIcon); }
+    return;
+  }
+  if (d.newsub) { eCat = d.newsub; eDelArm = ""; eRenderCat(); return ecatV.open(); }
+  if (d.newcat) { cnewAdding = true; csubAdding = ""; cNewIcon = ""; catRender(); return catFocus("cnewname"); }
   if (d.addsub) return addCatSub(d.addsub);
   if (d.addcat) return addCatNew();
   if (d.x !== undefined) {
@@ -1108,7 +1559,7 @@ const matches = name => s => s.toLowerCase() === name.toLowerCase();
 function addCat() {
   const name = $("newname").value.trim(); if (!name || !store) return;
   let id = Object.keys(CATS).find(k => !isSpecial(k) && matches(name)(CATS[k][0]));
-  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length]}]}; saveSettings(); }
+  if (!id) { id = "c" + Date.now(); cfg = {...cfg, cats: [...cfg.cats, {id, name, color: COLORS[cfg.cats.length % COLORS.length], ...(oldCatIcon ? {icon: oldCatIcon} : {})}]}; saveSettings(); }
   adding = false;
   if (mode === "limit") { lcats = [...lcats, id]; cat = lcats.length === 1 ? id : ""; sub = []; return sheetRender(); }
   cat = id; sub = []; sheetRender(); openSub(id);
@@ -1116,12 +1567,14 @@ function addCat() {
 function addSub() {
   const name = $("subname").value.trim(); if (!name || !store) return;
   const found = subsOf(winCat).find(matches(name));
-  if (!found) { cfg = {...cfg, subs: {...cfg.subs, [winCat]: [...(cfg.subs[winCat] || []), name]}}; saveSettings(); }
+  if (!found) { const si = {...(cfg.subicons || {})}; if (oldSubIcon) si[subKey(winCat, name)] = oldSubIcon; else delete si[subKey(winCat, name)]; cfg = {...cfg, subs: {...cfg.subs, [winCat]: [...(cfg.subs[winCat] || []), name]}, subicons: si}; saveSettings(); }
   subAdding = false;
   const added = found || name;
   if (!draft.includes(added)) draft = [...draft, added];
   subRender();
 }
+$("newicons").onclick = e => { const b = e.target.closest("[data-ic]"); if (!b) return; oldCatIcon = oldCatIcon === b.dataset.ic ? "" : b.dataset.ic; markPick($("newicons"), oldCatIcon); };
+$("subicons").onclick = e => { const b = e.target.closest("[data-ic]"); if (!b) return; oldSubIcon = oldSubIcon === b.dataset.ic ? "" : b.dataset.ic; markPick($("subicons"), oldSubIcon); };
 $("newok").onclick = addCat;
 $("newname").onkeydown = e => { if (e.key === "Enter") addCat(); };
 $("subok").onclick = addSub;
@@ -1392,6 +1845,162 @@ async function runRecurring() {
   recBusy = false;
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) runRecurring(); });
+
+/* ---------- Setări → Categorii: editare categorii și subcategorii ---------- */
+const PALETTE = ["#5ee0d6", "#63e6be", "#7ed9a9", "#b5e86b", "#ffd166", "#ffb86b", "#ff9f7a", "#ff7d6e", "#ff8fc0", "#ff85a8", "#c69bff", "#bf9cff", "#9db4ff", "#6fc3ff", "#5ac8fa", "#a89db9"];
+const CHEVSVG = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const PENSVG = '<span class="pen"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span>';
+const ecatsV = slideView($("ecatsview"), $("ecatsback")), ecatV = slideView($("ecatview"), $("ecatback")), esubV = slideView($("esubview"), $("esubback"));
+let eCat = "", eSub = null, eDelArm = "", eMsg = "", eTarget = "", eOverTimer;
+const isCustomCat = k => cfg.cats.some(c => c.id === k);
+const plural = n => n === 0 ? "Fără subcategorii" : n === 1 ? "1 subcategorie" : n + " subcategorii";
+const iconIdOf = path => Object.keys(IC).find(id => IC[id] === path) || "";
+function eApply() { rebuild(); saveSettings(); eRender(); }
+function eRender() {
+  if (!$("ecatsview").hidden) eRenderCats();
+  if (!$("ecatview").hidden) eRenderCat();
+  if (!$("esubview").hidden) eRenderSub();
+  if (!$("catwin").hidden) catRender();
+  if (!$("subwin").hidden) subRender();
+  if (!$("scrim").hidden) sheetRender();
+}
+function eRenderCats() {
+  $("ecatslist").innerHTML = Object.keys(CATS).filter(k => k !== "transfer").map(k => `<button class="erow${eHidden(k) ? " dim" : ""}" data-c="${esc(k)}">${icon(k)}<span><strong>${esc(CATS[k][0])}</strong><small>${eHidden(k) ? "Ascunsă · " : ""}${plural(subsOf(k).length)}</small></span>${CHEVSVG}</button>`).join("");
+}
+function eRenderCat() {
+  const k = eCat; if (!CATS[k]) return ecatV.close();
+  const canHide = k !== "income" && k !== "other";
+  $("ecatbody").innerHTML = `<div class="ehead"><button class="bigico" id="ebig" aria-label="Editează iconița și culoarea" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></button>${PENSVG}</div>`
+    + `<section class="card ecard"><label class="elab"><span>Nume</span><input type="text" id="ename" maxlength="24" value="${esc(CATS[k][0])}" autocomplete="off"></label>`
+    + (canHide ? `<div class="elab"><span>Afișează</span><button class="sw" id="eshow" role="switch" aria-checked="${!eHidden(k)}" aria-label="Afișează categoria"></button></div>` : "") + `</section>`
+    + `<p class="esec">Subcategorii</p><section class="card ecard">${subsOf(k).map(s => `<button class="erow" data-s="${esc(s)}">${subIcon(k, s)}<span><strong>${esc(s)}</strong></span>${CHEVSVG}</button>`).join("")}<button class="erow eadd" data-new="1"><span class="ico">+</span><span><strong>Subcategorie nouă</strong></span></button></section>`
+    + (isCustomCat(k) ? `<button class="edanger" id="ecatdel">${eDelArm === "c" ? "Apasă încă o dată ca să ștergi" : "Șterge categoria"}</button>` : "");
+}
+function eRenderSub() {
+  const k = eCat, st = eSub; if (!CATS[k] || !st) return esubV.close();
+  const path = st.isNew ? (st.icon ? IC[st.icon] : CATS[k][2]) : subPath(k, st.s);
+  $("esubbody").innerHTML = `<div class="ehead"><button class="bigico" id="esbig" aria-label="Editează iconița" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></button>${PENSVG}</div>`
+    + `<section class="card ecard"><label class="elab"><span>Nume</span><input type="text" id="esname" maxlength="24" value="${esc(st.isNew ? st.name : st.s)}" placeholder="${st.isNew ? "Numele subcategoriei" : ""}" autocomplete="off"></label></section>`
+    + (eMsg ? `<p class="hint err" role="status">${esc(eMsg)}</p>` : "")
+    + (st.isNew ? `<button class="eprimary" id="esubadd">Adaugă subcategoria</button>` : isCustomSub(k, st.s) ? `<button class="edanger" id="esubdel">${eDelArm === "s" ? "Apasă încă o dată ca să ștergi" : "Șterge subcategoria"}</button>` : "");
+}
+function eSetCat(k, patch) {
+  if (isCustomCat(k)) cfg = {...cfg, cats: cfg.cats.map(c => c.id === k ? {...c, ...patch} : c)};
+  else cfg = {...cfg, catov: {...(cfg.catov || {}), [k]: {...((cfg.catov || {})[k] || {}), ...patch}}};
+  eApply();
+}
+function eDelCat(id) {
+  const {[id]: gone, ...subs} = cfg.subs, {[id]: g2, ...catov} = cfg.catov || {}, {[id]: g3, ...hidden} = cfg.hidden || {};
+  cfg = {...cfg, cats: cfg.cats.filter(c => c.id !== id), subs, catov, hidden,
+    limits: cfg.limits.map(l => ({...l, cats: limitCats(l).filter(k => k !== id)})).filter(l => l.cats.length).map(l => ({...l, cat: l.cats[0]})),
+    recur: cfg.recur.filter(r => r.cat !== id), tpls: cfg.tpls.filter(r => r.cat !== id)};
+  eDelArm = ""; ecatV.close(); eApply();
+}
+async function eRenameSub(c, old, nu) {
+  nu = nu.trim(); if (!nu || nu === old) return false;
+  if (subsOf(c).some(s => s !== old && s.toLowerCase() === nu.toLowerCase())) { eMsg = "Există deja o subcategorie cu acest nume."; eRenderSub(); return false; }
+  const custom = isCustomSub(c, old), orig = custom ? null : origSub(c, old);
+  const swap = a => a.map(s => s === old ? nu : s);
+  const si = {...(cfg.subicons || {})};
+  if (si[subKey(c, old)]) { si[subKey(c, nu)] = si[subKey(c, old)]; delete si[subKey(c, old)]; }
+  const fix = x => (x.cat === c || (x.cats || []).includes(c)) && subsList(x).includes(old) ? {...x, subs: swap(subsList(x)), sub: swap(subsList(x)).join(", ")} : x;
+  const hit = txs.filter(t => catKey(t) === c && subsList(t).includes(old));
+  cfg = {...cfg, subicons: si, limits: cfg.limits.map(fix), recur: cfg.recur.map(fix), tpls: cfg.tpls.map(fix),
+    ...(custom ? {subs: {...cfg.subs, [c]: swap(cfg.subs[c] || [])}} : {subren: {...(cfg.subren || {}), [c]: {...((cfg.subren || {})[c] || {}), [orig]: nu}}})};
+  if (cat === c) sub = swap(sub); cd = {...cd, subs: cd.cat === c ? swap(cd.subs) : cd.subs}; draft = swap(draft);
+  eSub = {...eSub, s: nu}; eMsg = ""; rebuild(); saveSettings(); eRender();
+  await run(() => Promise.all(hit.map(t => store.update(t.id, {subs: swap(subsList(t)), sub: swap(subsList(t)).join(", ")}))));
+  return true;
+}
+function eAddSub() {
+  const k = eCat, name = ($("esname").value || "").trim(); if (!name || !store || !loaded) return;
+  if (subsOf(k).some(s => s.toLowerCase() === name.toLowerCase())) { eSub = {...eSub, name}; eMsg = "Există deja o subcategorie cu acest nume."; return eRenderSub(); }
+  const si = {...(cfg.subicons || {})}; if (eSub.icon) si[subKey(k, name)] = eSub.icon; else delete si[subKey(k, name)];
+  cfg = {...cfg, subs: {...cfg.subs, [k]: [...(cfg.subs[k] || []), name]}, subicons: si};
+  eMsg = ""; esubV.close(); eApply();
+}
+function eDelSub() {
+  const k = eCat, s = eSub.s, si = {...(cfg.subicons || {})}; delete si[subKey(k, s)];
+  cfg = {...cfg, subs: {...cfg.subs, [k]: (cfg.subs[k] || []).filter(x => x !== s)}, subicons: si};
+  eDelArm = ""; esubV.close(); eApply();
+}
+/* ferestre mici: meniu, iconițe, culori */
+function eOpen(html, cls) {
+  clearTimeout(eOverTimer); const o = $("eover"); o.classList.remove("closing");
+  $("esheet").className = "sheet " + cls; $("esheet").innerHTML = html; o.classList.toggle("menu", cls === "pop"); o.hidden = false;
+}
+function eClose() {
+  const o = $("eover"); if (o.hidden || o.classList.contains("closing")) return;
+  o.classList.add("closing");
+  eOverTimer = setTimeout(() => { o.hidden = true; o.classList.remove("closing"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+function eMenu(target) {
+  eTarget = target;
+  const r = $(target === "cat" ? "ebig" : "esbig").getBoundingClientRect(); $("eover").style.setProperty("--mt", Math.round(r.bottom + 16) + "px");
+  eOpen(`<p class="mtitle">${target === "cat" ? "Editează iconița și culoarea" : "Editează iconița"}</p><button class="menubtn" data-act="icon">Editează iconița</button>${target === "cat" ? '<button class="menubtn" data-act="color">Editează culoarea</button>' : ""}<button class="menubtn" data-act="reset">${target === "cat" ? "Resetează iconița și culoarea" : "Resetează iconița"}</button>`, "pop");
+}
+function eIcons() {
+  const cur = eTarget === "cat" ? iconIdOf(CATS[eCat][2]) : eSub.isNew ? eSub.icon : iconIdOf(subPath(eCat, eSub.s));
+  eOpen(`<div class="sheethead"><h2>Alege iconița</h2><button class="close" data-act="x">Închide</button></div><div class="ipick">${pickBtns(cur)}</div>`, "");
+}
+function eColors() {
+  const cur = CATS[eCat][1];
+  eOpen(`<div class="sheethead"><h2>Alege culoarea</h2><button class="close" data-act="x">Închide</button></div><div class="cpick">${PALETTE.map(c => `<button class="cswatch" data-col="${c}" style="background:${c}" aria-pressed="${c.toLowerCase() === cur.toLowerCase()}" aria-label="${c}"></button>`).join("")}</div><label class="elab"><span>Altă culoare</span><input type="color" id="ecolorin" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : "#5ac8fa"}"></label>`, "");
+}
+function eReset() {
+  if (eTarget === "cat") {
+    const i = cfg.cats.findIndex(c => c.id === eCat);
+    eSetCat(eCat, isCustomCat(eCat) ? {icon: "", color: COLORS[i % COLORS.length]} : {icon: undefined, color: undefined});
+  } else if (!eSub.isNew) {
+    const si = {...(cfg.subicons || {})}; delete si[subKey(eCat, eSub.s)]; cfg = {...cfg, subicons: si}; eApply();
+  } else { eSub = {...eSub, icon: ""}; eRenderSub(); }
+}
+function eSetIcon(id) {
+  if (eTarget === "cat") return eSetCat(eCat, {icon: id});
+  if (eSub.isNew) { eSub = {...eSub, icon: id}; return eRenderSub(); }
+  cfg = {...cfg, subicons: {...(cfg.subicons || {}), [subKey(eCat, eSub.s)]: id}}; eApply();
+}
+$("esheet").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.act === "x") return eClose();
+  if (d.act === "icon") return eIcons();
+  if (d.act === "color") return eColors();
+  if (d.act === "reset") { eClose(); return eReset(); }
+  if (d.ic) { eClose(); return eSetIcon(d.ic); }
+  if (d.col) { eClose(); return eSetCat(eCat, {color: d.col}); }
+};
+$("esheet").oninput = e => { if (e.target.id === "ecolorin") eSetCat(eCat, {color: e.target.value}); };
+$("eover").onclick = e => { if (e.target === $("eover")) eClose(); };
+/* navigare */
+$("catsrow").onclick = () => { eRenderCats(); ecatsV.open(); };
+$("ecatslist").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; eCat = b.dataset.c; eDelArm = ""; eRenderCat(); ecatV.open(); };
+$("ecatbody").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "ebig") return eMenu("cat");
+  if (b.id === "eshow") { const h = {...(cfg.hidden || {})}; if (h[eCat]) delete h[eCat]; else h[eCat] = true; cfg = {...cfg, hidden: h}; b.setAttribute("aria-checked", String(!h[eCat])); const c = eCat; setTimeout(() => { if (eCat === c) eApply(); }, RM() ? 0 : 380); return; }
+  if (b.id === "ecatdel") { if (eDelArm !== "c") { eDelArm = "c"; return eRenderCat(); } return eDelCat(eCat); }
+  eDelArm = "";
+  if (b.dataset.s !== undefined) { eSub = {s: b.dataset.s, isNew: false}; eMsg = ""; eRenderSub(); return esubV.open(); }
+  if (b.dataset.new) { eSub = {s: "", isNew: true, name: "", icon: ""}; eMsg = ""; eRenderSub(); esubV.open(); }
+};
+$("ecatbody").onchange = e => {
+  if (e.target.id !== "ename") return;
+  const v = e.target.value.trim(); if (!v) { e.target.value = CATS[eCat][0]; return; }
+  if (v !== CATS[eCat][0]) eSetCat(eCat, {name: v});
+};
+$("esubbody").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "esbig") return eMenu("sub");
+  if (b.id === "esubadd") return eAddSub();
+  if (b.id === "esubdel") { if (eDelArm !== "s") { eDelArm = "s"; return eRenderSub(); } return eDelSub(); }
+};
+$("esubbody").onchange = e => {
+  if (e.target.id !== "esname") return;
+  if (eSub.isNew) { eSub = {...eSub, name: e.target.value}; return; }
+  eRenameSub(eCat, eSub.s, e.target.value).then(ok => { if (!ok) e.target.value = eSub.s; });
+};
+$("esubbody").oninput = e => { if (eMsg && e.target.id === "esname") { eMsg = ""; const p = $("esubbody").querySelector(".hint.err"); if (p) p.remove(); } };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("eover").hidden) eClose(); });
 
 let setTimer;
 function openSet() {
