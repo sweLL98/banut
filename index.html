@@ -480,28 +480,26 @@ button.cat{width:100%;text-align:left}
 .seg.gl>button{position:relative}
 .seg.gl.chips{flex-wrap:wrap;gap:6px;touch-action:auto;border-radius:18px}
 .seg.gl.chips>button{flex:1 1 auto;padding:5px 10px;font-size:13px;min-width:0}
-.seg.gl.chips>button[aria-pressed=true]{background:var(--key);box-shadow:var(--glass-edge);color:var(--fg)!important}
+.seg.gl.chips>button[aria-pressed=true]{background:var(--key);box-shadow:var(--glass-edge);color:var(--muted)!important}
 .seg.gl.chips>button.under{color:var(--muted)!important}
-.seg.gl.chips>button.under[aria-pressed=true]{color:var(--fg)!important}
+.seg.gl.chips>button.under[aria-pressed=true]{color:var(--muted)!important}
 .seg.gl.chips .lens{display:none}
 .seg.gl.dd{padding:3px;touch-action:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
 .seg.gl.dd .lens{display:none}
-.ddbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:19px;color:var(--fg)!important;font-weight:600;font-size:14px;text-align:left;
+.ddbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:19px;color:var(--muted)!important;font-weight:600;font-size:14px;text-align:left;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%,rgba(120,180,255,.05));
   -webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.06);backdrop-filter:blur(3px) saturate(200%) brightness(1.06);
   box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.28),inset 3px 4px 10px rgba(255,255,255,.14),inset -3px -4px 12px rgba(90,170,255,.2),inset 2px 0 6px rgba(255,90,140,.12),inset -2px 0 6px rgba(90,200,255,.16),0 6px 18px rgba(0,0,0,.3)}
 .seg.gl.dd>.ddbtn{flex:none}
-.ddbtn span{color:var(--fg)!important;opacity:1!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddbtn span{color:var(--muted)!important;opacity:1!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddbtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .3s cubic-bezier(.34,1.3,.64,1)}
 .ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
 .ddlist{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;padding:4px;border-radius:24px;transform-origin:50% 0;
   background:rgba(18,30,54,.93);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--glass-edge),0 18px 40px rgba(0,0,0,.5);animation:ddpop .26s cubic-bezier(.3,1.2,.5,1) both}
 .ddlist[hidden]{display:none}
 .ddlist>button{position:relative;z-index:1;flex:none;padding:11px 14px;border-radius:20px;text-align:left;color:var(--muted);font-weight:600;font-size:15px;animation:ddin .3s cubic-bezier(.3,1.2,.5,1) both;animation-delay:calc(var(--i) * 38ms + 40ms);background:none!important;box-shadow:none!important}
-.ddlist>button[aria-pressed=true]{color:var(--fg)}
-.ddlist>button.hot{color:var(--fg)}
 .ddlens.on{opacity:1}
-.ddlens{opacity:0;position:absolute;left:4px;right:4px;top:4px;height:var(--h,44px);border-radius:20px;pointer-events:none;translate:0 var(--ly,0px);transition:translate .3s cubic-bezier(.3,1.25,.5,1),opacity .15s;
+.ddlens{opacity:0;position:absolute;left:4px;right:4px;top:4px;height:var(--h,44px);border-radius:20px;pointer-events:none;translate:0 var(--ly,0px);transition:translate .2s cubic-bezier(.3,1.2,.5,1),opacity .15s;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%,rgba(120,180,255,.05));
   -webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.06);backdrop-filter:blur(3px) saturate(200%) brightness(1.06);
   box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.28),inset 3px 4px 10px rgba(255,255,255,.14),inset -3px -4px 12px rgba(90,170,255,.2),inset 2px 0 6px rgba(255,90,140,.12),inset -2px 0 6px rgba(90,200,255,.16),0 8px 24px rgba(0,0,0,.35)}
@@ -524,7 +522,7 @@ button.cat{width:100%;text-align:left}
 .swrow span{flex:1;min-width:0}.swrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .accbtns{display:flex;flex-direction:column;gap:8px}
 .accbtns .row2{display:flex;gap:8px}.accbtns .row2 button{flex:1}
-.seg.gl.acc>button[aria-pressed=true],.seg#acclist button[aria-pressed=true]{color:var(--fg)}
+.seg.gl.acc>button[aria-pressed=true],.seg#acclist button[aria-pressed=true],.seg#xfrom button[aria-pressed=true],.seg#xto button[aria-pressed=true]{color:var(--muted)}
 .seg.gl.lensing>button[aria-pressed=true]{color:var(--muted)!important}
 .seg.gl>button.under,.seg.gl.lensing>button.under{color:transparent!important}
 .seg.gl .lens{border-radius:19px}
@@ -1022,7 +1020,6 @@ function ddPlace(lst, it, instant) {
 function ddClose(except) {
   document.querySelectorAll(".ddlist:not([hidden])").forEach(l => { if (l === except) return; l.hidden = true; const b = l.parentElement.querySelector(".ddbtn"); if (b) b.setAttribute("aria-expanded", "false"); });
 }
-document.addEventListener("pointerdown", e => { const it = e.target.closest && e.target.closest(".ddlist [data-acc]"); if (it) ddPlace(it.parentElement, it, !it.parentElement.querySelector(".ddlens.on")); }, true);
 document.addEventListener("click", e => {
   const bt = e.target.closest(".ddbtn");
   if (bt) {
@@ -1030,14 +1027,14 @@ document.addEventListener("click", e => {
     const lst = bt.parentElement.querySelector(".ddlist"), open = lst.hidden;
     ddClose(open ? lst : null);
     lst.hidden = !open; bt.setAttribute("aria-expanded", String(open));
-    if (open) { const ln = lst.querySelector(".ddlens"); if (ln) ln.classList.remove("on"); }
+    if (open) ddPlace(lst, lst.querySelector("[data-acc]"), true);
     return;
   }
   const it = e.target.closest(".ddlist [data-acc]");
   if (it && !it._go) {
     e.stopPropagation(); e.preventDefault(); it._go = true;
     const lst = it.parentElement; lst.querySelectorAll("button").forEach(b => b.classList.toggle("hot", b === it)); ddPlace(lst, it);
-    setTimeout(() => it.click(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260);
+    setTimeout(() => it.click(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 190);
     return;
   }
   if (!e.target.closest(".ddlist")) ddClose(null);
