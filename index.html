@@ -49,183 +49,6 @@ body::before{top:-200px;bottom:-200px}
 .mbtn:disabled{opacity:.3;cursor:default}
 .mlabel{min-width:116px;text-align:center;font-weight:600;font-size:13.5px;text-transform:capitalize;padding:5px 4px}
 .pastnote{align-self:center;color:var(--accent);font-size:13px;font-weight:600;padding:2px 10px}
-path[d^="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-12"]{fill:currentColor!important;fill-rule:evenodd;stroke:none!important}
-
-/* ===== Liquid Glass pentru fereastra de tranzacție (doar artifact) ===== */
-#scrim{--g-bg:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 50%,rgba(140,190,255,.08));--g-edge:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 10px rgba(80,150,255,.15),0 6px 16px rgba(0,0,0,.2);
-  background:rgba(2,8,22,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#scrim .sheet{position:relative;gap:12px;padding-top:26px;border-radius:42px 42px 0 0;
-  background:linear-gradient(165deg,rgba(40,66,120,.82),rgba(14,28,58,.9) 42%,rgba(10,20,42,.94));
-  -webkit-backdrop-filter:blur(44px) saturate(160%);backdrop-filter:blur(44px) saturate(160%);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 1.5px 0 0 rgba(255,255,255,.14),inset -1.5px 0 0 rgba(255,255,255,.08),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.35)}
-#scrim .sheet::before{content:"";position:absolute;top:9px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.38)}
-#scrim #close{padding:6px 14px;border-radius:20px;color:var(--fg);background:var(--g-bg);box-shadow:var(--g-edge);font-weight:600;font-size:13px}
-#scrim #sheettitle{font-size:21px}
-/* selectoare */
-#scrim .seg{background:rgba(8,18,42,.3);border-radius:27px;padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 2px 8px rgba(0,0,0,.25)}
-#scrim .seg button{padding:9px 8px;border-radius:24px;font-size:13px;justify-content:center;text-align:center}
-#scrim .seg.gl .lens{border-radius:24px!important}
-#scrim .lensgrid button[data-cv=out]{color:var(--over)}
-#scrim .lensgrid button[data-cv=in]{color:var(--in)}
-#scrim .lensgrid button[data-cv=save]{color:var(--accent)}
-#scrim #acclist button,#scrim #xfrom button,#scrim #xto button,#scrim .ddbtn span,#scrim .ddlist button span{display:inline-flex;align-items:center;gap:6px;justify-content:center}
-#scrim .seg button .ai{display:inline-flex;vertical-align:middle}
-#scrim #acclist button,#scrim #acclist .lensgrid button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px;gap:5px}
-#scrim .ai svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#scrim .ddbtn{padding:9px 16px;border-radius:24px;font-size:13px;position:relative}
-#scrim .ddbtn>span{display:flex;align-items:center;justify-content:center;flex:1}
-#scrim .ddbtn>svg{position:absolute;right:14px;top:50%;margin-top:-8px}
-#scrim .ddlist{border-radius:28px}
-#scrim .ddlist>button{border-radius:24px;display:flex;align-items:center}
-/* sumă */
-#scrim .amount{font-size:38px}
-/* categorii */
-#scrim .tile{border-radius:22px;border-color:transparent;font-size:10.5px;color:var(--fg);padding:4px 2px 6px;transition:background .25s,box-shadow .25s}
-#scrim .tile .ico{width:42px;height:42px;border-radius:15px;box-shadow:var(--g-edge);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
-#scrim .tile .ico svg{width:22px;height:22px}
-#scrim .tile[aria-pressed=true]{background:var(--g-bg);box-shadow:var(--g-edge);border-color:rgba(255,255,255,.26)}
-#scrim .chip{background:var(--g-bg);box-shadow:var(--g-edge);border-radius:20px;font-size:12px}
-/* dată și notă */
-#scrim .daterow{position:relative;padding:6px 40px 6px 54px;min-height:48px;border-radius:26px;background:var(--g-bg);box-shadow:var(--g-edge);color:var(--muted);gap:10px}
-#scrim .daterow::before{content:"";position:absolute;left:7px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5e2fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M4 11h16'/%3E%3C/svg%3E") center/18px no-repeat,var(--g-bg);box-shadow:var(--g-edge)}
-#scrim #date::-webkit-calendar-picker-indicator{opacity:0}
-#scrim .daterow::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd8f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
-#scrim .daterow .field{background:none;border:0;box-shadow:none;padding:4px 0;min-height:0;color:var(--fg);font-size:16px;font-weight:500}
-#scrim .daterow>span{font-size:13px}
-#scrim #memo{padding:10px 14px 10px 44px;font-size:16px;border:0;border-radius:26px;box-shadow:var(--g-edge);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5e2fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") 16px 50%/17px 17px no-repeat,var(--g-bg)}
-/* tastatură */
-#scrim .keys{gap:6px}
-#scrim .keys button{height:40px;font-size:18px;border-radius:22px;background:var(--g-bg);box-shadow:var(--g-edge);transition:transform .25s cubic-bezier(.34,1.5,.64,1),background .2s,box-shadow .2s}
-#scrim .keys button:active{transform:scale(1.05);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 55%,rgba(140,190,255,.14));box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.42),inset 3px 4px 12px rgba(255,255,255,.28),inset -3px -4px 12px rgba(90,170,255,.22),0 10px 24px rgba(0,0,0,.35)}
-/* buton salvare */
-#scrim #save{position:relative;height:50px;border-radius:26px;color:#fff;font-size:15px;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
-#scrim #save::after{content:"";position:absolute;right:20px;top:50%;width:18px;height:18px;margin-top:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
-#scrim #save:disabled{opacity:.45}
-/* iconițe sticlă în lista de categorii și subcategorii */
-#catwin .ico,#subwin .ico,#ecatsview .ico,#ecatview .ico,#esubview .ico{box-shadow:var(--g-edge,inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.2));background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
-#catwin .cname .ico{width:40px;height:40px;border-radius:14px}
-#catwin .cname .ico svg{width:21px;height:21px}
-#catwin .ico.sm,#subwin .ico.sm{width:30px;height:30px;border-radius:10px}
-#catwin .ico.sm svg,#subwin .ico.sm svg{width:16px;height:16px}
-#subwin .subhead .ico{width:44px;height:44px;border-radius:15px}
-#ecatsview .ico,#ecatview .ico,#esubview .ico{width:40px;height:40px;border-radius:14px}
-#ecatsview .ico svg,#ecatview .ico svg,#esubview .ico svg{width:21px;height:21px}
-#ecatview .ico.sm,#esubview .ico.sm{width:32px;height:32px;border-radius:11px}
-/* iconițe sticlă peste tot (tranzacții recente, categorii luna aceasta etc.) */
-.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 8px rgba(80,150,255,.1),0 4px 10px rgba(0,0,0,.2);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
-/* fără zoom automat pe iPhone la câmpuri de text */
-input,textarea,select{font-size:16px!important}
-#scrim #grab{position:absolute;left:0;right:0;top:0;height:30px;z-index:3;touch-action:none;cursor:grab}
-@media (prefers-reduced-motion:reduce){#scrim .keys button,#scrim .tile{transition:none}}
-
-/* ===== ecran complet tranzacție ===== */
-#scrim{align-items:stretch;background:radial-gradient(130% 55% at 50% 0%,#17407f 0%,#0b2250 38%,#060f26 75%,#040a1a 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
-#scrim .sheet{height:100%;max-height:none;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(env(safe-area-inset-top,0px) + 10px) 18px calc(env(safe-area-inset-bottom,0px) + 14px);gap:10px}
-#scrim .sheet::before,#scrim #grab{display:none!important}
-#scrim .sheethead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
-#scrim .sheethead h2,#scrim #sheettitle{grid-column:2;grid-row:1;text-align:center;margin:0;font-size:18px}
-#scrim #close{grid-column:1;grid-row:1;width:44px;height:44px;padding:0;font-size:0;border-radius:50%;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") 48% 50%/22px no-repeat,linear-gradient(160deg,rgba(90,150,255,.55),rgba(30,70,170,.5));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 3px 8px rgba(255,255,255,.22),0 6px 16px rgba(0,30,120,.35)}
-/* card sumă */
-#scrim .amount{position:relative;display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:92px;padding:26px 16px 22px 92px;border-radius:32px;font-size:44px;
-  background:linear-gradient(120deg,rgba(60,110,230,.5),rgba(20,50,130,.45) 55%,rgba(12,26,70,.4));box-shadow:var(--g-edge)}
-#scrim .amount::before{content:"";position:absolute;left:14px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M20 12v4h-4a2 2 0 0 1 0 -4h4'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35));box-shadow:var(--g-edge)}
-#scrim .amount.t-in::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fe09a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 11l-6 -6l-6 6'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35))}
-#scrim .amount.t-save::before,#scrim .amount.t-deposit::before,#scrim .amount.t-unsave::before,#scrim .amount.t-xfer::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cc4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10h14l-4 -4M17 14h-14l4 4'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35))}
-#scrim .amount::after{content:"";position:absolute;left:92px;top:22px;bottom:22px;width:1px;background:rgba(255,255,255,.18)}
-#scrim .amount small{font-size:18px}
-/* card cont */
-#scrim #accpick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:7px 14px 7px 8px;border-radius:24px;background:var(--g-bg);box-shadow:var(--g-edge);color:var(--fg);position:relative}
-#scrim #accpick[hidden]{display:none}
-#scrim #accpick .acco{flex:none;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:var(--g-edge);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))}
-#scrim #accpick .acco>span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-#accsh .aico>span{display:flex;align-items:center;justify-content:center}
-#scrim #accpick .acco svg,#accsh .aico svg{display:block}
-#scrim #accpick .acco svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#scrim #accpick .acct{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-#scrim #accpick strong{font-size:15px;font-weight:600}
-#scrim #accpick em{font-style:normal;font-size:13px;color:var(--muted)}
-#scrim #accpick::after{content:"";flex:none;width:18px;height:18px;margin-right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd8f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
-#scrim #acclist{display:none!important}
-#scrim #sheettitle{color:var(--fg)}
-#scrim .tile{gap:9px}
-/* ordine ca în model: sumă, tip, categorie, cont, dată, notă */
-#scrim .sheethead{order:0}#scrim #tplwrap{order:1}#scrim .amount{order:2}#scrim #type{order:3}#scrim #limwrap,#scrim #xwrap{order:4}
-#scrim .catbar{order:5}#scrim #tiles{order:6}#scrim #subbtn,#scrim #newrow,#scrim #newicons{order:7}
-#scrim #accpick{order:8}#scrim #daterow{order:9}#scrim #memo{order:10}#scrim #keys{order:11}#scrim #save{order:12}#scrim #dellimit,#scrim #delitem{order:13}
-/* tastatură: taste mai înguste și mai înalte, jos, la același nivel în toate modurile */
-#scrim .keys{display:grid;grid-template-columns:repeat(3,106px);justify-content:center;gap:9px 12px;margin-top:auto;margin-bottom:auto}
-#scrim .keys button{height:50px;border-radius:26px}
-#scrim #xfrom button,#scrim #xto button,#scrim #xfrom .lensgrid button,#scrim #xto .lensgrid button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px;gap:5px;display:inline-flex;align-items:center;justify-content:center}
-#scrim .seg .ai{display:inline-flex;align-items:center}
-/* buton setări: lentilă */
-.gear{width:44px;height:44px;right:0;color:var(--fg);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(120,180,255,.06));-webkit-backdrop-filter:blur(6px) saturate(200%) brightness(1.06);backdrop-filter:blur(6px) saturate(200%) brightness(1.06);
-  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.3),inset 3px 4px 10px rgba(255,255,255,.16),inset -3px -4px 12px rgba(90,170,255,.22),inset 2px 0 6px rgba(255,90,140,.12),inset -2px 0 6px rgba(90,200,255,.16),0 8px 22px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
-.gear svg{width:21px;height:21px;stroke-width:2}
-.gear:active{transform:translateY(-50%) scale(1.14)}
-/* categorie */
-#scrim .catbar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-#scrim .catbar[hidden]{display:none}
-#scrim .catbar span{font-size:15px;font-weight:600}
-#scrim .catbar button{font-size:12.5px;color:var(--muted);padding:4px 0 4px 8px}
-#scrim .catbar button[hidden]{display:none}
-#scrim .tile[data-more]{display:none}
-#scrim #tiles{padding:5px 3px}
-#scrim .tile[aria-pressed=true]{background:none;box-shadow:none;border-color:transparent}
-#scrim .tile[aria-pressed=true] .ico{outline:2px solid #5aa9ff;outline-offset:3px}
-/* ===== bottom sheet conturi ===== */
-#accsh{position:fixed;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,8,22,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fade .25s ease-out}
-#accsh[hidden]{display:none}
-#accsh .ash{position:relative;width:100%;max-width:430px;display:flex;flex-direction:column;gap:10px;padding:26px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:38px 38px 0 0;
-  background:linear-gradient(165deg,rgba(40,70,130,.9),rgba(14,28,60,.94) 45%,rgba(8,18,40,.97));-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.4);animation:rise .38s cubic-bezier(.22,1,.36,1);color:var(--fg)}
-#accsh .ash::before{content:"";position:absolute;top:9px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.38)}
-#accsh .agrab{position:absolute;left:0;right:0;top:0;height:30px;touch-action:none}
-#accsh .ahead{display:flex;align-items:center;gap:12px;padding:2px 4px 4px}
-#accsh .ahead strong{flex:1;font-size:17px;font-weight:600}
-#accsh .aico{flex:none;width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#5ab4ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.2);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))}
-#accsh .aico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#accsh .ax{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-#accsh .arow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--fg)}
-#accsh .arow[aria-pressed=true]{border-color:#5aa9ff;background:linear-gradient(120deg,rgba(60,120,255,.42),rgba(30,60,150,.3) 60%,rgba(20,40,100,.2));box-shadow:0 0 18px rgba(70,140,255,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
-#accsh .arow .aico{width:44px;height:44px}
-#accsh .arow .at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-#accsh .arow strong{font-size:15px;font-weight:600}
-#accsh .arow em{font-style:normal;font-size:13px;color:var(--muted)}
-#accsh .ck2{flex:none;width:26px;height:26px;border-radius:50%;display:none;place-items:center;background:#0a84ff}
-#accsh .arow[aria-pressed=true] .ck2{display:grid}
-#accsh .ck2 svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#accsh .aadd{color:var(--muted);font-size:14px}
-#accsh .aadd .aico{color:#cfe0ff;border-radius:50%}
-#accsh .aok{margin-top:6px;height:50px;border-radius:26px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
-
-/* buton + : lentilă, 44px ca butoanele înapoi/setări */
-.fab{width:44px;height:44px;color:#fff;background:linear-gradient(160deg,rgba(120,180,255,.6),rgba(20,100,235,.55) 55%,rgba(10,70,200,.5));
-  -webkit-backdrop-filter:blur(6px) saturate(200%) brightness(1.06);backdrop-filter:blur(6px) saturate(200%) brightness(1.06);
-  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.38),inset 3px 4px 10px rgba(255,255,255,.26),inset -3px -4px 12px rgba(60,140,255,.3),inset 2px 0 6px rgba(255,90,140,.14),inset -2px 0 6px rgba(90,200,255,.2),0 8px 22px rgba(10,100,255,.38)}
-.fab:active{transform:scale(1.14);filter:none;box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.5),inset 3px 4px 12px rgba(255,255,255,.34),inset -3px -4px 12px rgba(60,140,255,.34),0 8px 24px rgba(10,100,255,.45)}
-.fab svg{width:21px;height:21px}
-
-/* ===== coerență vizuală ===== */
-.bigico,#ebig,#esbig{border-radius:32px!important}
-#catwin .sheethead h2{color:var(--fg);font-size:18px}
-.bigico{border-radius:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 8px rgba(80,150,255,.1),0 6px 16px rgba(0,0,0,.25);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
-.close:not(#orderclose):not(#close){width:44px;height:44px;flex:none;order:-1;padding:0;font-size:0;border-radius:50%;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") 48% 50%/22px no-repeat,linear-gradient(160deg,rgba(90,150,255,.55),rgba(30,70,170,.5));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 3px 8px rgba(255,255,255,.22),0 6px 16px rgba(0,30,120,.35);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
-.close:not(#orderclose):not(#close):active{transform:scale(1.14)}
-.sheethead,.subhead{gap:12px}
-.sheethead{justify-content:flex-start}
-.sheethead h2,.subhead strong{flex:1;min-width:0}
-.scrim.over-sheet{background:rgba(2,8,22,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-#catwin .sheet,#subwin .sheet,#actype .sheet,#acform .sheet{background:linear-gradient(165deg,rgba(40,70,130,.9),rgba(14,28,60,.94) 45%,rgba(8,18,40,.97));-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.4);border-radius:38px 38px 0 0}
-#catwin .cblock,#subwin .opt>button:not(.plus):not(.x),#catwin .copt:not(.plus),.optrow{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 50%,rgba(140,190,255,.07));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 3px 8px rgba(255,255,255,.1),inset -2px -3px 10px rgba(80,150,255,.12),0 6px 16px rgba(0,0,0,.18)}
-#catwin .cblock.sel,#subwin .opt>button[aria-pressed=true],#catwin .copt[aria-pressed=true]{box-shadow:0 0 14px rgba(70,140,255,.3),inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 3px 8px rgba(255,255,255,.1),inset -2px -3px 10px rgba(80,150,255,.12),0 6px 16px rgba(0,0,0,.18)}
-#catwin .cpanel{background:rgba(0,0,0,.2)}
-#catwin .save,#subwin .save,#acform #acfsave{height:50px;border-radius:26px;font-size:15px;color:#fff;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
-#catwin .save:disabled,#subwin .save:disabled{opacity:.45}
 </style>
 <title>Bănuț</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
@@ -722,6 +545,196 @@ button.cat{width:100%;text-align:left}
 .seg.gl .lens{border-radius:19px}
 .seg.gl .lens button{background:none!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.tabbar::before{transition:none}.bar i{transition:none}.scrim,.sheet,.scrim.closing,.scrim.closing .sheet{animation:none}}
+path[d^="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-12"]{fill:currentColor!important;fill-rule:evenodd;stroke:none!important}
+
+/* ===== Liquid Glass pentru fereastra de tranzacție (doar artifact) ===== */
+#scrim{--g-bg:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 50%,rgba(140,190,255,.08));--g-edge:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 10px rgba(80,150,255,.15),0 6px 16px rgba(0,0,0,.2);
+  background:rgba(2,8,22,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#scrim .sheet{position:relative;gap:12px;padding-top:26px;border-radius:42px 42px 0 0;
+  background:linear-gradient(165deg,rgba(40,66,120,.82),rgba(14,28,58,.9) 42%,rgba(10,20,42,.94));
+  -webkit-backdrop-filter:blur(44px) saturate(160%);backdrop-filter:blur(44px) saturate(160%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 1.5px 0 0 rgba(255,255,255,.14),inset -1.5px 0 0 rgba(255,255,255,.08),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.35)}
+#scrim .sheet::before{content:"";position:absolute;top:9px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.38)}
+#scrim #close{padding:6px 14px;border-radius:20px;color:var(--fg);background:var(--g-bg);box-shadow:var(--g-edge);font-weight:600;font-size:13px}
+#scrim #sheettitle{font-size:21px}
+/* selectoare */
+#scrim .seg{background:rgba(8,18,42,.3);border-radius:27px;padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 2px 8px rgba(0,0,0,.25)}
+#scrim .seg button{padding:9px 8px;border-radius:24px;font-size:13px;justify-content:center;text-align:center}
+#scrim .seg.gl .lens{border-radius:24px!important}
+#scrim .lensgrid button[data-cv=out]{color:var(--over)}
+#scrim .lensgrid button[data-cv=in]{color:var(--in)}
+#scrim .lensgrid button[data-cv=save]{color:var(--accent)}
+#scrim #acclist button,#scrim #xfrom button,#scrim #xto button,#scrim .ddbtn span,#scrim .ddlist button span{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+#scrim .seg button .ai{display:inline-flex;vertical-align:middle}
+#scrim #acclist button,#scrim #acclist .lensgrid button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px;gap:5px}
+#scrim .ai svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#scrim .ddbtn{padding:9px 16px;border-radius:24px;font-size:13px;position:relative}
+#scrim .ddbtn>span{display:flex;align-items:center;justify-content:center;flex:1}
+#scrim .ddbtn>svg{position:absolute;right:14px;top:50%;margin-top:-8px}
+#scrim .ddlist{border-radius:28px}
+#scrim .ddlist>button{border-radius:24px;display:flex;align-items:center}
+/* sumă */
+#scrim .amount{font-size:38px}
+/* categorii */
+#scrim .tile{border-radius:22px;border-color:transparent;font-size:10.5px;color:var(--fg);padding:4px 2px 6px;transition:background .25s,box-shadow .25s}
+#scrim .tile .ico{width:42px;height:42px;border-radius:15px;box-shadow:var(--g-edge);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
+#scrim .tile .ico svg{width:22px;height:22px}
+#scrim .tile[aria-pressed=true]{background:var(--g-bg);box-shadow:var(--g-edge);border-color:rgba(255,255,255,.26)}
+#scrim .chip{background:var(--g-bg);box-shadow:var(--g-edge);border-radius:20px;font-size:12px}
+/* dată și notă */
+#scrim .daterow{position:relative;padding:6px 40px 6px 54px;min-height:48px;border-radius:26px;background:var(--g-bg);box-shadow:var(--g-edge);color:var(--muted);gap:10px}
+#scrim .daterow::before{content:"";position:absolute;left:7px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5e2fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M4 11h16'/%3E%3C/svg%3E") center/18px no-repeat,var(--g-bg);box-shadow:var(--g-edge)}
+#scrim #date::-webkit-calendar-picker-indicator{opacity:0}
+#scrim .daterow::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd8f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+#scrim .daterow .field{background:none;border:0;box-shadow:none;padding:4px 0;min-height:0;color:var(--fg);font-size:16px;font-weight:500}
+#scrim .daterow>span{font-size:13px}
+#scrim #memo{padding:10px 14px 10px 44px;font-size:16px;border:0;border-radius:26px;box-shadow:var(--g-edge);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5e2fb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") 16px 50%/17px 17px no-repeat,var(--g-bg)}
+/* tastatură */
+#scrim .keys{gap:6px}
+#scrim .keys button{height:40px;font-size:18px;border-radius:22px;background:var(--g-bg);box-shadow:var(--g-edge);transition:transform .25s cubic-bezier(.34,1.5,.64,1),background .2s,box-shadow .2s}
+#scrim .keys button:active{transform:scale(1.05);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 55%,rgba(140,190,255,.14));box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.42),inset 3px 4px 12px rgba(255,255,255,.28),inset -3px -4px 12px rgba(90,170,255,.22),0 10px 24px rgba(0,0,0,.35)}
+/* buton salvare */
+#scrim #save{position:relative;height:50px;border-radius:26px;color:#fff;font-size:15px;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
+#scrim #save::after{content:"";position:absolute;right:20px;top:50%;width:18px;height:18px;margin-top:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+#scrim #save:disabled{opacity:.45}
+/* iconițe sticlă în lista de categorii și subcategorii */
+#catwin .ico,#subwin .ico,#ecatsview .ico,#ecatview .ico,#esubview .ico{box-shadow:var(--g-edge,inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.2));background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
+#catwin .cname .ico{width:40px;height:40px;border-radius:14px}
+#catwin .cname .ico svg{width:21px;height:21px}
+#catwin .ico.sm,#subwin .ico.sm{width:30px;height:30px;border-radius:10px}
+#catwin .ico.sm svg,#subwin .ico.sm svg{width:16px;height:16px}
+#subwin .subhead .ico{width:44px;height:44px;border-radius:15px}
+#ecatsview .ico,#ecatview .ico,#esubview .ico{width:40px;height:40px;border-radius:14px}
+#ecatsview .ico svg,#ecatview .ico svg,#esubview .ico svg{width:21px;height:21px}
+#ecatview .ico.sm,#esubview .ico.sm{width:32px;height:32px;border-radius:11px}
+/* iconițe sticlă peste tot (tranzacții recente, categorii luna aceasta etc.) */
+.ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 8px rgba(80,150,255,.1),0 4px 10px rgba(0,0,0,.2);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
+/* fără zoom automat pe iPhone la câmpuri de text */
+input,textarea,select{font-size:16px!important}
+#scrim #grab{position:absolute;left:0;right:0;top:0;height:30px;z-index:3;touch-action:none;cursor:grab}
+@media (prefers-reduced-motion:reduce){#scrim .keys button,#scrim .tile{transition:none}}
+
+/* ===== ecran complet tranzacție ===== */
+#scrim{align-items:stretch;background:radial-gradient(130% 55% at 50% 0%,#17407f 0%,#0b2250 38%,#060f26 75%,#040a1a 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#scrim .sheet{height:100%;max-height:none;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(env(safe-area-inset-top,0px) + 10px) 18px calc(env(safe-area-inset-bottom,0px) + 14px);gap:10px}
+#scrim .sheet::before,#scrim #grab{display:none!important}
+#scrim .sheethead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+#scrim .sheethead h2,#scrim #sheettitle{grid-column:2;grid-row:1;text-align:center;margin:0;font-size:18px}
+#scrim #close{grid-column:1;grid-row:1;width:44px;height:44px;padding:0;font-size:0;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") 48% 50%/22px no-repeat,linear-gradient(160deg,rgba(90,150,255,.55),rgba(30,70,170,.5));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 3px 8px rgba(255,255,255,.22),0 6px 16px rgba(0,30,120,.35)}
+/* card sumă */
+#scrim .amount{position:relative;display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:92px;padding:26px 16px 22px 92px;border-radius:32px;font-size:44px;
+  background:linear-gradient(120deg,rgba(60,110,230,.5),rgba(20,50,130,.45) 55%,rgba(12,26,70,.4));box-shadow:var(--g-edge)}
+#scrim .amount::before{content:"";position:absolute;left:14px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M20 12v4h-4a2 2 0 0 1 0 -4h4'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35));box-shadow:var(--g-edge)}
+#scrim .amount.t-in::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fe09a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 11l-6 -6l-6 6'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35))}
+#scrim .amount.t-save::before,#scrim .amount.t-deposit::before,#scrim .amount.t-unsave::before,#scrim .amount.t-xfer::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cc4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10h14l-4 -4M17 14h-14l4 4'/%3E%3C/svg%3E") center/32px no-repeat,linear-gradient(160deg,rgba(100,150,255,.38),rgba(30,70,170,.35))}
+#scrim .amount::after{content:"";position:absolute;left:92px;top:22px;bottom:22px;width:1px;background:rgba(255,255,255,.18)}
+#scrim .amount small{font-size:18px}
+/* card cont */
+#scrim #accpick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:7px 14px 7px 8px;border-radius:24px;background:var(--g-bg);box-shadow:var(--g-edge);color:var(--fg);position:relative}
+#scrim #accpick[hidden]{display:none}
+#scrim #accpick .acco{flex:none;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:var(--g-edge);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))}
+#scrim #accpick .acco>span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#accsh .aico>span{display:flex;align-items:center;justify-content:center}
+#scrim #accpick .acco svg,#accsh .aico svg{display:block}
+#scrim #accpick .acco svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#scrim #accpick .acct{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#scrim #accpick strong{font-size:15px;font-weight:600}
+#scrim #accpick em{font-style:normal;font-size:13px;color:var(--muted)}
+#scrim #accpick::after{content:"";flex:none;width:18px;height:18px;margin-right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd8f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+#scrim #acclist{display:none!important}
+#scrim #sheettitle{color:var(--fg)}
+#scrim .tile{gap:9px}
+/* ordine ca în model: sumă, tip, categorie, cont, dată, notă */
+#scrim .sheethead{order:0}#scrim #tplwrap{order:1}#scrim .amount{order:2}#scrim #type{order:3}#scrim #limwrap,#scrim #xwrap{order:4}
+#scrim .catbar{order:5}#scrim #tiles{order:6}#scrim #subbtn,#scrim #newrow,#scrim #newicons{order:7}
+#scrim #accpick{order:8}#scrim #daterow{order:9}#scrim #memo{order:10}#scrim #keys{order:11}#scrim #save{order:12}#scrim #dellimit,#scrim #delitem{order:13}
+/* tastatură: taste mai înguste și mai înalte, jos, la același nivel în toate modurile */
+#scrim .keys{display:grid;grid-template-columns:repeat(3,106px);justify-content:center;gap:9px 12px;margin-top:auto;margin-bottom:auto}
+#scrim .keys button{height:50px;border-radius:26px}
+#scrim #xfrom button,#scrim #xto button,#scrim #xfrom .lensgrid button,#scrim #xto .lensgrid button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px;gap:5px;display:inline-flex;align-items:center;justify-content:center}
+#scrim .seg .ai{display:inline-flex;align-items:center}
+/* buton setări: lentilă */
+.gear{width:44px;height:44px;right:0;color:var(--fg);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(120,180,255,.06));-webkit-backdrop-filter:blur(6px) saturate(200%) brightness(1.06);backdrop-filter:blur(6px) saturate(200%) brightness(1.06);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.3),inset 3px 4px 10px rgba(255,255,255,.16),inset -3px -4px 12px rgba(90,170,255,.22),inset 2px 0 6px rgba(255,90,140,.12),inset -2px 0 6px rgba(90,200,255,.16),0 8px 22px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.gear svg{width:21px;height:21px;stroke-width:2}
+.gear:active{transform:translateY(-50%) scale(1.14)}
+/* categorie */
+#scrim .catbar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#scrim .catbar[hidden]{display:none}
+#scrim .catbar span{font-size:15px;font-weight:600}
+#scrim .catbar button{font-size:12.5px;color:var(--muted);padding:4px 0 4px 8px}
+#scrim .catbar button[hidden]{display:none}
+#scrim .tile[data-more]{display:none}
+#scrim #tiles{padding:5px 3px}
+#scrim .tile[aria-pressed=true]{background:none;box-shadow:none;border-color:transparent}
+#scrim .tile[aria-pressed=true] .ico{outline:2px solid #5aa9ff;outline-offset:3px}
+/* ===== bottom sheet conturi ===== */
+#accsh{position:fixed;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,8,22,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fade .25s ease-out}
+#accsh[hidden]{display:none}
+#accsh .ash{position:relative;width:100%;max-width:430px;display:flex;flex-direction:column;gap:10px;padding:26px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:38px 38px 0 0;
+  background:linear-gradient(165deg,rgba(40,70,130,.9),rgba(14,28,60,.94) 45%,rgba(8,18,40,.97));-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.4);animation:rise .38s cubic-bezier(.22,1,.36,1);color:var(--fg)}
+#accsh .ash::before{content:"";position:absolute;top:9px;left:50%;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:rgba(255,255,255,.38)}
+#accsh .agrab{position:absolute;left:0;right:0;top:0;height:30px;touch-action:none}
+#accsh .ahead{display:flex;align-items:center;gap:12px;padding:2px 4px 4px}
+#accsh .ahead strong{flex:1;font-size:17px;font-weight:600}
+#accsh .aico{flex:none;width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#5ab4ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.2);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))}
+#accsh .aico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#accsh .ax{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#accsh .arow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--fg)}
+#accsh .arow[aria-pressed=true]{border-color:#5aa9ff;background:linear-gradient(120deg,rgba(60,120,255,.42),rgba(30,60,150,.3) 60%,rgba(20,40,100,.2));box-shadow:0 0 18px rgba(70,140,255,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+#accsh .arow .aico{width:44px;height:44px}
+#accsh .arow .at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#accsh .arow strong{font-size:15px;font-weight:600}
+#accsh .arow em{font-style:normal;font-size:13px;color:var(--muted)}
+#accsh .ck2{flex:none;width:26px;height:26px;border-radius:50%;display:none;place-items:center;background:#0a84ff}
+#accsh .arow[aria-pressed=true] .ck2{display:grid}
+#accsh .ck2 svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#accsh .aadd{color:var(--muted);font-size:14px}
+#accsh .aadd .aico{color:#cfe0ff;border-radius:50%}
+#accsh .aok{margin-top:6px;height:50px;border-radius:26px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
+
+/* buton + : lentilă, 44px ca butoanele înapoi/setări */
+.fab{width:44px;height:44px;color:#fff;background:linear-gradient(160deg,rgba(120,180,255,.6),rgba(20,100,235,.55) 55%,rgba(10,70,200,.5));
+  -webkit-backdrop-filter:blur(6px) saturate(200%) brightness(1.06);backdrop-filter:blur(6px) saturate(200%) brightness(1.06);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.38),inset 3px 4px 10px rgba(255,255,255,.26),inset -3px -4px 12px rgba(60,140,255,.3),inset 2px 0 6px rgba(255,90,140,.14),inset -2px 0 6px rgba(90,200,255,.2),0 8px 22px rgba(10,100,255,.38)}
+.fab:active{transform:scale(1.14);filter:none;box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.5),inset 3px 4px 12px rgba(255,255,255,.34),inset -3px -4px 12px rgba(60,140,255,.34),0 8px 24px rgba(10,100,255,.45)}
+.fab svg{width:21px;height:21px}
+
+/* ===== coerență vizuală ===== */
+.bigico,#ebig,#esbig{border-radius:32px!important}
+#catwin .sheethead h2{color:var(--fg);font-size:18px}
+.bigico{border-radius:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 3px 8px rgba(255,255,255,.12),inset -2px -3px 8px rgba(80,150,255,.1),0 6px 16px rgba(0,0,0,.25);background:linear-gradient(160deg,color-mix(in srgb,currentColor 42%,rgba(255,255,255,.1)),color-mix(in srgb,currentColor 14%,transparent))!important}
+.close:not(#orderclose):not(#close){width:44px;height:44px;flex:none;order:-1;padding:0;font-size:0;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") 48% 50%/22px no-repeat,linear-gradient(160deg,rgba(90,150,255,.55),rgba(30,70,170,.5));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 3px 8px rgba(255,255,255,.22),0 6px 16px rgba(0,30,120,.35);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.close:not(#orderclose):not(#close):active{transform:scale(1.14)}
+.sheethead,.subhead{gap:12px}
+.sheethead{justify-content:flex-start}
+.sheethead h2,.subhead strong{flex:1;min-width:0}
+.scrim.over-sheet{background:rgba(2,8,22,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#catwin .sheet,#subwin .sheet,#actype .sheet,#acform .sheet{background:linear-gradient(165deg,rgba(40,70,130,.9),rgba(14,28,60,.94) 45%,rgba(8,18,40,.97));-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 26px 40px -26px rgba(180,210,255,.2),0 -12px 50px rgba(0,0,0,.4);border-radius:38px 38px 0 0}
+#catwin .cblock,#subwin .opt>button:not(.plus):not(.x),#catwin .copt:not(.plus),.optrow{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 50%,rgba(140,190,255,.07));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 3px 8px rgba(255,255,255,.1),inset -2px -3px 10px rgba(80,150,255,.12),0 6px 16px rgba(0,0,0,.18)}
+#catwin .cblock.sel,#subwin .opt>button[aria-pressed=true],#catwin .copt[aria-pressed=true]{box-shadow:0 0 14px rgba(70,140,255,.3),inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 3px 8px rgba(255,255,255,.1),inset -2px -3px 10px rgba(80,150,255,.12),0 6px 16px rgba(0,0,0,.18)}
+#catwin .cpanel{background:rgba(0,0,0,.2)}
+#catwin .save,#subwin .save,#acform #acfsave{height:50px;border-radius:26px;font-size:15px;color:#fff;background:linear-gradient(180deg,#5b9bff,#3a78ea);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(20,50,160,.2),0 8px 22px rgba(60,120,240,.35)}
+#catwin .save:disabled,#subwin .save:disabled{opacity:.45}
+
+section.card,.card.stats,#stats,button.card.limit{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:24px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+section.card::before,section.card::after,#stats::before,#stats::after,button.card.limit::before,button.card.limit::after{display:none!important}
+.card h2{font-size:12px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important}
+#setbudget{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-size:13px!important;color:var(--muted)!important}
+.limit .top small{display:none!important}
+#scrim .amount{background:none!important;box-shadow:none!important;padding:8px 0 4px!important;min-height:0!important;font-size:60px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#scrim .amount{margin-top:-8px!important;margin-bottom:8px!important}
+#scrim .amount::before,#scrim .amount::after{display:none!important}
+#scrim #accpick,#scrim .daterow,#scrim #memo{background:none!important;box-shadow:none!important;border-radius:0!important;border-top:1px solid rgba(255,255,255,.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#scrim #memo{border-bottom:1px solid rgba(255,255,255,.08)!important}
+#scrim #accpick .acco{box-shadow:none!important;background:color-mix(in srgb,currentColor 14%,transparent)!important}
+#scrim .keys button{background:rgba(255,255,255,.055)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
