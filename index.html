@@ -755,6 +755,27 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
 .snaprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:var(--muted)}
 .snaprow span b{display:block;color:var(--fg);font-weight:500;font-size:14px}
 .snaprow button{flex:none;font-size:13px;font-weight:600;color:#5ab4ff;padding:6px 12px;border-radius:14px;background:rgba(90,180,255,.12)}
+
+#list,#alllist,#savlist{position:relative}
+.tx{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:12px;transition:transform .24s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.tx.drag{transition:none}
+.tx:active{background-color:rgba(255,255,255,.05)}
+.tx.enter{animation:rowIn .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(-12px) scale(.97);background-color:rgba(90,180,255,.22)}to{opacity:1;transform:none;background-color:transparent}}
+.actions{animation:actIn .22s ease-out both}
+@keyframes actIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.swbg{position:absolute;z-index:0;display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;border-radius:14px;color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.swbg.del{justify-content:flex-end;padding-right:16px;background:linear-gradient(90deg,rgba(255,105,97,.3),rgba(255,105,97,.8))}
+.swbg.edit{justify-content:flex-start;padding-left:16px;background:linear-gradient(270deg,rgba(90,160,255,.3),rgba(58,120,234,.85))}
+.swbg svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.swbg.ready svg{transform:scale(1.25)}
+.swbg.ready{filter:brightness(1.15)}
+#askov:not([hidden]){animation:askFade .2s ease-out both}
+#askov:not([hidden]) .askbox{animation:askPop .3s cubic-bezier(.2,1.15,.3,1) both}
+@keyframes askFade{from{opacity:0}to{opacity:1}}
+@keyframes askPop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.bkbanner:not([hidden]){animation:rowIn .45s cubic-bezier(.2,.9,.3,1) both}
+@media (prefers-reduced-motion:reduce){.tx,.tx.enter,.actions,.swbg svg,#askov:not([hidden]),#askov:not([hidden]) .askbox,.bkbanner:not([hidden]){animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2418,7 +2439,7 @@ $("alltx").onclick = e => { if (e.target === $("alltx")) closeAll(); };
 $("list").onclick = e => {
   const del = e.target.closest("[data-del]"), row = e.target.closest("[data-id]");
   const edit = e.target.closest("[data-edit]");
-  if (del && store) { const id = del.dataset.del, t = txs.find(x => x.id === id); askConfirm("Ștergi tranzacția?", t ? bkDesc(t) : "Acțiunea nu poate fi anulată.", "Șterge").then(ok => { if (ok) { openTx = null; run(() => store.remove(id)); } }); }
+  if (del && store) { const id = del.dataset.del, t = txs.find(x => x.id === id); askConfirm("Ștergi tranzacția?", t ? bkDesc(t) : "Acțiunea nu poate fi anulată.", "Șterge").then(ok => { if (ok) delTx(id); }); }
   else if (edit) { const t = txs.find(x => x.id === edit.dataset.edit); if (t) openEdit(t); }
   else if (row) { openTx = openTx === row.dataset.id ? null : row.dataset.id; render(); }
 };
@@ -2476,6 +2497,95 @@ $("bksnaps").onclick = async e => {
 };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) bkRender(); });
 function bkInit() { window.__bkLocal = true; bkSnap(); bkRender(); }
+
+
+/* ---------- mișcare: rânduri noi / șterse, glisare ---------- */
+const ROWBOX = "#list,#alllist,#savlist";
+const rowEls = id => [...document.querySelectorAll(ROWBOX.split(",").map(x => x + " button.tx[data-id]").join(","))].filter(e => e.dataset.id === id);
+const rowSeen = {}; let rowT0 = 0;
+function animateRows() {
+  if (!loaded) return;
+  const now = performance.now(); if (!rowT0) rowT0 = now;
+  const key = $("mlabel") ? $("mlabel").textContent : "";
+  ROWBOX.split(",").forEach(sel => {
+    const c = document.querySelector(sel); if (!c) return;
+    const rows = [...c.querySelectorAll("button.tx[data-id]")], prev = rowSeen[sel];
+    if (prev && prev.key === key && now - rowT0 > 1500) {
+      const fresh = rows.filter(r => !prev.ids.has(r.dataset.id));
+      if (fresh.length && fresh.length <= 3) fresh.forEach(r => r.classList.add("enter"));
+    }
+    rowSeen[sel] = {ids: new Set(rows.map(r => r.dataset.id)), key};
+  });
+}
+const _renderM = render; render = function () { const r = _renderM.apply(this, arguments); try { animateRows(); } catch (e) {} return r; };
+function rowOut(id) {
+  return new Promise(res => {
+    const rs = rowEls(id);
+    if (!rs.length || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) return res();
+    rs.forEach(r => {
+      const nx = r.nextElementSibling; if (nx && nx.classList.contains("actions")) nx.style.display = "none";
+      r.style.overflow = "hidden"; r.style.height = r.offsetHeight + "px"; void r.offsetHeight;
+      r.style.transition = "transform .24s ease-in,opacity .22s,height .26s .1s ease,padding .26s .1s ease";
+      r.style.transform = "translateX(-70px)"; r.style.opacity = "0"; r.style.height = "0px"; r.style.paddingTop = r.style.paddingBottom = "0px";
+    });
+    setTimeout(res, 380);
+  });
+}
+function delTx(id) { openTx = null; return rowOut(id).then(() => run(() => store.remove(id))); }
+(function () {
+  const ICO = {
+    del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Șterge',
+    edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3"/></svg>Editează'
+  };
+  const TH = 88; let st = null, swiped = 0;
+  const rowOf = e => { const r = e.target.closest && e.target.closest("button.tx[data-id]"); return r && r.closest(ROWBOX) ? r : null; };
+  function bgFor(dx) {
+    if (!st.bg) { st.bg = document.createElement("div"); st.cont.appendChild(st.bg); }
+    const b = st.bg, r = st.r, kind = dx < 0 ? "del" : "edit";
+    if (b.dataset.k !== kind) { b.dataset.k = kind; b.innerHTML = ICO[kind]; }
+    b.className = "swbg " + kind + (Math.abs(dx) >= TH ? " ready" : "");
+    b.style.top = r.offsetTop + "px"; b.style.height = r.offsetHeight + "px"; b.style.width = Math.abs(dx) + "px";
+    b.style.left = dx > 0 ? "0" : "auto"; b.style.right = dx < 0 ? "0" : "auto";
+  }
+  function done(s, delay) { s.r.style.transform = ""; setTimeout(() => s.bg && s.bg.remove(), delay || 240); }
+  function down(e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const r = rowOf(e); if (!r) return;
+    const t = txs.find(x => x.id === r.dataset.id); if (!t) return;
+    st = {r, t, x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, lock: false, cont: r.parentElement, bg: null};
+  }
+  function move(e) {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.lock) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { st = null; return; }
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      st.lock = true; st.r.classList.add("drag"); st.x = e.clientX; try { st.r.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
+    const w = st.r.offsetWidth, d = e.clientX - st.x, lim = w * .7;
+    st.dx = Math.sign(d) * Math.min(Math.abs(d), lim) * (Math.abs(d) > TH + 40 ? .85 : 1);
+    st.r.style.transform = `translateX(${st.dx}px)`; if (Math.abs(st.dx) > 2) bgFor(st.dx);
+  }
+  async function up(e) {
+    if (!st || e.pointerId !== st.id) return;
+    const s = st; st = null; if (!s.lock) return;
+    swiped = Date.now(); s.r.classList.remove("drag");
+    if (Math.abs(s.dx) < TH) return done(s);
+    if (s.dx > 0) { done(s, 260); openTx = null; return openEdit(s.t); }
+    let ok = true;
+    if (typeof askConfirm === "function") ok = await askConfirm("Ștergi tranzacția?", typeof bkDesc === "function" ? bkDesc(s.t) : "", "Șterge");
+    if (!ok) return done(s);
+    s.bg && s.bg.remove(); delTx(s.t.id);
+  }
+  function cancel(e) { if (!st || e.pointerId !== st.id) return; const s = st; st = null; if (s.lock) { s.r.classList.remove("drag"); done(s); } }
+  ROWBOX.split(",").forEach(sel => {
+    const c = document.querySelector(sel); if (!c) return;
+    c.addEventListener("pointerdown", down); c.addEventListener("pointermove", move);
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", cancel);
+    c.addEventListener("click", e => { if (Date.now() - swiped < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+  });
+})();
 
 function localStore() {
   const KEY = "banut";
