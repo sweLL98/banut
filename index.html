@@ -776,6 +776,14 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
 @keyframes askPop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
 .bkbanner:not([hidden]){animation:rowIn .45s cubic-bezier(.2,.9,.3,1) both}
 @media (prefers-reduced-motion:reduce){.tx,.tx.enter,.actions,.swbg svg,#askov:not([hidden]),#askov:not([hidden]) .askbox,.bkbanner:not([hidden]){animation:none!important;transition:none!important}}
+
+.gleg{flex-wrap:wrap;row-gap:6px}
+.gleg .f i{background:#ffd54a}
+.gleg .o i{background:radial-gradient(circle,#ff9f43 1.3px,transparent 1.6px) 0 50%/5px 3px repeat-x;height:3px}
+.chtip .cr .f b{color:#ffd54a}
+.chtip .cr .f.o b{color:#ff9f43}
+.chtip em.o{color:#ff9f43}
+.chtip{transition:opacity .15s}
 </style>
 </head>
 <body>
@@ -826,7 +834,7 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
   <div class="view" id="view-charts" hidden>
     <div class="pagehead"><h1>Grafice</h1><p id="chartmonth"></p></div>
     <section class="card gchart">
-      <div class="ghead"><span class="gico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><h2>Evoluția cheltuielilor</h2></div><div class="gleg"><span><i></i>Luna asta</span><span class="p"><i></i>Luna trecută</span></div>
+      <div class="ghead"><span class="gico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><h2>Evoluția cheltuielilor</h2></div><div class="gleg"><span><i></i>Luna asta</span><span class="p"><i></i>Luna trecută</span><span class="f" id="glegf" hidden><i></i>Estimare</span><span class="o" id="glego" hidden><i></i>Peste buget</span></div>
       <div class="chplot" id="chplot"></div>
     </section>
     <div class="grow2" id="gcards"></div>
@@ -1465,7 +1473,9 @@ function renderCharts(c, play) {
   list.filter(t => { const d = new Date(t.ts); return t.type === "out" && d.getFullYear() === pm.getFullYear() && d.getMonth() === pm.getMonth(); }).forEach(t => { pdaily[new Date(t.ts).getDate()] += t.amount; });
   const pcum = [0]; for (let d = 1; d <= pdim; d++) pcum[d] = pcum[d - 1] + pdaily[d];
   const hasPrev = pcum[pdim] > 0, plast = Math.min(pdim, dim);
-  const maxLei = Math.max(cum[last], hasPrev ? pcum[plast] : 0) / 100, step = niceStep(maxLei || 100), ymax = step * Math.max(1, Math.ceil(maxLei / step));
+  const avgD = last > 0 ? cum[last] / last : 0, fcOn = isCur && last < dim && avgD > 0, BUD = hasTotal ? available : 0, fc = [];
+  if (fcOn) for (let d = last; d <= dim; d++) fc[d] = cum[last] + avgD * (d - last);
+  const maxLei = Math.max(cum[last], hasPrev ? pcum[plast] : 0, fcOn ? fc[dim] : 0) / 100, step = niceStep(maxLei || 100), ymax = step * Math.max(1, Math.ceil(maxLei / step));
   const px = d => CHL + (d - 1) / (dim - 1) * (CHW - CHL - CHR);
   const py = v => CHT + (1 - v / 100 / ymax) * (CHH - CHT - CHB);
   const base = py(0);
@@ -1481,6 +1491,13 @@ function renderCharts(c, play) {
   const ppts = []; if (hasPrev) for (let d = 1; d <= plast; d++) ppts.push([px(d), py(pcum[d])]);
   const pline = ppts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
   const area = pts.length > 1 ? line + ` L${pts[pts.length - 1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base}Z` : "";
+  let fcLine = "", fcOver = "";
+  if (fcOn) {
+    const x0 = px(last).toFixed(1), y0 = py(cum[last]).toFixed(1), x1 = px(dim).toFixed(1), y1 = py(fc[dim]).toFixed(1);
+    if (!(BUD > 0) || fc[dim] <= BUD) fcLine = `M${x0} ${y0} L${x1} ${y1}`;
+    else if (cum[last] >= BUD) fcOver = `M${x0} ${y0} L${x1} ${y1}`;
+    else { const ds = last + (BUD - cum[last]) / avgD, xc = px(ds).toFixed(1), yc = py(BUD).toFixed(1); fcLine = `M${x0} ${y0} L${xc} ${yc}`; fcOver = `M${xc} ${yc} L${x1} ${y1}`; }
+  }
   $("chplot").innerHTML = `<svg viewBox="0 0 ${CHW} ${CHH}" role="img" aria-label="Evoluția cheltuielilor pe zile">
     <defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d9bff" stop-opacity=".5"/><stop offset="1" stop-color="#3d9bff" stop-opacity=".03"/></linearGradient>
     <filter id="chglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
@@ -1489,38 +1506,45 @@ function renderCharts(c, play) {
     <path id="charea" d="${area}" fill="url(#chg)"/>
     <path id="chglowl" d="${line}" fill="none" stroke="#5ab4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".35" filter="url(#chglow)"/>
     <path id="chline" d="${line}" pathLength="1" fill="none" stroke="#5ab4ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <line id="chv" y1="${CHT - 6}" y2="${base}" stroke="#7cc4ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+    ${fcLine ? `<path id="chfc" d="${fcLine}" fill="none" stroke="#ffd54a" stroke-width="2.6" stroke-linecap="round"/>` : ""}${fcOver ? `<path id="chfo" d="${fcOver}" fill="none" stroke="#ff9f43" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6.5"/>` : ""}
+    <line id="chv" style="opacity:0;transition:opacity .15s" y1="${CHT - 6}" y2="${base}" stroke="#7cc4ff" stroke-width="1.5" stroke-dasharray="4 4"/>
     <circle id="chpdot" r="4" fill="#ff6961" stroke="#fff" stroke-width="1.5" style="display:none"/><circle id="chdotg" r="9" fill="#5ab4ff" opacity=".28"/><circle id="chdot" r="5.5" fill="#fff" stroke="#5ab4ff" stroke-width="3"/>
   </svg><div class="chtip" id="chtip"></div>`;
   const plot = $("chplot"), svg = plot.firstElementChild, tip = $("chtip");
+  $("glegf").hidden = !fcOn; $("glego").hidden = !fcOver;
   const sel = d => {
-    d = Math.max(1, Math.min(last, d)); chDay = d;
-    const x = px(d), y = py(cum[d]);
+    d = Math.max(1, Math.min(fcOn ? dim : last, d)); chDay = d;
+    const isF = d > last, val = isF ? fc[d] : cum[d], x = px(d), y = py(val);
     $("chv").setAttribute("x1", x); $("chv").setAttribute("x2", x);
     for (const id of ["chdot", "chdotg"]) { $(id).setAttribute("cx", x); $(id).setAttribute("cy", y); }
+    const isO = isF && BUD > 0 && val > BUD, col = !isF ? "#5ab4ff" : isO ? "#ff9f43" : "#ffd54a"; $("chdot").setAttribute("stroke", col); $("chdotg").setAttribute("fill", col);
     const dt = new Date(ref.getFullYear(), ref.getMonth(), d).toLocaleDateString("ro-RO", {day: "numeric", month: "long"});
     const pd = $("chpdot"), showP = hasPrev && d <= pdim;
     if (pd) { pd.style.display = showP ? "" : "none"; if (showP) { pd.setAttribute("cx", x); pd.setAttribute("cy", py(pcum[d])); } }
-    tip.innerHTML = `<small>${dt}</small><div class="cr"><div><span>Luna asta</span><b>${fmt(cum[d])} lei</b></div>${hasPrev ? `<div class="p"><span>Luna trecută</span><b>${showP ? fmt(pcum[d]) + " lei" : "–"}</b></div>` : ""}</div><em>în ziua aceea: ${fmt(daily[d])} lei</em>`;
+    if (isF) tip.innerHTML = `<small>${dt}</small><div class="cr"><div class="f${isO ? " o" : ""}"><span>Estimare</span><b>${fmt(val)} lei</b></div></div><em class="${isO ? "o" : ""}">${isO ? "Peste buget cu " + fmt(val - BUD) + " lei" : "în ritmul de " + fmt(avgD) + " lei/zi"}</em>`;
+    else tip.innerHTML = `<small>${dt}</small><div class="cr"><div><span>Luna asta</span><b>${fmt(cum[d])} lei</b></div>${hasPrev ? `<div class="p"><span>Luna trecută</span><b>${showP ? fmt(pcum[d]) + " lei" : "–"}</b></div>` : ""}</div><em>în ziua aceea: ${fmt(daily[d])} lei</em>`;
     const W = plot.clientWidth, k = W / CHW, tw = tip.offsetWidth;
     tip.style.transform = `translateX(${Math.max(0, Math.min(W - tw, x * k - tw / 2)).toFixed(1)}px)`;
   };
   const dayAt = e => { const r = svg.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width * CHW - CHL) / (CHW - CHL - CHR) * (dim - 1)) + 1; };
   let drag = false;
-  plot.onpointerdown = e => { drag = true; try { plot.setPointerCapture(e.pointerId); } catch (_) {} sel(dayAt(e)); };
-  plot.onpointermove = e => { if (drag || e.pointerType === "mouse") sel(dayAt(e)); };
-  plot.onpointerup = plot.onpointercancel = () => { drag = false; };
-  sel(chDay && chDay <= last ? chDay : last);
+  const show = on => { tip.style.opacity = on ? "1" : "0"; $("chv").style.opacity = on ? "1" : "0"; };
+  plot.onpointerdown = e => { drag = true; try { plot.setPointerCapture(e.pointerId); } catch (_) {} sel(dayAt(e)); show(true); };
+  plot.onpointermove = e => { if (drag) sel(dayAt(e)); };
+  plot.onpointerup = plot.onpointercancel = () => { drag = false; show(false); sel(last); };
+  sel(last); show(false);
   if (play && !RM()) {
     const ln = $("chline"), gl = $("chglowl"), ar = $("charea");
     ln.style.strokeDasharray = "1"; ln.style.strokeDashoffset = "1"; gl.style.opacity = "0"; ar.style.opacity = "0";
-    tip.style.opacity = "0"; $("chdot").style.opacity = $("chdotg").style.opacity = $("chv").style.opacity = "0";
+    $("chdot").style.opacity = $("chdotg").style.opacity = "0";
+    [$("chfc"), $("chfo")].forEach(el => el && (el.style.opacity = "0"));
     void ln.getBoundingClientRect();
+    [$("chfc"), $("chfo")].forEach(el => { if (el) { el.style.transition = "opacity .5s .9s"; el.style.opacity = "1"; } });
     ln.style.transition = "stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)"; ln.style.strokeDashoffset = "0";
     ar.style.transition = "opacity .8s .35s"; ar.style.opacity = "1";
     gl.style.transition = "opacity .8s .35s"; gl.style.opacity = ".35";
-    for (const el of [tip, $("chdot"), $("chdotg"), $("chv")]) { el.style.transition = "opacity .4s .8s"; el.style.opacity = "1"; }
-    setTimeout(() => { for (const el of [ln, gl, ar, tip, $("chdot"), $("chdotg"), $("chv")]) if (el) { el.style.transition = el === tip ? "" : ""; el.style.strokeDasharray = el.style.strokeDashoffset = ""; } }, 1500);
+    for (const el of [$("chdot"), $("chdotg")]) { el.style.transition = "opacity .4s .8s"; el.style.opacity = "1"; }
+    setTimeout(() => { for (const el of [ln, gl, ar, $("chdot"), $("chdotg")]) if (el) { el.style.transition = ""; el.style.strokeDasharray = el.style.strokeDashoffset = ""; } }, 1500);
   }
 
   /* carduri */
