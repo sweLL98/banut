@@ -735,6 +735,26 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
 #scrim #memo{border-bottom:1px solid rgba(255,255,255,.08)!important}
 #scrim #accpick .acco{box-shadow:none!important;background:color-mix(in srgb,currentColor 14%,transparent)!important}
 #scrim .keys button{background:rgba(255,255,255,.055)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+#askov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(2,8,20,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#askov[hidden]{display:none}
+.askbox{width:100%;max-width:320px;border-radius:28px;padding:22px 20px 18px;text-align:center;background:linear-gradient(160deg,rgba(40,70,130,.62),rgba(14,26,56,.82));border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.askbox strong{display:block;font-size:18px;color:var(--fg)}
+.askbox p{margin:8px 0 18px;color:var(--muted);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.askbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.askbtns button{height:46px;border-radius:23px;font-weight:600;font-size:15px;color:var(--fg);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.askbtns #askok{color:#fff;background:linear-gradient(180deg,#5b9bff,#3a78ea);border:0}
+.askbtns #askok.danger{color:var(--over);background:rgba(255,105,97,.16);border:1px solid rgba(255,105,97,.4)}
+.bkbanner{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--muted)}
+.bkbanner[hidden]{display:none}
+.bkbanner b{display:block;color:var(--fg);font-size:14px;margin-bottom:2px}
+.bkbanner .bkb{display:flex;gap:18px}
+.bkbanner button{font-size:14px;font-weight:600;color:var(--muted);padding:2px 0}
+.bkbanner #bkgo{color:#5ab4ff}
+.bkh{color:var(--fg)!important;font-weight:600;font-size:14px!important;margin-top:4px!important}
+.snaprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:var(--muted)}
+.snaprow span b{display:block;color:var(--fg);font-weight:500;font-size:14px}
+.snaprow button{flex:none;font-size:13px;font-weight:600;color:#5ab4ff;padding:6px 12px;border-radius:14px;background:rgba(90,180,255,.12)}
 </style>
 </head>
 <body>
@@ -747,6 +767,7 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
   <button class="pastnote" id="pastnote" hidden>Înapoi la luna curentă</button>
   <div class="note" id="note" hidden></div>
   <div class="view" id="view-dash">
+  <div class="bkbanner" id="bkbanner" hidden><div><b>Fă o copie de siguranță</b><span id="bkbtxt"></span></div><div class="bkb"><button id="bkgo">Exportă acum</button><button id="bklater">Mai târziu</button></div></div>
   <section class="hero">
     <p id="greet"></p>
     <div class="cwrap" id="cwrap"><div class="cstage" id="cstage">
@@ -823,6 +844,8 @@ section.card::before,section.card::after,#stats::before,#stats::after,button.car
         <div class="savacts" style="grid-template-columns:1fr 1fr"><button id="bkexp">Exportă</button><button id="bkimp">Importă</button></div>
         <input type="file" id="bkfile" accept="application/json,.json" hidden aria-label="Alege copia de siguranță">
         <p id="bkmsg" role="status"></p>
+        <p id="bklast"></p>
+        <div id="bksnapbox" hidden><p class="bkh">Copii automate</p><p>Aplicația păstrează singură starea de la prima deschidere din ultimele 5 zile. Te ajută dacă ștergi ceva din greșeală, dar dispar dacă ștergi aplicația, așa că exportă din când în când și un fișier.</p><div id="bksnaps"></div></div>
       </div>
     </section>
   </div>
@@ -2395,13 +2418,65 @@ $("alltx").onclick = e => { if (e.target === $("alltx")) closeAll(); };
 $("list").onclick = e => {
   const del = e.target.closest("[data-del]"), row = e.target.closest("[data-id]");
   const edit = e.target.closest("[data-edit]");
-  if (del && store) { openTx = null; run(() => store.remove(del.dataset.del)); }
+  if (del && store) { const id = del.dataset.del, t = txs.find(x => x.id === id); askConfirm("Ștergi tranzacția?", t ? bkDesc(t) : "Acțiunea nu poate fi anulată.", "Șterge").then(ok => { if (ok) { openTx = null; run(() => store.remove(id)); } }); }
   else if (edit) { const t = txs.find(x => x.id === edit.dataset.edit); if (t) openEdit(t); }
   else if (row) { openTx = openTx === row.dataset.id ? null : row.dataset.id; render(); }
 };
 $("alllist").onclick = $("list").onclick;
 
 /* ---------- stocare: privată în cont, altfel în browser ---------- */
+
+/* ---------- confirmare, copii automate, memento ---------- */
+const askConfirm = (title, text, ok, danger = true) => new Promise(res => {
+  const ov = $("askov"), yes = $("askok"), no = $("askno"), prev = document.activeElement;
+  $("asktitle").textContent = title; $("asktext").textContent = text || ""; $("asktext").hidden = !text;
+  yes.textContent = ok || "Confirmă"; yes.classList.toggle("danger", !!danger); ov.hidden = false; no.focus();
+  const done = v => { ov.hidden = true; yes.onclick = no.onclick = ov.onclick = null; document.removeEventListener("keydown", key); try { prev && prev.focus && prev.focus(); } catch (e) {} res(v); };
+  const key = e => { if (e.key === "Escape") done(false); };
+  document.addEventListener("keydown", key);
+  yes.onclick = () => done(true); no.onclick = () => done(false); ov.onclick = e => { if (e.target === ov) done(false); };
+});
+const BKK = {data: "banut", last: "banut_lastexp", snooze: "banut_bksnooze", first: "banut_first", snaps: "banut_snaps"};
+const bkGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const bkPut = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const bkDay = ts => new Date(ts).toLocaleDateString("ro-RO", {day: "numeric", month: "long"});
+const bkDesc = t => { try { return [t.memo || txSubs(t)[0] || CATS[catKey(t)][0], fmt(t.amount) + " lei", bkDay(t.ts)].join(" · "); } catch (e) { return ""; } };
+function bkSnaps() { try { const a = JSON.parse(bkGet(BKK.snaps)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function bkSnap(why, force) {
+  const raw = bkGet(BKK.data); if (!raw) return;
+  let n = 0; try { n = (JSON.parse(raw).txs || []).length; } catch (e) { return; }
+  if (!n) return;
+  let a = bkSnaps();
+  if (!force && a.length && isoDay(new Date(a[0].ts)) === isoDay(new Date())) return;
+  a.unshift({ts: Date.now(), n, why: why || "", raw}); a = a.slice(0, 5);
+  while (a.length && !bkPut(BKK.snaps, JSON.stringify(a))) a.pop();
+}
+function bkMark() { bkPut(BKK.last, String(Date.now())); try { localStorage.removeItem(BKK.snooze); } catch (e) {} bkRender(); }
+function bkRender() {
+  const local = !!window.__bkLocal, now = Date.now();
+  $("bksnapbox").hidden = !local;
+  if (!local) { $("bkbanner").hidden = true; $("bklast").textContent = ""; return; }
+  const last = +bkGet(BKK.last) || 0;
+  let first = +bkGet(BKK.first) || 0; if (!first) { first = now; bkPut(BKK.first, String(now)); }
+  const days = Math.floor((now - (last || first)) / 864e5);
+  $("bklast").textContent = last ? `Ultima copie exportată: ${bkDay(last)} (${days === 0 ? "azi" : "acum " + days + (days === 1 ? " zi" : " zile")}).` : "Nu ai exportat încă nicio copie.";
+  const due = txs.length > 0 && days >= 14 && now > (+bkGet(BKK.snooze) || 0);
+  $("bkbanner").hidden = !due;
+  if (due) $("bkbtxt").textContent = last ? `Au trecut ${days} zile de la ultima copie. Exportă un fișier ca să nu-ți pierzi datele.` : `N-ai exportat încă niciun fișier de siguranță. Datele sunt doar pe acest telefon.`;
+  const a = bkSnaps();
+  $("bksnaps").innerHTML = a.length ? a.map((x, i) => `<div class="snaprow"><span><b>${esc(bkDay(x.ts))}, ${new Date(x.ts).toLocaleTimeString("ro-RO", {hour: "2-digit", minute: "2-digit"})}</b>${x.n} tranzacții${x.why ? " · " + esc(x.why) : ""}</span><button data-snap="${i}">Restaurează</button></div>`).join("") : `<p>Prima copie apare după ce adaugi tranzacții și deschizi din nou aplicația într-o altă zi.</p>`;
+}
+$("bkgo").onclick = () => $("bkexp").click();
+$("bklater").onclick = () => { bkPut(BKK.snooze, String(Date.now() + 3 * 864e5)); bkRender(); };
+$("bksnaps").onclick = async e => {
+  const b = e.target.closest("[data-snap]"); if (!b) return;
+  const x = bkSnaps()[+b.dataset.snap]; if (!x) return;
+  if (!await askConfirm("Restaurezi această copie?", `Datele de acum se înlocuiesc cu cele din ${bkDay(x.ts)} (${x.n} tranzacții). Salvez automat și starea de acum.`, "Restaurează", false)) return;
+  bkSnap("înainte de restaurare", true); bkPut(BKK.data, x.raw); location.reload();
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) bkRender(); });
+function bkInit() { window.__bkLocal = true; bkSnap(); bkRender(); }
+
 function localStore() {
   const KEY = "banut";
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { txs = s.txs || []; budget = s.budget || 0; cfg = readCfg(s); } } catch (e) {}
@@ -2412,7 +2487,7 @@ function localStore() {
     update: async (id, patch) => { txs = txs.map(t => t.id === id ? {...t, ...patch} : t); persist(); },
     saveSettings: async () => persist()
   };
-  loaded = true; render(); if (!$("scrim").hidden) sheetRender(); runRecurring();
+  bkInit(); loaded = true; render(); if (!$("scrim").hidden) sheetRender(); runRecurring();
 }
 async function start() {
   render();
@@ -2447,17 +2522,17 @@ async function start() {
   $("bkexp").onclick = async () => {
     let raw; try { raw = localStorage.getItem(KEY) || JSON.stringify({txs: [], budget: 0}); } catch (e) { return msg("Nu pot citi datele."); }
     const name = `banut-${isoDay(new Date())}.json`, file = new File([raw], name, {type: "application/json"});
-    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: "Copie Bănuț"}); return msg("Copie trimisă."); } }
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: "Copie Bănuț"}); bkMark(); return msg("Copie trimisă."); } }
     catch (e) { if (e && e.name === "AbortError") return; }
     const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg("Copie descărcată: " + name);
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); bkMark(); msg("Copie descărcată: " + name);
   };
   $("bkimp").onclick = () => $("bkfile").click();
   $("bkfile").onchange = async () => {
     const f = $("bkfile").files[0]; if (!f) return;
     try {
       const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.txs)) throw 0;
-      if (!confirm(`Înlocuiești datele de acum cu cele din copie (${d.txs.length} tranzacții)?`)) return;
+      if (!await askConfirm("Înlocuiești datele?", `Datele de acum se înlocuiesc cu cele din fișier (${d.txs.length} tranzacții). Salvez automat și starea de acum.`, "Înlocuiește", false)) return; bkSnap("înainte de import", true);
       localStorage.setItem(KEY, JSON.stringify(d)); location.reload();
     } catch (e) { msg("Fișierul nu pare o copie Bănuț."); }
     finally { $("bkfile").value = ""; }
@@ -2729,6 +2804,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("setvie
 start();
 </script>
 
+<div id="askov" hidden><div class="askbox" role="alertdialog" aria-modal="true" aria-labelledby="asktitle"><strong id="asktitle"></strong><p id="asktext"></p><div class="askbtns"><button id="askno">Anulează</button><button id="askok">Șterge</button></div></div></div>
 </body>
 </html>
 
