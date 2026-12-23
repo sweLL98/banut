@@ -1134,7 +1134,7 @@ const icoSpan = (path, color, cls = "") => `<span class="ico ${cls}" style="colo
 const subColor = (c, s) => (cfg.subcols || {})[subKey(c, s)] || CATS[c][1];
 const subIcon = (c, s, cls) => icoSpan(subPath(c, s), subColor(c, s), cls);
 const txSubs = t => Array.isArray(t.subs) && t.subs.length ? t.subs : t.sub && !String(t.sub).includes(",") ? [t.sub] : [];
-const txIcon = (t, k) => { const ss = txSubs(t); return ss.length === 1 && t.type !== "deposit" && t.type !== "save" && t.type !== "unsave" && t.type !== "xfer" ? subIcon(k, ss[0]) : icon(k); };
+const txIcon = (t, k) => { const ss = txSubs(t); return ss.length === 1 && (t.type !== "deposit" || t.cat === "income") && t.type !== "save" && t.type !== "unsave" && t.type !== "xfer" ? subIcon(k, ss[0]) : icon(k); };
 const pickBtns = sel => PICK.map(id => `<button type="button" class="ipbtn" data-ic="${id}" aria-pressed="${sel === id}" aria-label="${id}"><svg viewBox="0 0 24 24"><path d="${IC[id]}"/></svg></button>`).join("");
 const markPick = (box, sel) => [...box.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.ic === sel));
 const startOfDay = t => { const d = new Date(t); d.setHours(0,0,0,0); return d; };
@@ -1766,7 +1766,7 @@ function render() {
     }
     const k = catKey(t);
     const time = new Date(t.ts).toLocaleTimeString("ro-RO", {hour:"2-digit", minute:"2-digit"});
-    return head + `<button class="tx" data-id="${esc(t.id)}">${txIcon(t, k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(txSubs(t).length === 1 && !MOVES[t.type] && t.type !== "xfer" ? txSubs(t)[0] : CATS[k][0])}</strong><span>${[t.type === "xfer" ? accName(t.from) + " → " + accName(t.to) : "", !MOVES[t.type] && t.type !== "xfer" || (t.type === "deposit" && t.cat === "income") ? accName(t.type === "sout" || t.type === "deposit" ? "sav" : t.acc || "cur") : "", t.rid ? "recurent" : "", txSubs(t).length === 1 && !MOVES[t.type] && t.type !== "xfer" ? "" : t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : (MOVES[t.type] || t.type === "xfer") && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" || t.type === "aout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
+    return head + `<button class="tx" data-id="${esc(t.id)}">${txIcon(t, k)}<span><strong style="color:var(--fg);font-size:15px">${t.type === "deposit" && t.cat !== "income" ? "Economii" : esc(txSubs(t).length === 1 && (!MOVES[t.type] || (t.type === "deposit" && t.cat === "income")) && t.type !== "xfer" ? txSubs(t)[0] : CATS[k][0])}</strong><span>${[t.type === "xfer" ? accName(t.from) + " → " + accName(t.to) : "", !MOVES[t.type] && t.type !== "xfer" || (t.type === "deposit" && t.cat === "income") ? accName(t.type === "sout" || t.type === "deposit" ? "sav" : t.acc || "cur") : "", t.rid ? "recurent" : "", txSubs(t).length === 1 && (!MOVES[t.type] || (t.type === "deposit" && t.cat === "income")) && t.type !== "xfer" ? "" : t.sub, t.memo, time].filter(Boolean).map(esc).join(" · ")}</span></span><span class="amt num ${isPlus(t) ? "in" : (MOVES[t.type] || t.type === "xfer") && !(t.type === "deposit" && t.cat === "income") ? "move" : ""}">${isPlus(t) ? "+" : t.type === "out" || t.type === "sout" || t.type === "aout" ? "−" : ""}${fmt(t.amount)} lei</span></button>`
       + (openTx === t.id && !isDemo ? `<div class="actions"><button class="edit" data-edit="${esc(t.id)}">Editează</button><button class="del" data-del="${esc(t.id)}">Șterge tranzacția</button></div>` : "");
   }).join("") : empty; };
   $("list").innerHTML = rowsHTML(recent, `<p class="empty">${!isCur ? "Nicio tranzacție în " + mname + "." : list.length ? "Nicio tranzacție în ultimele 3 zile." : "Apasă „Adaugă” ca să notezi prima cheltuială."}</p>`);
@@ -2709,7 +2709,7 @@ function delTx(id) { openTx = null; return rowOut(id).then(() => run(() => store
 
 /* ---------- rând selectat ---------- */
 (function () {
-  const BOXES = ["list", "alllist", "savlist"], DUR = 420, EASE = "cubic-bezier(.3,.7,.2,1)";
+  const BOXES = ["list", "alllist", "savlist"], DUR = 600, EASE = "cubic-bezier(.3,.7,.2,1)";
   const ON = {background: "rgba(90,169,255,.11)", boxShadow: "inset 0 0 0 1.5px rgba(90,169,255,.85)"};
   const OFF = {background: "rgba(90,169,255,0)", boxShadow: "inset 0 0 0 1.5px rgba(90,169,255,0)"};
   const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2717,6 +2717,31 @@ function delTx(id) { openTx = null; return rowOut(id).then(() => run(() => store
   const base = render; render = function () { const r = base.apply(this, arguments); try { mark(); } catch (e) {} return r; };
   const shut = el => ({height: el.offsetHeight + "px", opacity: 1, transform: "none"});
   const gone = {height: "0px", opacity: 0, transform: "translateY(-8px)", marginTop: "0px", marginBottom: "0px"};
+  /* categorii: subcategoriile apar și dispar lin */
+  let catWas, catHtml = "", catHit = false;
+  $("cats").addEventListener("click", e => {
+    catHit = !!e.target.closest("[data-cat]"); catWas = openCat;
+    const o = $("cats").querySelector(".subs:not(.ghost)"); catHtml = o ? o.innerHTML : "";
+  }, true);
+  document.addEventListener("click", () => {
+    if (!catHit) return; catHit = false;
+    if (calm() || openCat === catWas) return;
+    const slide = (el, out) => {
+      if (!el.animate) return null;
+      el.style.overflow = "hidden";
+      const f = [{height: "0px", opacity: 0, transform: "translateY(-8px)", marginBottom: "0px"},
+                 {height: el.offsetHeight + "px", opacity: 1, transform: "none", marginBottom: "6px"}];
+      return el.animate(out ? f.reverse() : f, {duration: DUR, easing: EASE, fill: out ? "forwards" : "none"});
+    };
+    const now = $("cats").querySelector(".subs:not(.ghost)");
+    if (now) { const a = slide(now, false); if (a) a.onfinish = () => { now.style.overflow = ""; }; }
+    const head = [...$("cats").querySelectorAll("[data-cat]")].find(b => b.dataset.cat === catWas);
+    if (head && catHtml) {
+      const g = document.createElement("div"); g.className = "subs num ghost"; g.setAttribute("aria-hidden", "true"); g.innerHTML = catHtml;
+      head.after(g);
+      const a = slide(g, true); if (a) a.onfinish = () => g.remove(); else g.remove();
+    }
+  });
   BOXES.forEach(id => {
     const c = $(id); if (!c) return;
     let was = null, html = "";
