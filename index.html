@@ -823,6 +823,22 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .gleg{flex-wrap:nowrap!important;gap:9px!important;font-size:11px!important;white-space:nowrap}
 .gleg span{gap:4px!important}
 .gleg i{width:10px!important;flex:none}
+
+.bwrow{display:block;width:100%;text-align:left;padding:8px 0 10px}
+.bwtop{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:8px}
+.bwname{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.bwval{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.bwval b{font-size:15px;color:var(--fg)}
+.bwrow.over .bwval,.bwrow.over .bwval b{color:var(--over)}
+.bwbar{display:flex;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bwbar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.bwrow.ok,.bwleg .ok{--c:var(--accent)}.bwrow.warn,.bwleg .warn{--c:#ffb04a}.bwrow.over,.bwleg .over{--c:var(--over)}
+.bwleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:11px;color:var(--muted)}
+.bwleg span{display:inline-flex;align-items:center;gap:6px}
+.bwleg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.bwopt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-weight:600}
+.bwopt+.bwopt{border-top:1px solid var(--line)}
+.bwopt>span{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -863,6 +879,10 @@ addEventListener("banut-gata",function(){requestAnimationFrame(hide)});setTimeou
     <p class="breakdown num" id="breakdown"></p>
   </section>
   <section class="card stats num" id="stats"></section>
+  <section class="card" data-w="budgets">
+    <div class="cardhead"><h2 id="bwtitle">Bugete</h2><button class="dots" data-menu="dash" data-pick="1" aria-label="Opțiuni widget"></button></div>
+    <div id="bw"></div>
+  </section>
   <section class="card" data-w="week">
     <div class="cardhead"><h2>Săptămâna aceasta</h2><b class="num" id="weeksum"></b><button class="dots" data-menu="dash" aria-label="Opțiuni widget"></button></div>
     <div class="week" id="week"></div>
@@ -1040,6 +1060,12 @@ addEventListener("banut-gata",function(){requestAnimationFrame(hide)});setTimeou
   </div>
 </div>
 
+<div class="scrim" id="bwpick" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bwpicktitle">
+    <div class="sheethead"><h2 id="bwpicktitle">Bugete pe Dashboard</h2><button class="close" id="bwclose">Gata</button></div>
+    <div id="bwlist"></div>
+  </div>
+</div>
 <div class="scrim" id="order" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ordertitle">
     <div class="sheethead"><h2 id="ordertitle">Ordinea widget-urilor</h2><button class="close" id="orderclose">Gata</button></div>
@@ -1140,7 +1166,8 @@ function mapCfg(c) {
   c.recur = c.recur.map(mapTx); c.tpls = c.tpls.map(mapTx);
   return c;
 }
-const readCfg = d => mapCfg({vmig: !!(d && d.vmig), recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: (d && d.order && typeof d.order === "object") ? d.order : {}, cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, subicons: (d && d.subicons && typeof d.subicons === "object") ? d.subicons : {}, subcols: (d && d.subcols && typeof d.subcols === "object") ? d.subcols : {}, catov: (d && d.catov && typeof d.catov === "object") ? d.catov : {}, hidden: (d && d.hidden && typeof d.hidden === "object") ? d.hidden : {}, subren: (d && d.subren && typeof d.subren === "object") ? d.subren : {}, limits: Array.isArray(d && d.limits) ? d.limits : [], accts: Array.isArray(d && d.accts) ? d.accts.filter(a => a && a.id) : []});
+const bwOrder = o => o.dash && !o.dash.includes("budgets") ? {...o, dash: ["budgets", ...o.dash]} : o;
+const readCfg = d => mapCfg({bwoff: Array.isArray(d && d.bwoff) ? d.bwoff : [], vmig: !!(d && d.vmig), recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: bwOrder((d && d.order && typeof d.order === "object") ? d.order : {}), cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, subicons: (d && d.subicons && typeof d.subicons === "object") ? d.subicons : {}, subcols: (d && d.subcols && typeof d.subcols === "object") ? d.subcols : {}, catov: (d && d.catov && typeof d.catov === "object") ? d.catov : {}, hidden: (d && d.hidden && typeof d.hidden === "object") ? d.hidden : {}, subren: (d && d.subren && typeof d.subren === "object") ? d.subren : {}, limits: Array.isArray(d && d.limits) ? d.limits : [], accts: Array.isArray(d && d.accts) ? d.accts.filter(a => a && a.id) : []});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (bani, d = 2) => (bani / 100).toLocaleString("ro-RO", {minimumFractionDigits:d, maximumFractionDigits:d});
 const icon = k => `<span class="ico" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></span>`;
@@ -1197,7 +1224,7 @@ function sample() {
 }
 
 const DOTS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
-const DASH_W = {week: "Săptămâna aceasta", cats: "Categorii, luna aceasta", list: "Tranzacții recente"};
+const DASH_W = {budgets: "Bugete", week: "Săptămâna aceasta", cats: "Categorii, luna aceasta", list: "Tranzacții recente"};
 function sortBy(arr, kind, key) {
   const o = (cfg.order && cfg.order[kind]) || [], rank = x => { const i = o.indexOf(key(x)); return i < 0 ? 1e6 : i; };
   return [...arr].sort((a, b) => rank(a) - rank(b));
@@ -1766,6 +1793,8 @@ function render() {
 
   if (play && tab === "limits") $("limits").querySelectorAll(".bar i").forEach((el, i) => growBar(el, el.style.width, i));
   detailData = {limits, month, limTxs, isDemo, mlabel: isCur ? "luna aceasta" : "în " + mname};
+  $("bwtitle").textContent = isCur ? "Bugete" : "Bugete, " + mname;
+  renderBW(play);
   applyOrder();
   if (!$("detail").hidden) detailRender();
 
@@ -2091,6 +2120,58 @@ $("limits").onclick = e => {
   openDetail(b.dataset.limit);
 };
 $("detailclose").onclick = closeDetail;
+/* widgetul Bugete de pe Dashboard */
+function bwList() { return sortBy(detailData.limits.filter(catOk), "limits", l => l.id); }
+function renderBW(play) {
+  const all = bwList(), off = cfg.bwoff || [], show = all.filter(l => !off.includes(l.id));
+  const more = '<div class="morerow"><button class="more" data-bwall="1">Vezi toate</button></div>';
+  if (!all.length) { $("bw").innerHTML = '<p class="empty">Nu ai încă niciun buget.</p><div class="morerow"><button class="more" data-bwall="1">Creează un buget</button></div>'; return; }
+  if (!show.length) { $("bw").innerHTML = '<p class="empty">Niciun buget selectat. Alege din meniul cu trei puncte.</p>' + more; return; }
+  $("bw").innerHTML = show.map(l => {
+    const used = detailData.limTxs(l).filter(t => inLimit(t, l)).reduce((q, t) => q + t.amount, 0), rest = l.amount - used;
+    const st = rest < 0 ? "over" : rest <= l.amount * .2 ? "warn" : "ok";
+    const w = l.amount > 0 ? Math.min(100, used / l.amount * 100) : 0;  // consumat, ca în tabul Bugete
+    return `<button class="bwrow ${st}" data-bw="${esc(l.id)}" aria-label="${esc(limitTitle(l))}: ${rest < 0 ? "depășit cu" : "rămas"} ${fmt(Math.abs(rest))} lei din ${fmt(l.amount)} lei">`
+      + `<span class="bwtop"><span class="bwname">${esc(limitTitle(l))}</span><span class="bwval num"><b>${rest < 0 ? "−" : ""}${fmt(Math.abs(rest))}</b> / ${fmt(l.amount)} lei</span></span>`
+      + `<span class="bwbar"><i style="width:${w}%"></i></span></button>`;
+  }).join("") + '<div class="bwleg"><span class="ok"><i></i>În limită</span><span class="warn"><i></i>Aproape epuizat</span><span class="over"><i></i>Depășit</span></div>' + more;
+  // cifrele numără (și bara urcă) după o tranzacție nouă, ca la sume
+  show.forEach(l => {
+    const used = detailData.limTxs(l).filter(t => inLimit(t, l)).reduce((q, t) => q + t.amount, 0);
+    tween("bw" + l.id, used, u => {
+      const row = [...$("bw").querySelectorAll("[data-bw]")].find(x => x.dataset.bw === String(l.id)); if (!row) return;
+      const rest = Math.round(l.amount - u);
+      row.querySelector(".bwval b").textContent = (rest < 0 ? "−" : "") + fmt(Math.abs(rest));
+      row.querySelector(".bwbar i").style.width = (l.amount > 0 ? Math.min(100, u / l.amount * 100) : 0) + "%";
+    }, play);
+  });
+}
+$("bw").onclick = e => {
+  if (e.target.closest("[data-bwall]")) return goTab("limits");
+  const b = e.target.closest("[data-bw]"); if (b) openDetail(b.dataset.bw);
+};
+let bwTimer;
+function bwRender() {
+  const off = cfg.bwoff || [], all = bwList();
+  $("bwlist").innerHTML = all.length ? all.map(l => `<div class="bwopt"><span>${esc(limitTitle(l))}</span><button class="sw" role="switch" aria-checked="${!off.includes(l.id)}" aria-label="Arată ${esc(limitTitle(l))}" data-id="${esc(l.id)}"></button></div>`).join("") : '<p class="empty">Nu ai încă niciun buget.</p>';
+}
+function openBW() { bwRender(); clearTimeout(bwTimer); $("bwpick").classList.remove("closing"); $("bwpick").hidden = false; document.body.style.overflow = "hidden"; }
+function closeBW() {
+  if ($("bwpick").classList.contains("closing")) return;
+  $("bwpick").classList.add("closing");
+  bwTimer = setTimeout(() => { $("bwpick").hidden = true; $("bwpick").classList.remove("closing"); document.body.style.overflow = ""; },
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
+}
+$("bwclose").onclick = closeBW;
+$("bwpick").onclick = e => {
+  if (e.target === $("bwpick")) return closeBW();
+  const b = e.target.closest(".sw"); if (!b) return;
+  const id = b.dataset.id, on = b.getAttribute("aria-checked") !== "true";
+  b.setAttribute("aria-checked", String(on));  // întrerupătorul alunecă fără redesenare
+  const off = (cfg.bwoff || []).filter(x => x !== id); if (!on) off.push(id);
+  cfg = {...cfg, bwoff: off};
+  if (store && loaded) saveSettings(); else renderBW();
+};
 /* widget menu + reorder */
 let orderKind = "dash";
 function closePop() { $("pop").hidden = true; }
@@ -2100,7 +2181,8 @@ document.addEventListener("click", e => {
   e.stopPropagation();
   if (!$("pop").hidden && $("pop").dataset.src === d.dataset.menu + "|" + (d.closest("[data-w],.lwrap") || {}).className) { return closePop(); }
   orderKind = d.dataset.menu;
-  $("pop").innerHTML = `<p>Editează widget-ul</p><button id="popgo">Schimbă ordinea</button>`;
+  $("pop").innerHTML = `<p>Editează widget-ul</p>${d.dataset.pick ? '<button id="poppick">Alege bugetele</button>' : ""}<button id="popgo">Schimbă ordinea</button>`;
+  if ($("poppick")) $("poppick").onclick = () => { closePop(); openBW(); };
   $("pop").hidden = false;
   const r = d.getBoundingClientRect(), w = $("pop").offsetWidth, h = $("pop").offsetHeight;
   $("pop").style.left = Math.max(16, Math.min(innerWidth - w - 16, r.right - w)) + "px";
