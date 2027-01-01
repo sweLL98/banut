@@ -839,6 +839,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .bwopt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-weight:600}
 .bwopt+.bwopt{border-top:1px solid var(--line)}
 .bwopt>span{min-width:0;overflow-wrap:anywhere}
+
+#savset{display:inline-block;margin-top:2px}
+#savsetov{align-items:flex-start;padding-top:calc(90px + env(safe-area-inset-top,0px))}
+#savsetin{font-size:24px;text-align:center}
+#savsetform .hint{text-align:center}
 </style>
 </head>
 <body>
@@ -979,10 +984,20 @@ addEventListener("banut-gata",function(){requestAnimationFrame(hide)});setTimeou
 <div class="savview" id="savview" hidden role="dialog" aria-modal="true" aria-labelledby="savtitle">
   <div class="savinner">
     <div class="savtop"><button class="savback rb" id="savback" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="savtitle">Cont de economii</h2><button class="savback" id="accedit" hidden>Editează</button></div>
-    <div class="savhero"><p>Sold disponibil</p><div class="savbal num" id="savbal"></div></div>
+    <div class="savhero"><p>Sold disponibil</p><div class="savbal num" id="savbal"></div><button class="link" id="savset" hidden>Modifică suma</button></div>
     <div class="savacts" id="savacts"><button data-sv="out">Cheltuială</button><button data-sv="in">Venit</button><button data-sv="save">Transfer</button></div>
     <section class="card"><div class="cardhead"><h2 id="savlisttitle">Tranzacții din economii</h2><span class="fcount num" id="savcount"></span></div><div id="savlist"></div></section>
   </div>
+</div>
+<div class="scrim over-sheet" id="savsetov" hidden>
+  <form class="sheet pop" id="savsetform" role="dialog" aria-modal="true" aria-labelledby="savsettitle">
+    <p class="mtitle" id="savsettitle"><strong>Suma din economii</strong></p>
+    <input class="field num" id="savsetin" inputmode="decimal" autocomplete="off" aria-label="Suma nouă în lei">
+    <p class="hint">Se schimbă doar soldul. Nu apare în tranzacții și nu afectează bugetul.</p>
+    <p class="hint err" id="savseterr" hidden>Scrie o sumă, de exemplu 5414,17.</p>
+    <button class="eprimary" type="submit">Salvează</button>
+    <button class="menubtn" type="button" id="savsetno">Renunță</button>
+  </form>
 </div>
 <div class="scrim" id="alltx" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alltitle" style="height:88%">
@@ -1167,7 +1182,7 @@ function mapCfg(c) {
   return c;
 }
 const bwOrder = o => o.dash && !o.dash.includes("budgets") ? {...o, dash: ["budgets", ...o.dash]} : o;
-const readCfg = d => mapCfg({bwoff: Array.isArray(d && d.bwoff) ? d.bwoff : [], vmig: !!(d && d.vmig), recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: bwOrder((d && d.order && typeof d.order === "object") ? d.order : {}), cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, subicons: (d && d.subicons && typeof d.subicons === "object") ? d.subicons : {}, subcols: (d && d.subcols && typeof d.subcols === "object") ? d.subcols : {}, catov: (d && d.catov && typeof d.catov === "object") ? d.catov : {}, hidden: (d && d.hidden && typeof d.hidden === "object") ? d.hidden : {}, subren: (d && d.subren && typeof d.subren === "object") ? d.subren : {}, limits: Array.isArray(d && d.limits) ? d.limits : [], accts: Array.isArray(d && d.accts) ? d.accts.filter(a => a && a.id) : []});
+const readCfg = d => mapCfg({savadj: Number(d && d.savadj) || 0, bwoff: Array.isArray(d && d.bwoff) ? d.bwoff : [], vmig: !!(d && d.vmig), recur: Array.isArray(d && d.recur) ? d.recur : [], tpls: Array.isArray(d && d.tpls) ? d.tpls : [], order: bwOrder((d && d.order && typeof d.order === "object") ? d.order : {}), cats: Array.isArray(d && d.cats) ? d.cats : [], subs: (d && d.subs) || {}, subicons: (d && d.subicons && typeof d.subicons === "object") ? d.subicons : {}, subcols: (d && d.subcols && typeof d.subcols === "object") ? d.subcols : {}, catov: (d && d.catov && typeof d.catov === "object") ? d.catov : {}, hidden: (d && d.hidden && typeof d.hidden === "object") ? d.hidden : {}, subren: (d && d.subren && typeof d.subren === "object") ? d.subren : {}, limits: Array.isArray(d && d.limits) ? d.limits : [], accts: Array.isArray(d && d.accts) ? d.accts.filter(a => a && a.id) : []});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (bani, d = 2) => (bani / 100).toLocaleString("ro-RO", {minimumFractionDigits:d, maximumFractionDigits:d});
 const icon = k => `<span class="ico" style="color:${esc(CATS[k][1])};background:color-mix(in srgb, currentColor 18%, transparent)"><svg viewBox="0 0 24 24"><path d="${CATS[k][2]}"/></svg></span>`;
@@ -1203,7 +1218,7 @@ const accName = id => id === "cur" ? "Cont curent" : id === "sav" ? "Cont de eco
 const allAccts = () => [{id: "cur", name: "Cont curent"}, {id: "sav", name: "Cont de economii"}, ...cfg.accts];
 function accBal(id) {
   if (id === "cur") return 0;
-  let v = id === "sav" ? savCore() : ((acctById(id) || {}).init || 0);
+  let v = id === "sav" ? savCore() + (cfg.savadj || 0) : ((acctById(id) || {}).init || 0);
   for (const t of (moves || txs)) {
     if (t.type === "ain" && t.acc === id) v += t.amount;
     else if (t.type === "aout" && t.acc === id) v -= t.amount;
@@ -1693,7 +1708,7 @@ function renderCharts(c, play) {
 function render() {
   rebuild();
   const play = replay && loaded; if (play) replay = false;
-  const isDemo = loaded && !txs.length && !budget && !cfg.limits.length;
+  const isDemo = loaded && !txs.length && !budget && !cfg.limits.length && !cfg.savadj;
   const data = isDemo ? sample() : {txs, budget};
   const accOn = id => { const a = acctById(id); return !!(a && a.stats); };
   const virt = data.txs.filter(t => (t.type === "aout" || t.type === "ain") && accOn(t.acc)).map(t => ({...t, type: t.type === "aout" ? "out" : "in", _x: 1}));
@@ -1835,7 +1850,7 @@ function render() {
   }
   if (!$("savview").hidden) {
     const va = viewAcc, sl = data.txs.filter(t => va === "sav" ? (SAV_TYPES.includes(t.type) || (t.type === "xfer" && (t.from === "sav" || t.to === "sav"))) : ((t.type === "aout" || t.type === "ain") && t.acc === va) || (t.type === "xfer" && (t.from === va || t.to === va))).sort((a, b) => b.ts - a.ts);
-    $("savtitle").textContent = accName(va); $("accedit").hidden = va === "sav" || !acctById(va);
+    $("savset").hidden = va !== "sav"; $("savtitle").textContent = accName(va); $("accedit").hidden = va === "sav" || !acctById(va);
     $("savlisttitle").textContent = va === "sav" ? "Tranzacții din economii" : "Tranzacții din cont";
     $("savbal").textContent = fmt(isDemo ? balance(list) : accBal(va)) + " lei";
     $("savcount").textContent = sl.length === 1 ? "1 tranzacție" : sl.length + " tranzacții";
@@ -2604,6 +2619,28 @@ function closeSav() {
   savTimer = setTimeout(() => { $("savview").hidden = true; $("savview").classList.remove("closing"); if ($("scrim").hidden) document.body.style.overflow = ""; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
 }
 $("savback").onclick = closeSav;
+const savParse = v => {
+  let x = String(v).replace(/[\s\u00a0]|lei/gi, "");
+  if (x.includes(",")) x = x.replace(/\./g, "").replace(",", ".");
+  else if (!/^\d+\.\d{1,2}$/.test(x)) x = x.replace(/\./g, "");
+  return /^\d+(\.\d{1,2})?$/.test(x) ? Math.round(Number(x) * 100) : null;
+};
+const savSetClose = () => { $("savsetin").blur(); $("savsetov").hidden = true; };
+$("savset").onclick = () => {
+  if (!store || !loaded) return;
+  $("savsetin").value = (savingsBalance() / 100).toFixed(2).replace(".", ",");
+  $("savseterr").hidden = true; $("savsetov").hidden = false; $("savsetin").focus(); $("savsetin").select();
+};
+$("savsetno").onclick = savSetClose;
+$("savsetov").onclick = e => { if (e.target === $("savsetov")) savSetClose(); };
+$("savsetform").onsubmit = e => {
+  e.preventDefault();
+  const v = savParse($("savsetin").value);
+  if (v === null) { $("savseterr").hidden = false; return; }
+  savSetClose();
+  cfg = {...cfg, savadj: v - (savingsBalance() - (cfg.savadj || 0))};
+  saveSettings();
+};
 $("savacts").onclick = e => { const b = e.target.closest("[data-sv]"); if (!b) return; openSheet("tx"); acc = viewAcc; fromSavings = acc === "sav"; type = b.dataset.sv; if (type === "save") { xfrom = "cur"; xto = viewAcc === "cur" ? "sav" : viewAcc; } sheetRender(); };
 function openAccView(id) { viewAcc = id; openSav(); }
 $("accedit").onclick = () => openAccForm(null, viewAcc);
